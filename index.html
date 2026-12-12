@@ -21,7 +21,7 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; background: #000; font-family: sans-serif; color: #fff; }
-  button { font-family: inherit; }
+  button, input { font-family: inherit; }
 
   /* ---------- Écran de chargement ---------- */
   #loader {
@@ -116,7 +116,7 @@
   #delta.go { animation: delta 1.8s ease-out; }
   @keyframes delta { 0% { opacity: 0; transform: translateY(1.5cqw); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3cqw); } }
 
-  #message { position: fixed; left: 50%; bottom: 3%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.8); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 30; }
+  #message { position: fixed; left: 50%; bottom: 3%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.8); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 35; }
   #message.visible { opacity: 1; }
 
   /* ---------- Plus, Chapitres, Gallery ---------- */
@@ -144,6 +144,64 @@
   #setbox img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .sz { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); background: transparent; border: 0; border-radius: 99px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .sz.choisi { outline: 3px solid #fff; background: rgba(255,255,255,.22); }
+
+  /* ---------- Modale Pseudo (ouvre le clavier mobile/PC) ---------- */
+  #pseudo-modal {
+    position: fixed; inset: 0; z-index: 22;
+    display: none; justify-content: center; align-items: flex-start;
+    padding-top: 16dvh;
+    background: rgba(0, 0, 0, .65);
+  }
+  #pseudo-modal.ouvert { display: flex; }
+  #pseudobox {
+    width: min(88vw, 380px);
+    padding: 22px 20px;
+    background: rgba(244, 238, 255, .97);
+    border: 3px solid #9b7fe0;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    display: flex; flex-direction: column; gap: 14px;
+    text-align: center;
+  }
+  #pseudobox label {
+    color: var(--texte);
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: .04em;
+  }
+  #pseudo-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color: #2d1f5e;
+    background: #fff;
+    border: 2px solid #9b7fe0;
+    border-radius: 99px;
+    outline: none;
+  }
+  #pseudo-input:focus { border-color: #7a0030; }
+  .pseudo-actions { display: flex; gap: 10px; justify-content: center; }
+  .pseudo-actions button {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 99px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #pseudo-cancel {
+    background: rgba(220, 212, 242, .9);
+    color: #4b3a99;
+    border: 2px solid #9b7fe0;
+  }
+  #pseudo-ok {
+    background: #9b7fe0;
+    color: #fff;
+    border: 2px solid #7b5ec9;
+  }
 </style>
 </head>
 <body>
@@ -226,6 +284,18 @@
     </div>
   </div>
 
+  <!-- Clavier / Saisie du Pseudo -->
+  <div id="pseudo-modal">
+    <form id="pseudobox" autocomplete="off">
+      <label for="pseudo-input">Entre ton pseudo</label>
+      <input id="pseudo-input" type="text" maxlength="16" enterkeyhint="done" placeholder="Ton prénom...">
+      <div class="pseudo-actions">
+        <button type="button" id="pseudo-cancel">Annuler</button>
+        <button type="submit" id="pseudo-ok">Valider</button>
+      </div>
+    </form>
+  </div>
+
 <script src="pa.js"></script>
 <script src="persos.js"></script>
 <script src="layout.js"></script>
@@ -242,14 +312,31 @@
   const MUSIQUE = "audio/boby.m4a";
   const CH_TITRES = ["Cours", "Festival", "Parc d'attraction", "Pleine lune"];
 
-  // ---------- Stockage ----------
-  const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son";
+  // ---------- Stockage & Pseudo ----------
+  const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo";
   function lire(cle, def) { try { const v = JSON.parse(localStorage.getItem(cle)); return v === null || v === undefined ? def : v; } catch (e) { return def; } }
   function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
   const lireSave = () => lire(CLE, null);
   const progression = () => { const p = lire(CLE_PROG, {}); p.max = p.max || 0; p.snaps = p.snaps || {}; return p; };
   function maxChap() { const s = lireSave(); return Math.max(1, progression().max, s ? s.chap : 0); }
   const urlIll = id => BASE + id.replace(/\.\w+$/, ".webp");
+
+  let PSEUDO = lire(CLE_PSEUDO, "Alex");
+  function getVoisin() {
+    if (FLAGS.pl_R) return "Rina";
+    if (FLAGS.pl_S) return "Shiori";
+    if (FLAGS.pl_Mi) return "Midori";
+    if (FLAGS.pl_A) return "Akane";
+    if (FLAGS.pl_H) return "Haru";
+    return "ton voisin";
+  }
+  function formaterTexte(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/\{pseudo\}/g, PSEUDO)
+      .replace(/\{voisin\}/g, getVoisin());
+  }
+
   function gagner(id) {
     const g = lire(CLE_GAL, []);
     if (g.includes(id)) return false;
@@ -295,7 +382,7 @@
   const bag = {}, dernier = {};
 
   function reset() {
-    LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30 };
+    LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30, "Haru": 30 };
     FLAGS = {}; FOCUS = null;
     ETAT = { lieu: "classroom", h: "08:00" };
   }
@@ -311,16 +398,16 @@
   // ---------- Images : tout en .webp ----------
   const cache = {};
   function img(url) {
-  if (!cache[url]) {
-    cache[url] = new Promise(res => {
-      const im = new Image();
-      im.onload = () => im.decode().catch(() => {}).then(() => res(im));
-      im.onerror = () => res(im);
-      im.src = url;
-    });
+    if (!cache[url]) {
+      cache[url] = new Promise(res => {
+        const im = new Image();
+        im.onload = () => im.decode().catch(() => {}).then(() => res(im));
+        im.onerror = () => res(im);
+        im.src = url;
+      });
+    }
+    return cache[url];
   }
-  return cache[url];
-}
   const urlLieu = l => BASE + l + ".webp";
   const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
   const urlOv = f => BASE + "overlay/" + f + ".webp";
@@ -376,9 +463,32 @@
     d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
   }
 
+  function appliquerEffetsLigne(l) {
+    if (l._fait === i) return;
+    l._fait = i;
+    if (l.clear) [].concat(l.clear).forEach(f => { delete FLAGS[f]; });
+    if (l.set) [].concat(l.set).forEach(f => { FLAGS[f] = true; });
+    if (l.love) {
+      const top = topLove();
+      for (const cle in l.love) {
+        const nom = cle === "@top" ? top : cle;
+        LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + l.love[cle]));
+        FOCUS = nom; delta(nom, l.love[cle]);
+      }
+    }
+  }
+
   async function afficher() {
     const tk = ++token, l = lignes[i];
     occupe = true;
+    if (l.va) {
+      const cible = lignes.findIndex(x => x.id === l.va);
+      if (cible !== -1) {
+        i = cible;
+        return afficher();
+      }
+    }
+    appliquerEffetsLigne(l);
     if (l.lieu) ETAT.lieu = l.lieu;
     if (l.h) ETAT.h = l.h;
     const ub = urlLieu(ETAT.lieu);
@@ -396,8 +506,8 @@
     if (l.ill) gagner(l.ill);
 
     $("#bg").src = ub;
-    $("#nom").textContent = l.n || "";
-    $("#texte").textContent = texteLigne(l);
+    $("#nom").textContent = formaterTexte(l.n || "");
+    $("#texte").textContent = formaterTexte(texteLigne(l));
     $("#heure").textContent = ETAT.h;
 
     const sb = $("#spritebox");
@@ -411,10 +521,10 @@
         const ouvert = condOk(o.si);
         if (!ouvert && o.secret) return;
         const bt = document.createElement("button");
-        bt.textContent = o.t;
+        bt.textContent = formaterTexte(o.t);
         if (!ouvert) {
           bt.classList.add("locked"); bt.disabled = true;
-          if (o.lock) { const s = document.createElement("small"); s.textContent = o.lock; bt.appendChild(s); }
+          if (o.lock) { const s = document.createElement("small"); s.textContent = formaterTexte(o.lock); bt.appendChild(s); }
         }
         bt.addEventListener("click", e => { e.stopPropagation(); choisir(o); });
         ch.appendChild(bt);
@@ -455,7 +565,7 @@
     return "proche";
   }
   function texteLigne(l) {
-    if (typeof l.t !== "object") return l.t;
+    if (typeof l.t !== "object") return l.t || "";
     for (let j = NIV.indexOf(niveau(l.n)); j >= 0; j--) if (l.t[NIV[j]]) return l.t[NIV[j]];
     return Object.values(l.t)[0];
   }
@@ -489,6 +599,7 @@
         lignes = [{ t: "Suite à venir." }]; i = 0; afficher(); return;
       }
       chap = n; lignes = CH[n]; i = ligne;
+      lignes.forEach(l => { delete l._fait; });
       const pr = progression();
       if (ligne === 0) snap = { love: { ...LOVE }, flags: { ...FLAGS }, etat: { ...ETAT }, focus: FOCUS };
       else if (pr.snaps[n]) snap = pr.snaps[n];
@@ -547,9 +658,42 @@
     demarrerChap(chap, 0, true);
   }
 
+  // ---------- Modale Pseudo (ouvre le clavier) ----------
+  function ouvrirPseudo() {
+    $("#pseudo-input").value = PSEUDO;
+    $("#pseudo-modal").classList.add("ouvert");
+    majFlou();
+    requestAnimationFrame(() => {
+      $("#pseudo-input").focus();
+      $("#pseudo-input").select();
+    });
+  }
+  function fermerPseudo() {
+    $("#pseudo-input").blur();
+    $("#pseudo-modal").classList.remove("ouvert");
+    majFlou();
+  }
+  $("#pseudobox").addEventListener("submit", e => {
+    e.preventDefault();
+    const val = $("#pseudo-input").value.trim();
+    if (val) {
+      PSEUDO = val;
+      ecrire(CLE_PSEUDO, PSEUDO);
+      msg("Pseudo enregistré : " + PSEUDO);
+      if ($("#sub").classList.contains("on") && $("#subtitre").textContent === "PLUS") {
+        ouvrirSub("plus");
+      }
+      if ($("#jeu").classList.contains("on") && lignes[i]) {
+        afficher();
+      }
+    }
+    fermerPseudo();
+  });
+  $("#pseudo-cancel").addEventListener("click", fermerPseudo);
+
   // ---------- Menu et Settings ----------
   function majFlou() {
-    const p = $("#params").classList.contains("ouvert");
+    const p = $("#params").classList.contains("ouvert") || $("#pseudo-modal").classList.contains("ouvert");
     const sous = $("#sub").classList.contains("on") || $("#gal").classList.contains("on");
     $("#menu").classList.toggle("flou2", p || sous);
     $("#menu").classList.toggle("sous", sous);
@@ -603,7 +747,7 @@
     if (mode === "plus") {
       titre = "PLUS"; subBack = fermerSub;
       items = [
-        ["Settings", true, () => ouvrirParams()],
+        ["Pseudo : " + PSEUDO, true, () => ouvrirPseudo()],
         ["Last save", true, () => { if (!lireSave()) { msg("Aucune sauvegarde"); return; } lancerMusique(); fermerSub(); chargerSave(); }],
         ["Chapters", true, () => ouvrirSub("chaps")],
         ["Gallery", true, () => ouvrirGal()]
