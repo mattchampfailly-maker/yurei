@@ -1,17 +1,17 @@
 {
   "lignes": [
     {
-      "t": "Samedi, 14h00. La cour du lycée est méconnaissable.",
-      "lieu": "cour",
+      "t": "Samedi, 14h00. La cour du lycée est méconnaissable sous les guirlandes.",
+      "lieu": "cour_festival_1",
       "h": "14:00",
       "m": "festival",
       "clear": [
         "cg2",
         "f_stand_rina", "f_stand_akane", "f_stand_midori", "f_stand_shiori", "f_stand_haru",
-        "f_crepe_ok", "f_crepe_ko", "f_tour_duo", "f_feu_solo"
+        "f_crepe_ok", "f_crepe_ko", "f_tour_duo", "f_prix_gagne", "f_scandale_ok"
       ]
     },
-    {"t": "Guirlandes, stands en bois, odeur de crêpes chaudes... Le festival bat son plein."},
+    {"t": "Stands colorés, odeur de crêpes chaudes, musique... Le festival vient d'ouvrir."},
     {"n": "Haru", "e": "content", "t": "Te voilà, {pseudo} ! Pile à l'heure pour le rush !", "si": "aide_oui"},
     {"n": "Haru", "e": "content", "t": "Tu es venu, {pseudo} ! Bienvenue au festival !", "si": "!aide_oui"},
     {"n": "Rina", "e": "content", "t": "Regarde nos décorations ! C'est flamboyant, non ?", "si": "camp_rina"},
@@ -23,17 +23,17 @@
       "t": "On a besoin de renfort sur un stand, {pseudo}. Tu vas où ?",
       "choix": [
         {
-          "t": "Stand de crêpes avec Rina",
+          "t": "Stand de crêpes et tombola avec Rina",
           "love": {"Rina": 3, "Midori": 2},
           "flag": ["f21a", "f_stand_rina"]
         },
         {
-          "t": "Accueil et billetterie avec Akane",
+          "t": "Stand quiz et accueil avec Akane",
           "love": {"Akane": 3, "Haru": 2},
           "flag": ["f21b", "f_stand_akane"]
         },
         {
-          "t": "Reportage vidéo dans la cour avec Midori",
+          "t": "Stand photo et reportage avec Midori",
           "love": {"Midori": 3, "Rina": 2},
           "flag": ["f21c", "f_stand_midori"]
         },
@@ -43,39 +43,39 @@
           "flag": ["f21d", "f_stand_shiori"]
         },
         {
-          "t": "Logistique et ravitaillement avec Haru",
+          "t": "Stand buvette et ravitaillement avec Haru",
           "love": {"Haru": 3},
           "flag": ["f21e", "f_stand_haru"]
         }
       ]
     },
-    {"n": "Rina", "e": "content", "t": "Parfait ! Prépare-toi à faire sauter les crêpes, {pseudo} !", "si": "f21a"},
-    {"n": "Akane", "e": "content", "t": "Enfin quelqu'un de fiable. Tiens le registre, {pseudo}.", "si": "f21b"},
-    {"n": "Midori", "e": "content", "t": "Mon cadreur officiel ! Suis-moi dans la foule !", "si": "f21c"},
-    {"n": "Shiori", "e": "neutre", "t": "...C'est le seul endroit calme ici. Assieds-toi, {pseudo}.", "si": "f21d"},
-    {"n": "Haru", "e": "content", "t": "Merci, {pseudo}. À deux, on va tout boucler en dix minutes.", "si": "f21e"},
+    {"n": "Rina", "e": "content", "t": "Parfait ! Prépare-toi à faire le show, {pseudo} !", "lieu": "stand_rina", "si": "f21a"},
+    {"n": "Akane", "e": "content", "t": "Enfin quelqu'un de fiable. Tiens le chrono, {pseudo}.", "lieu": "stand_akane", "si": "f21b"},
+    {"n": "Midori", "e": "content", "t": "Mon cadreur officiel ! Regarde ce décor !", "lieu": "stand_midori", "si": "f21c"},
+    {"n": "Shiori", "e": "neutre", "t": "...C'est le seul endroit calme ici. Assieds-toi, {pseudo}.", "lieu": "stand_shiori", "si": "f21d"},
+    {"n": "Haru", "e": "content", "t": "Merci, {pseudo}. À deux, on va gérer la foule.", "lieu": "stand_haru", "si": "f21e"},
 
     {
-      "t": "Une file d'attente se forme d'un coup devant votre stand.",
+      "t": "14h45. Une file d'attente se forme d'un coup devant votre stand.",
       "h": "14:45"
     },
     {
       "n": "Rina",
       "e": "surprise",
-      "t": "La pâte à crêpes déborde ! {pseudo}, sauve la poêle !",
+      "t": "La pâte déborde et les tickets s'envolent ! {pseudo}, aide-moi !",
       "choix": [
         {
-          "t": "Faire sauter la crêpe d'un geste assuré",
+          "t": "Faire sauter les crêpes d'un geste assuré",
           "love": {"Rina": 3, "Midori": 2},
           "flag": ["f22a", "f_crepe_ok"]
         },
         {
-          "t": "L'étaler prudemment à la spatule",
+          "t": "Gérer la caisse et les tickets avec méthode",
           "love": {"Akane": 2, "Haru": 2},
           "flag": ["f22b", "f_crepe_ok"]
         },
         {
-          "t": "Tenter un double salto... et la coller au plafond",
+          "t": "Tenter un double salto... et coller la crêpe en haut",
           "love": {"Midori": 3, "Rina": 2, "Akane": -2},
           "flag": ["f22c", "f_crepe_ko"]
         }
@@ -89,10 +89,10 @@
     {
       "n": "Akane",
       "e": "colere",
-      "t": "Deux groupes réclament le même créneau scène. Gérez ça, {pseudo}.",
+      "t": "Deux équipes réclament le même créneau du quiz. Gérez ça, {pseudo}.",
       "choix": [
         {
-          "t": "Couper la poire en deux avec un planning strict",
+          "t": "Couper la poire en deux avec un chrono strict",
           "love": {"Akane": 3, "Haru": 2},
           "flag": "f23a"
         },
@@ -102,7 +102,7 @@
           "flag": "f23b"
         },
         {
-          "t": "Proposer un duo improvisé entre les deux groupes",
+          "t": "Proposer un duel éclair en trois questions",
           "love": {"Midori": 3, "Haru": 2},
           "flag": "f23c"
         }
@@ -129,7 +129,7 @@
           "flag": "f24b"
         },
         {
-          "t": "« Je préfère rester derrière la caméra. »",
+          "t": "« Je préfère rester derrière l'objectif. »",
           "love": {"Shiori": 2, "Midori": -2},
           "flag": "f24c"
         }
@@ -197,16 +197,55 @@
     {"n": "Haru", "e": "content", "t": "Akane va être jalouse de ton rangement.", "si": "f_stand_haru&f26c"},
 
     {
-      "t": "16h30. Le soleil décline. Le tournoi de jeux de la cour commence.",
-      "lieu": "cour",
-      "h": "16:30"
+      "t": "15h30. Un attroupement se forme au centre de la cour.",
+      "lieu": "cour_festival_1",
+      "h": "15:30"
     },
-    {"n": "Rina", "e": "content", "t": "Pause officielle ! On fait un tour des stands en duo, {pseudo} !"},
+    {"n": "Midori", "e": "surprise", "t": "Alarme générale ! Quelqu'un a renversé la table des lots !"},
+    {"n": "Akane", "e": "colere", "t": "Les tickets de tombola sont mélangés avec les fiches du quiz !"},
+    {"n": "Rina", "e": "surprise", "t": "Et mon costume pour la scène est coincé sous une caisse !"},
     {
-      "t": "Avec qui pars-tu explorer le festival ?",
+      "t": "Tout le monde panique. Comment réagis-tu ?",
       "choix": [
         {
-          "t": "Rina, attirée par la scène et les jeux d'adresse",
+          "t": "Prendre les commandes et répartir les rôles",
+          "love": {"Akane": 3, "Haru": 3},
+          "flag": ["f27a", "f_scandale_ok"]
+        },
+        {
+          "t": "Dégager d'abord le costume de Rina avec un sourire",
+          "love": {"Rina": 3, "Midori": 2},
+          "flag": "f27b"
+        },
+        {
+          "t": "Ramasser calmement les tickets au sol avec Shiori",
+          "love": {"Shiori": 3, "Haru": 2},
+          "flag": ["f27c", "f_scandale_ok"]
+        },
+        {
+          "t": "Improviser un mini-spectacle pour distraire la foule",
+          "love": {"Midori": 3, "Rina": 3, "Akane": -2},
+          "flag": "f27d"
+        }
+      ]
+    },
+    {"n": "Akane", "e": "content", "t": "Efficace, {pseudo}. En trois minutes, tout est rentré dans l'ordre.", "si": "f27a"},
+    {"n": "Rina", "e": "content", "t": "Mon sauveur ! Il n'a même pas une froissure !", "si": "f27b"},
+    {"n": "Shiori", "e": "content", "t": "...Au moins, quelqu'un garde la tête froide ici.", "si": "f27c"},
+    {"n": "Midori", "e": "content", "t": "Le public n'a rien vu ! Quel talent d'improvisation !", "si": "f27d"},
+
+    {
+      "t": "16h30. Le soleil commence à descendre. La lumière devient dorée.",
+      "lieu": "cour_festival_2",
+      "h": "16:30"
+    },
+    {"n": "Haru", "e": "content", "t": "Les remplaçants prennent la relève sur les stands !"},
+    {"n": "Rina", "e": "content", "t": "Pause officielle ! On fait le tour du festival en duo, {pseudo} !"},
+    {
+      "t": "Avec qui pars-tu explorer les stands ?",
+      "choix": [
+        {
+          "t": "Rina, attirée par la scène et la tombola",
           "love": {"Rina": 3},
           "flag": ["f31a", "f_tour_duo"]
         },
@@ -221,26 +260,26 @@
           "flag": ["f31c", "f_tour_duo"]
         },
         {
-          "t": "Akane, qui inspecte la sécurité des installations",
+          "t": "Akane, qui veut enfin tester le quiz",
           "love": {"Akane": 3},
           "flag": ["f31d", "f_tour_duo"]
         },
         {
-          "t": "Haru, qui veut enfin souffler autour d'une gaufre",
+          "t": "Haru, qui veut souffler autour d'une gaufre",
           "love": {"Haru": 3},
           "flag": ["f31e", "f_tour_duo"]
         }
       ]
     },
 
-    {"n": "Rina", "e": "content", "t": "Regarde cette peluche géante ! Gagne-la pour moi, {pseudo} !", "si": "f31a"},
+    {"n": "Rina", "e": "content", "t": "Regarde cet ours en peluche ! Gagne-le pour moi, {pseudo} !", "lieu": "stand_rina", "si": "f31a"},
     {
       "t": "Stand de tir aux anneaux. Il ne te reste qu'un lancer.",
       "choix": [
         {
           "t": "Viser calmement le goulot central",
           "love": {"Rina": 4, "Akane": 2},
-          "flag": "f32a"
+          "flag": ["f32a", "f_prix_gagne"]
         },
         {
           "t": "Lancer avec panache sans regarder",
@@ -252,7 +291,7 @@
           "si": "secret_banc",
           "secret": true,
           "love": {"Rina": 5},
-          "flag": "f32c"
+          "flag": ["f32c", "f_prix_gagne"]
         }
       ],
       "si": "f31a"
@@ -260,20 +299,40 @@
     {"n": "Rina", "e": "surprise", "t": "En plein dedans ! Tu es incroyable, {pseudo} !", "si": "f31a&f32a"},
     {"n": "Rina", "e": "content", "t": "Raté, mais le style y était ! On partage une pomme d'amour.", "si": "f31a&f32b"},
     {"n": "Rina", "e": "honteux", "t": "...Chut. Garde ça pour toi, {pseudo}. Merci.", "si": "f31a&f32c"},
+    {
+      "n": "Rina",
+      "e": "content",
+      "t": "Je passe sur scène dans trente minutes. Un conseil, {pseudo} ?",
+      "choix": [
+        {
+          "t": "« Regarde-moi au premier rang, ça te calmera. »",
+          "love": {"Rina": 4},
+          "flag": "f32d"
+        },
+        {
+          "t": "« Fais comme si la cour était vide. »",
+          "love": {"Rina": 2, "Shiori": 2},
+          "flag": "f32e"
+        }
+      ],
+      "si": "f31a"
+    },
+    {"n": "Rina", "e": "honteux", "t": "Ne me fais pas rougir avant d'entrer en scène !", "si": "f31a&f32d"},
+    {"n": "Rina", "e": "content", "t": "Simple et efficace. Je vais tout déchirer !", "si": "f31a&f32e"},
 
-    {"n": "Shiori", "e": "neutre", "t": "Ils vendent l'édition originale du roman de lundi...", "si": "f31b"},
+    {"n": "Shiori", "e": "neutre", "t": "Ils vendent l'édition originale du roman de lundi...", "lieu": "stand_shiori", "si": "f31b"},
     {
       "t": "Le vendeur n'en a plus qu'un seul exemplaire.",
       "choix": [
         {
           "t": "Lui laisser le livre sans hésiter",
           "love": {"Shiori": 4},
-          "flag": "f33a"
+          "flag": ["f33a", "f_prix_gagne"]
         },
         {
           "t": "Proposer de l'acheter à deux et le lire ensemble",
           "love": {"Shiori": 4, "Haru": 2},
-          "flag": "f33b"
+          "flag": ["f33b", "f_prix_gagne"]
         },
         {
           "t": "Négocier le prix avec le vendeur",
@@ -286,15 +345,35 @@
     {"n": "Shiori", "e": "content", "t": "Je te le prêterai dès que je l'aurai fini, {pseudo}.", "si": "f31b&f33a"},
     {"n": "Shiori", "e": "surprise", "t": "...À deux ? D'accord. Commence par le premier chapitre.", "si": "f31b&f33b"},
     {"n": "Shiori", "e": "content", "t": "Tu as obtenu moitié prix. Impressionnant.", "si": "f31b&f33c"},
+    {
+      "n": "Shiori",
+      "e": "neutre",
+      "t": "Pourquoi tu restes avec moi au lieu de courir partout ?",
+      "choix": [
+        {
+          "t": "« Parce que je me sens bien ici, avec toi. »",
+          "love": {"Shiori": 4},
+          "flag": "f33d"
+        },
+        {
+          "t": "« J'avais besoin d'une pause loin du bruit. »",
+          "love": {"Shiori": 3},
+          "flag": "f33e"
+        }
+      ],
+      "si": "f31b"
+    },
+    {"n": "Shiori", "e": "honteux", "t": "...Tu dis toujours des choses pareilles sans prévenir.", "si": "f31b&f33d"},
+    {"n": "Shiori", "e": "content", "t": "Alors on est deux.", "si": "f31b&f33e"},
 
-    {"n": "Midori", "e": "content", "t": "Photomaton du festival ! Pose avec moi, {pseudo} !", "si": "f31c"},
+    {"n": "Midori", "e": "content", "t": "Photomaton du festival ! Pose avec moi, {pseudo} !", "lieu": "stand_midori", "si": "f31c"},
     {
       "t": "Le compte à rebours démarre : 3... 2... 1...",
       "choix": [
         {
           "t": "Faire une grimace coordonnée avec elle",
           "love": {"Midori": 4, "Rina": 2},
-          "flag": "f34a"
+          "flag": ["f34a", "f_prix_gagne"]
         },
         {
           "t": "Rester stoïque pendant qu'elle fait le show",
@@ -304,7 +383,7 @@
         {
           "t": "Faire le signe V avec un grand sourire",
           "love": {"Midori": 3, "Haru": 2},
-          "flag": "f34c"
+          "flag": ["f34c", "f_prix_gagne"]
         }
       ],
       "si": "f31c"
@@ -312,36 +391,76 @@
     {"n": "Midori", "e": "content", "t": "Elle est culte ! Je la garde dans mon téléphone !", "si": "f31c&f34a"},
     {"n": "Midori", "e": "content", "t": "Le contraste est génial, on dirait une affiche de film !", "si": "f31c&f34b"},
     {"n": "Midori", "e": "content", "t": "Tiens, je te donne le double, {pseudo} !", "si": "f31c&f34c"},
-
-    {"n": "Akane", "e": "neutre", "t": "Tout tient debout. Je peux enfin prendre dix minutes.", "si": "f31d"},
     {
-      "t": "Vous passez devant le stand de tir à l'arc en mousse.",
+      "n": "Midori",
+      "e": "neutre",
+      "t": "Tu sais pourquoi je filme tout depuis la seconde ?",
       "choix": [
         {
-          "t": "La défier sur trois flèches",
+          "t": "« Pour ne jamais oublier ces moments. »",
+          "love": {"Midori": 4},
+          "flag": "f34d"
+        },
+        {
+          "t": "« Parce que tu veux devenir réalisatrice. »",
+          "love": {"Midori": 3, "Akane": 2},
+          "flag": "f34e"
+        }
+      ],
+      "si": "f31c"
+    },
+    {"n": "Midori", "e": "surprise", "t": "Exactement... Surtout depuis que tu es arrivé, {pseudo}.", "si": "f31c&f34d"},
+    {"n": "Midori", "e": "content", "t": "Les deux ! Et tu seras mon acteur principal !", "si": "f31c&f34e"},
+
+    {"n": "Akane", "e": "neutre", "t": "Trois questions, soixante secondes. On bat le record, {pseudo} ?", "lieu": "stand_akane", "si": "f31d"},
+    {
+      "t": "Le chrono démarre : 00:60. Dernière question décisive !",
+      "choix": [
+        {
+          "t": "Répondre du tac au tac sans hésiter",
           "love": {"Akane": 4},
-          "flag": "f35a"
+          "flag": ["f35a", "f_prix_gagne"]
         },
         {
-          "t": "Lui offrir un thé glacé",
+          "t": "Laisser Akane conclure à la dernière seconde",
           "love": {"Akane": 3, "Haru": 2},
-          "flag": "f35b"
+          "flag": ["f35b", "f_prix_gagne"]
         },
         {
-          "t": "« Tu as assuré aujourd'hui, Akane. »",
+          "t": "« Tu as assuré toute la journée, Akane. »",
           "love": {"Akane": 4, "Shiori": 2},
           "flag": "f35c"
         }
       ],
       "si": "f31d"
     },
-    {"n": "Akane", "e": "content", "t": "Défi accepté. Prépare-toi à perdre, {pseudo}.", "si": "f31d&f35a"},
-    {"n": "Akane", "e": "surprise", "t": "...Tu as pensé à prendre sans sucre. Merci.", "si": "f31d&f35b"},
+    {"n": "Akane", "e": "content", "t": "Nouveau record du festival ! Excellent travail d'équipe.", "si": "f31d&f35a"},
+    {"n": "Akane", "e": "surprise", "t": "00:01 au compteur... Tu me fais vraiment confiance, {pseudo}.", "si": "f31d&f35b"},
     {"n": "Akane", "e": "honteux", "t": "Ce n'était que mon devoir... Mais merci, {pseudo}.", "si": "f31d&f35c"},
-
-    {"n": "Haru", "e": "content", "t": "Ouf... S'asseoir cinq minutes, quel luxe.", "si": "f31e"},
     {
-      "t": "Vous regardez la cour animée depuis le muret.",
+      "n": "Akane",
+      "e": "neutre",
+      "t": "Franchement, lundi, je pensais que tu serais un élément perturbateur.",
+      "choix": [
+        {
+          "t": "« Et maintenant ? »",
+          "love": {"Akane": 4},
+          "flag": "f35d"
+        },
+        {
+          "t": "« Je peux encore te surprendre. »",
+          "love": {"Akane": 3, "Rina": 2},
+          "flag": "f35e"
+        }
+      ],
+      "si": "f31d"
+    },
+    {"n": "Akane", "e": "content", "t": "Maintenant... je suis contente que tu sois dans notre classe.", "si": "f31d&f35d"},
+    {"n": "Akane", "e": "content", "t": "J'y compte bien, {pseudo}.", "si": "f31d&f35e"},
+
+    {"n": "Haru", "e": "content", "t": "Ouf... S'asseoir cinq minutes au calme, quel luxe.", "lieu": "stand_haru", "si": "f31e"},
+    {
+      "t": "Vous regardez la cour dorée depuis les tables en bois.",
       "choix": [
         {
           "t": "« Tu penses toujours aux autres avant toi. »",
@@ -351,7 +470,7 @@
         {
           "t": "Partager ta gaufre avec lui",
           "love": {"Haru": 3, "Rina": 2},
-          "flag": "f36b"
+          "flag": ["f36b", "f_prix_gagne"]
         },
         {
           "t": "« Cette semaine est passée à toute vitesse. »",
@@ -364,70 +483,122 @@
     {"n": "Haru", "e": "surprise", "t": "Merci de le remarquer, {pseudo}. Ça compte beaucoup.", "si": "f31e&f36a"},
     {"n": "Haru", "e": "content", "t": "Tu lis dans mes pensées !", "si": "f31e&f36b"},
     {"n": "Haru", "e": "content", "t": "Comme si tu avais toujours été dans la classe.", "si": "f31e&f36c"},
+    {
+      "n": "Haru",
+      "e": "content",
+      "t": "Tu sais ce qui manque pour fêter ça ?",
+      "choix": [
+        {
+          "t": "« Une photo de tout le groupe ce soir. »",
+          "love": {"Haru": 4, "Midori": 2},
+          "flag": "f36d"
+        },
+        {
+          "t": "« Le feu d'artifice de ce soir ! »",
+          "love": {"Haru": 3, "Rina": 2},
+          "flag": "f36e"
+        }
+      ],
+      "si": "f31e"
+    },
+    {"n": "Haru", "e": "content", "t": "Vendu ! Midori va adorer l'idée.", "si": "f31e&f36d"},
+    {"n": "Haru", "e": "content", "t": "On a les meilleures places en plus !", "si": "f31e&f36e"},
 
     {
-      "t": "19h00. La nuit tombe. Les lanternes s'allument dans toute la cour.",
-      "lieu": "cour",
+      "t": "18h00. Le crépuscule teinte le ciel de rose et de violet.",
+      "lieu": "cour_festival_2",
+      "h": "18:00"
+    },
+    {"t": "Rina monte sur la petite scène en bois sous les projecteurs."},
+    {"n": "Rina", "e": "content", "t": "Bonsoir à tous ! Merci d'être venus si nombreux !"},
+    {"t": "Elle cherche ton regard dans la foule avant de commencer son numéro."},
+    {
+      "t": "Comment l'encourages-tu ?",
+      "choix": [
+        {
+          "t": "Lui faire un pouce levé bien visible",
+          "love": {"Rina": 3, "Haru": 2},
+          "flag": "f38a"
+        },
+        {
+          "t": "Applaudir le premier pour lancer le public",
+          "love": {"Rina": 3, "Midori": 2},
+          "flag": "f38b"
+        },
+        {
+          "t": "Sourire calmement depuis le bord de la foule",
+          "love": {"Shiori": 2, "Akane": 2, "Rina": 2},
+          "flag": "f38c"
+        }
+      ]
+    },
+    {"n": "Rina", "e": "content", "t": "Elle sourit, respire un grand coup et se lance sans hésiter.", "si": "f38a"},
+    {"t": "Toute la cour reprend tes applaudissements. Le spectacle est un triomphe.", "si": "f38b"},
+    {"t": "Akane hoche la tête d'un air approbateur à côté de toi.", "si": "f38c"},
+
+    {
+      "t": "19h00. La nuit est tombée. Le croissant de lune brille au-dessus des cerisiers.",
+      "lieu": "cour_festival_3",
       "h": "19:00"
     },
-    {"t": "Une annonce résonne : le feu d'artifice va commencer dans cinq minutes."},
-    {"n": "Midori", "e": "content", "t": "Tout le monde sur les marches pour la vue panoramique !"},
+    {"t": "Les lanternes s'illuminent partout. Le feu d'artifice va commencer."},
+    {"n": "Midori", "e": "content", "t": "Tout le monde se regroupe pour le bouquet final !"},
     {
       "t": "La foule se presse vers le centre. Où te places-tu ?",
       "choix": [
         {
-          "t": "Juste à côté de Rina, au premier rang",
+          "t": "Juste à côté de Rina, encore euphorique après la scène",
           "love": {"Rina": 3},
           "flag": "f41a"
         },
         {
-          "t": "Un peu en retrait, près de Shiori",
+          "t": "Un peu en retrait sous le cerisier, près de Shiori",
           "love": {"Shiori": 3},
           "flag": "f41b"
         },
         {
-          "t": "À côté de Midori pour tenir la lampe",
+          "t": "À côté de Midori pour admirer les reflets dans le ciel",
           "love": {"Midori": 3},
           "flag": "f41c"
         },
         {
-          "t": "Près d'Akane, sur le balcon calme",
+          "t": "Près d'Akane, sur le côté calme des stands",
           "love": {"Akane": 3},
           "flag": "f41d"
         },
         {
-          "t": "À côté de Haru, près des lanternes",
+          "t": "À côté de Haru, près des lanternes dorées",
           "love": {"Haru": 3},
           "flag": "f41e"
         }
       ]
     },
-    {"t": "La première fusée déchire le ciel dans une pluie d'étincelles dorées."},
+    {"t": "La première fusée déchire le ciel nocturne dans une pluie d'étincelles."},
 
-    {"t": "Les lumières bleues et roses illuminent le visage émerveillé de Rina.", "ill": "ill_rina_festival", "set": ["cg2"], "si": "top:Rina&Rina>=60"},
+    {"t": "Les lumières bleues et roses illuminent le visage émerveillé de Rina.", "set": ["cg2"], "si": "top:Rina&Rina>=60"},
     {"n": "Rina", "e": "content", "t": "Regarde ça, {pseudo} ! C'est encore mieux que dans mes rêves !", "si": "top:Rina&Rina>=60"},
-    {"n": "{pseudo}", "t": "Le spectacle est pas mal, oui.", "si": "top:Rina&Rina>=60"},
-    {"n": "Rina", "e": "honteux", "t": "Hé ! Regarde le ciel, pas moi !", "si": "top:Rina&Rina>=60"},
+    {"n": "{pseudo}", "t": "Tu as été géniale sur scène ce soir.", "si": "top:Rina&Rina>=60"},
+    {"n": "Rina", "e": "honteux", "t": "Hé ! C'était grâce à toi au premier rang, {pseudo}...", "si": "top:Rina&Rina>=60"},
 
-    {"t": "Shiori lève les yeux vers les étoiles d'artifice, un doux sourire aux lèvres.", "ill": "ill_shiori_festival", "set": ["cg2"], "si": "top:Shiori&Shiori>=60"},
+    {"t": "Shiori lève les yeux vers les étoiles d'artifice, un doux sourire aux lèvres.", "set": ["cg2"], "si": "top:Shiori&Shiori>=60"},
     {"n": "Shiori", "e": "content", "t": "C'est bruyant... mais avec toi, {pseudo}, ça ne me dérange pas.", "si": "top:Shiori&Shiori>=60"},
-    {"n": "{pseudo}", "t": "On dirait des pages qui s'illuminent.", "si": "top:Shiori&Shiori>=60"},
-    {"n": "Shiori", "e": "content", "t": "Jolie image. Je la note.", "si": "top:Shiori&Shiori>=60"},
+    {"n": "{pseudo}", "t": "On dirait des pages qui s'illuminent dans la nuit.", "si": "top:Shiori&Shiori>=60"},
+    {"n": "Shiori", "e": "content", "t": "Jolie image. Je la garde pour mon prochain chapitre.", "si": "top:Shiori&Shiori>=60"},
 
-    {"t": "Midori baisse enfin sa caméra pour profiter du spectacle à tes côtés.", "ill": "ill_midori_festival", "set": ["cg2"], "si": "top:Midori&Midori>=60"},
-    {"n": "Midori", "e": "content", "t": "Celui-là, je ne le filme pas. Je veux le garder rien que pour nous.", "si": "top:Midori&Midori>=60"},
+    {"t": "Midori baisse enfin sa caméra pour profiter du spectacle à tes côtés.", "set": ["cg2"], "si": "top:Midori&Midori>=60"},
+    {"n": "Midori", "e": "content", "t": "Celui-là, je ne le filme pas. Je le garde rien que pour nous.", "si": "top:Midori&Midori>=60"},
     {"n": "{pseudo}", "t": "Pas de montage ce soir ?", "si": "top:Midori&Midori>=60"},
-    {"n": "Midori", "e": "content", "t": "Non. Juste le direct, {pseudo}.", "si": "top:Midori&Midori>=60"},
+    {"n": "Midori", "e": "content", "t": "Non. Juste le direct avec toi, {pseudo}.", "si": "top:Midori&Midori>=60"},
 
-    {"t": "Akane s'appuie contre la rambarde, apaisée sous les reflets dorés.", "ill": "ill_akane_festival", "set": ["cg2"], "si": "top:Akane&Akane>=60"},
+    {"t": "Akane s'appuie contre la rambarde, apaisée sous les reflets dorés.", "set": ["cg2"], "si": "top:Akane&Akane>=60"},
     {"n": "Akane", "e": "content", "t": "Zéro incident. Tout est parfait. Merci d'être resté, {pseudo}.", "si": "top:Akane&Akane>=60"},
-    {"n": "{pseudo}", "t": "Tu peux enfin souffler.", "si": "top:Akane&Akane>=60"},
-    {"n": "Akane", "e": "content", "t": "Oui. Et la semaine prochaine... on sort tous ensemble.", "si": "top:Akane&Akane>=60"},
+    {"n": "{pseudo}", "t": "Tu peux enfin souffler maintenant.", "si": "top:Akane&Akane>=60"},
+    {"n": "Akane", "e": "content", "t": "Oui. Et dimanche prochain... on va tous au parc d'attraction.", "si": "top:Akane&Akane>=60"},
 
-    {"t": "Haru te tend une boisson chaude sous les lanternes scintillantes.", "ill": "ill_haru_festival", "set": ["cg2"], "si": "top:Haru&Haru>=60"},
+    {"t": "Haru te tend une boisson chaude sous les lanternes scintillantes.", "set": ["cg2"], "si": "top:Haru&Haru>=60"},
     {"n": "Haru", "e": "content", "t": "Tu fais officiellement partie de la bande maintenant, {pseudo}.", "si": "top:Haru&Haru>=60"},
     {"n": "{pseudo}", "t": "On dirait que je suis là depuis toujours.", "si": "top:Haru&Haru>=60"},
-    {"n": "Haru", "e": "content", "t": "C'est exactement l'effet que ça fait.", "si": "top:Haru&Haru>=60"},
+    {"n": "Haru", "e": "content", "t": "C'est exactement l'effet que ça fait. Dimanche, parc d'attraction !", "si": "top:Haru&Haru>=60"},
 
     {"t": "Le bouquet final embrase toute la cour sous les applaudissements.", "si": "!cg2"},
     {"n": "Haru", "e": "content", "t": "Quelle soirée, {pseudo} ! Dimanche prochain, parc d'attraction !", "si": "!cg2"},
