@@ -1,16 +1,36 @@
 #btn-map {
-  right: 3cqw; top: 12.5cqw;
-  padding: 1.3cqw 2.8cqw;
-  border-radius: 99px;
-  background: rgba(244, 238, 255, .94);
-  border: .5cqw solid #7b5ec9;
-  color: #2d1f5e;
-  font-size: 3.1cqw;
-  font-weight: bold;
+  left: 4cqw;
+  width: 14cqw;
+  height: 14cqw;
+  padding: 0;
+  background: transparent;
+  border: 0;
   z-index: 6;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .55));
+  transition: transform .15s;
 }
-#btn-map:active { background: #d8caff; }
+#btn-map:active { transform: scale(.93); }
+#btn-map img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+
+/* Masque la bulle, ses éléments et l'icône carte quand la map est ouverte */
+#scene.map-open #bulle,
+#scene.map-open #nom,
+#scene.map-open #texte,
+#scene.map-open #noeud1,
+#scene.map-open #love-img,
+#scene.map-open #btn-love,
+#scene.map-open #btn-map,
+#scene.map-open #spritebox,
+#scene.map-open #choix {
+  visibility: hidden;
+  pointer-events: none;
+}
 
 #map {
   inset: 0; z-index: 11;
@@ -18,6 +38,7 @@
   padding: 3cqw;
   background: rgba(14, 10, 26, .92);
 }
+#map.on { display: flex; }
 #map.on { display: flex; }
 
 .map-top {
