@@ -110,7 +110,7 @@ async function ouvrirMap() {
     });
     cadre.appendChild(bt);
   });
-
+  $("#scene").classList.add("map-open");
   $("#map").classList.add("on");
 }
 
