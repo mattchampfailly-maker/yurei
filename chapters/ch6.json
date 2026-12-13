@@ -1,0 +1,63 @@
+{
+ "note": "TODO: Jade comme 2e victime a confirmer",
+ "lignes": [
+  {
+   "t": "Chapitre 4. Tu es Jade. Trois jours après l'enterrement.",
+   "lieu": "couloir"
+  },
+  {
+   "n": "Jade",
+   "e": "triste",
+   "t": "Elle ne répond plus à aucun message. Je continue d'écrire quand même.",
+   "lieu": "cdi"
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Les cours ont repris. Comme si de rien n'était."
+  },
+  {
+   "n": "Jade",
+   "e": "colere",
+   "t": "Quelqu'un sait forcément quelque chose, et personne ne parle."
+  },
+  {
+   "n": "Jade",
+   "e": "surprise",
+   "t": "Un message ? De quel numéro ?",
+   "lieu": "room"
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Rendez-vous dans ta classe, ce soir. Elle avait un secret, et je sais ce que c'était."
+  },
+  {
+   "n": "Jade",
+   "e": "honteux",
+   "t": "J'y vais seule, mais je préviens personne. Ça m'embête."
+  },
+  {
+   "t": "La salle est vide. Une porte claque derrière elle.",
+   "lieu": "classroom"
+  },
+  {
+   "n": "Jade",
+   "e": "peur",
+   "t": "Il y a quelqu'un ? C'est toi qui m'as écrit ?"
+  },
+  {
+   "n": "…",
+   "t": "…",
+   "lieu": "c.class"
+  },
+  {
+   "n": "Jade",
+   "e": "peur",
+   "t": "Non. Non, attends..."
+  },
+  {
+   "t": "Jade ne rentrera pas non plus."
+  }
+ ]
+}

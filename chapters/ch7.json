@@ -1,0 +1,59 @@
+{
+ "note": "TODO: raison du meurtre inventee, a remplacer",
+ "lignes": [
+  {
+   "t": "Chapitre 3. Tu es Maëva, quelques minutes avant la fin.",
+   "lieu": "portail"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Dernière vidéo de la journée, et je rentre."
+  },
+  {
+   "n": "Maëva",
+   "e": "neutre",
+   "t": "Tu m'as suivie depuis le café ?"
+  },
+  {
+   "n": "…",
+   "t": "…",
+   "lieu": "c.portail"
+  },
+  {
+   "n": "Maëva",
+   "e": "surprise",
+   "t": "C'est toi qui as supprimé mes vidéos du groupe ? Pourquoi ?"
+  },
+  {
+   "n": "…",
+   "t": "Tu as filmé ce que personne ne devait voir."
+  },
+  {
+   "n": "Maëva",
+   "e": "honteux",
+   "t": "J'ai juste filmé ce qui était là. Je savais pas que ça comptait."
+  },
+  {
+   "n": "…",
+   "t": "Justement."
+  },
+  {
+   "n": "Maëva",
+   "e": "peur",
+   "t": "Je dirai rien, je te le jure. Laisse-moi partir."
+  },
+  {
+   "n": "…",
+   "t": "…"
+  },
+  {
+   "n": "Maëva",
+   "e": "triste",
+   "t": "Hugo... Inès... pardon."
+  },
+  {
+   "t": "Tu ne vois toujours pas son visage."
+  }
+ ]
+}

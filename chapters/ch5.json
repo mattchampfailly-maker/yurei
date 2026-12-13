@@ -1,0 +1,55 @@
+{
+ "note": "TODO: trame seulement, qui est le tueur 1, le tueur 2, dans qui chacun renait",
+ "lignes": [
+  {
+   "t": "Chapitre 5. Les morts sont à moins trois.",
+   "lieu": "toit"
+  },
+  {
+   "n": "???",
+   "t": "Il n'y a pas un meurtrier. Il y en a deux."
+  },
+  {
+   "t": "Le premier a tué. Sa victime est revenue, dans le corps de quelqu'un du groupe, et s'est vengée."
+  },
+  {
+   "t": "Le premier tueur est mort à son tour. Il est revenu aussi, dans quelqu'un d'autre, et s'est vengé à son tour."
+  },
+  {
+   "t": "La victime revient une dernière fois et tue le tueur réincarné."
+  },
+  {
+   "n": "???",
+   "t": "Hugo, écoute-moi. Il faut que tu me croies.",
+   "lieu": "c.self"
+  },
+  {
+   "n": "Hugo",
+   "e": "surprise",
+   "t": "Qu'est-ce que tu racontes ? Elle est morte devant moi, elles sont toutes mortes !"
+  },
+  {
+   "n": "???",
+   "t": "Si le tueur renaît en toi, c'est fini. Il faut que je l'empêche."
+  },
+  {
+   "n": "Hugo",
+   "e": "peur",
+   "t": "Je comprends rien... Tu me fais peur."
+  },
+  {
+   "t": "Des sirènes se rapprochent. La police arrive.",
+   "lieu": "portail"
+  },
+  {
+   "n": "???",
+   "t": "Je ne peux pas rester. On se reverra."
+  },
+  {
+   "t": "Elle s'enfuit. Hugo reste seul, sans comprendre."
+  },
+  {
+   "t": "Suite à venir."
+  }
+ ]
+}
