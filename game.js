@@ -667,6 +667,8 @@ document.querySelectorAll("img[src]").forEach(el => {
   if (raw) img(raw).then(() => { el.src = srcImg(raw); });
 });
 Promise.all([...FICHIERS_OV, SON.on.f, SON.off.f].map(f => img(urlOv(f)))).then(() => {
+  const mImg = $("#map-btn-img");
+  if (mImg) mImg.src = srcImg(urlOv("map"));
   monter();
   construireLP();
   majSon();
