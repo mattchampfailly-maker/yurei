@@ -578,7 +578,11 @@ function monter() {
   t.style.setProperty("--fh", cq(Math.max(0, fbas - b.texte[1] * k - PAD[0])));
   noeud($("#noeud1"), b.noeud, k, hb);
   G.panneauHaut = (hb + b.panneau[1] * k) * RATIO;
-
+  const mapBtn = $("#btn-map");
+  if (mapBtn) {
+    const bulleTopCqw = hb + b.nom[1] * k;
+    mapBtn.style.top = cq(Math.max(12, bulleTopCqw - 15.5));
+  }
   const p = OV.pa, kp = 100 / p.w, hp = pcy / RATIO - (p.pilule[1] + p.pilule[3] / 2) * kp;
   $("#pabar").src = srcImg(urlOv(p.f));
   poser($("#pabar"), 0, hp, 100, p.h * kp);
