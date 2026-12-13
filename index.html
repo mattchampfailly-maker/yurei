@@ -6,23 +6,37 @@
 <title>Yurei</title>
 <style>
   :root {
-    --duree: 12s;        /* plus petit = caméra plus rapide */
-    --zoom: 1.14;        /* zoom max du fond du menu */
-    --dep: 3%;           /* déplacement max */
-    --marge: -16%;       /* doit rester plus grand que zoom + déplacement */
-    --transp: 0.8;       /* opacité des cadres du menu */
+    --duree: 12s;
+    --zoom: 1.14;
+    --dep: 3%;
+    --marge: -16%;
+    --transp: 0.8;
     --texte: #7a0030;
-    --flou: 1.5px;       /* léger flou du fond du menu (6px quand Settings ou Saves) */
-    --sprite-h: 15.5%;   /* hauteur des sprites (% de la hauteur de l'écran de jeu) */
-    --sprite-x: 70%;     /* position horizontale du centre des sprites (50% = milieu, plus grand = plus à droite) */
-    --flip: -1;          /* -1 = sprite retourné (regarde vers la gauche), 1 = sens d'origine */
+    --sprite-h: 15.5%;
+    --sprite-x: 70%;
+    --flip: -1;
     --ratio: 0.4615;
-    --son: 1;            /* hauteur du speaker par rapport à celle de l'engrenage (1 = même hauteur) */
-    --plus-h: 92dvh;     /* hauteur max des écrans Plus, Chapitres et Gallery (% hauteur écran) */
+    --son: 1;
+    --plus-h: 92dvh;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; background: #000; font-family: sans-serif; color: #fff; }
-  button { font-family: inherit; }
+  button, input { font-family: inherit; }
+
+  /* ---------- Écran de chargement ---------- */
+  #loader {
+    position: fixed; inset: 0; z-index: 50;
+    display: none; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
+    background: #050508 url("place/overlay/load_bg.webp") center / cover no-repeat;
+  }
+  #loader.on { display: flex; }
+  #loader img {
+    width: 72px; height: 72px; object-fit: contain;
+    animation: spin 1.4s linear infinite;
+    will-change: transform;
+  }
+  #loader span { font-size: 14px; letter-spacing: .08em; color: #e6dcff; text-shadow: 0 1px 4px #000; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ---------- Menu ---------- */
   #menu { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
@@ -30,10 +44,14 @@
     position: absolute; inset: var(--marge);
     background: url("place/overlay/menu-room.webp") center / cover no-repeat;
     animation: camera var(--duree) ease-in-out infinite;
-    filter: blur(var(--flou)); transition: filter .4s;
     will-change: transform;
   }
-  #menu.flou2 { --flou: 6px; }
+  #menu::after, #jeu::after {
+    content: ""; position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0); pointer-events: none;
+    transition: background .25s; z-index: 15;
+  }
+  #menu.flou2::after, #jeu.flou2::after { background: rgba(0, 0, 0, 0.55); }
   #stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
   #cadre { position: relative; width: min(100vw, calc(100dvh * 2 / 3)); aspect-ratio: 2 / 3; container-type: inline-size; }
   #cadre img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--transp); pointer-events: none; user-select: none; -webkit-user-drag: none; }
@@ -44,9 +62,9 @@
   }
   .titre { pointer-events: none; letter-spacing: .15em; }
   .zone { background: transparent; border: 0; border-radius: 5cqw; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .zone.choisi { box-shadow: 0 0 0 .6cqw #fff, 0 0 3cqw 1cqw rgba(255,255,255,.7); }
+  .zone.choisi { outline: .6cqw solid #fff; background: rgba(255,255,255,.22); }
   .zone:active { background: rgba(255,255,255,.2); }
-  body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug #texte, body.debug #heure, body.debug #pa-txt, body.debug #btn-set, body.debug #btn-son, body.debug #btn-love { outline: 2px dashed red; }
+  body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug #texte, body.debug #heure, body.debug #pa-txt, body.debug #btn-set, body.debug #btn-son, body.debug #btn-love, body.debug #btn-map { outline: 2px dashed red; }
   @keyframes camera {
     0%, 100% { transform: scale(1) translate(0, 0); }
     25% { transform: scale(1.07) translate(calc(var(--dep) * -1), calc(var(--dep) * .6)); }
@@ -55,41 +73,162 @@
   }
   @media (prefers-reduced-motion: reduce) { .fond { animation: none; } }
 
-  /* ---------- Jeu : bulle, barre PA, noeuds et boutons sont des overlays communs à tous les lieux (voir monter()) ---------- */
+  /* ---------- Jeu ---------- */
   #jeu { position: fixed; inset: 0; background: #000; display: none; justify-content: center; align-items: center; }
   #jeu.on { display: flex; }
-  #scene { position: relative; width: min(100vw, calc(100dvh * var(--ratio))); aspect-ratio: var(--ratio); container-type: inline-size; overflow: hidden; transition: filter .3s; }
-  #jeu.flou2 #scene { filter: blur(5px); }
+  #scene { position: relative; width: min(100vw, calc(100dvh * var(--ratio))); aspect-ratio: var(--ratio); container-type: inline-size; overflow: hidden; }
   #scene > * { position: absolute; }
-  #bg { inset: 0; width: 100%; height: 100%; }
+  #bg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #spritebox { left: calc(var(--sprite-x) - 25%); width: 50%; height: var(--sprite-h); display: none; justify-content: center; align-items: flex-end; pointer-events: none; }
   #spritebox img { height: 100%; width: auto; transform: scaleX(var(--flip)); }
-  #bulle, #pabar, .noeud, #son-img, #love-img, #lp-img, .lp-selfie { max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  #bulle, #pabar, .noeud, #son-img, #love-img, #lp-img, .lp-selfie, .lp-heart { max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; }
   #nom, #heure, #pa-txt { display: flex; align-items: center; font-weight: bold; font-size: 3.3cqw; white-space: nowrap; pointer-events: none; }
   #nom { justify-content: center; color: #2d1f5e; }
-  #heure { justify-content: center; }
-  #pa-txt { justify-content: flex-start; }
+  #heure { justify-content: center; color: #4b3a99; }
+  #pa-txt { justify-content: flex-start; color: #4b3a99; }
   #texte { font-size: 3.7cqw; line-height: 1.3; overflow: hidden; color: #2d1f5e; pointer-events: none; }
-  #texte::before { content: ""; float: left; width: var(--fw, 0); height: var(--fh, 0); }   /* le texte contourne le noeud */
-  #btn-set, #btn-son, #btn-love { background: transparent; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #texte::before { content: ""; float: left; width: var(--fw, 0); height: var(--fh, 0); }
+  #btn-set, #btn-son, #btn-love, #btn-map { background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #btn-set, #btn-son { border-radius: 50%; }
   #btn-love { border-radius: 99px; }
 
-  /* Panneau Love Points (lovepoint.png) : tout est posé en cqw par construireLP() */
-  #lp { inset: 0; display: none; background: rgba(0,0,0,.55); }
+  /* Bouton Carte sur le bandeau PA */
+  #btn-map {
+    right: 3cqw; top: 12.5cqw;
+    padding: 1.3cqw 2.8cqw;
+    border-radius: 99px;
+    background: rgba(244, 238, 255, .94);
+    border: .5cqw solid #7b5ec9;
+    color: #2d1f5e;
+    font-size: 3.1cqw;
+    font-weight: bold;
+    z-index: 6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  }
+  #btn-map:active { background: #d8caff; }
+
+  /* Overlay Carte (#map) dans #scene */
+  #map {
+    inset: 0; z-index: 11;
+    display: none; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: 3cqw;
+    background: rgba(14, 10, 26, .92);
+  }
+  #map.on { display: flex; }
+  .map-top {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 2cqw;
+    z-index: 2;
+  }
+  #map-titre {
+    flex: 1;
+    padding: 1.6cqw 3cqw;
+    border-radius: 99px;
+    background: rgba(244, 238, 255, .95);
+    color: #2d1f5e;
+    font-size: 3.5cqw;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #map-close {
+    padding: 1.6cqw 3.2cqw;
+    border-radius: 99px;
+    border: .5cqw solid #9b7fe0;
+    background: rgba(238, 232, 255, .96);
+    color: var(--texte);
+    font-size: 3.3cqw;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .map-stage {
+    position: relative;
+    flex: 1; width: 100%;
+    margin: 2cqw 0;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+  }
+  .map-cadre {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+  }
+  #map-img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    pointer-events: none; user-select: none; -webkit-user-drag: none;
+  }
+  .map-pin {
+    position: absolute;
+    left: var(--px); top: var(--py);
+    transform: translate(-50%, -50%);
+    background: transparent; border: 0;
+    display: flex; flex-direction: column; align-items: center; gap: .6cqw;
+    cursor: pointer; z-index: 3;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .map-pin-visual {
+    position: relative;
+    width: 16cqw; height: 16cqw;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .map-pin-here {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.65));
+  }
+  .map-pin-selfie {
+    position: absolute;
+    width: 9.2cqw; height: 9.2cqw;
+    top: 1.6cqw;
+    border-radius: 50%;
+    object-fit: cover;
+    border: .55cqw solid #fff;
+    background: #2d1f5e;
+    pointer-events: none;
+  }
+  .map-pin-badge {
+    padding: .7cqw 2cqw;
+    border-radius: 99px;
+    background: rgba(244, 238, 255, .96);
+    border: .45cqw solid #7b5ec9;
+    color: #2d1f5e;
+    font-size: 2.8cqw; font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,.45);
+  }
+  .map-pin.ici .map-pin-badge {
+    background: #9b7fe0;
+    color: #fff;
+    border-color: #fff;
+  }
+  #map-hint {
+    width: 100%;
+    padding: 1.4cqw 2.8cqw;
+    border-radius: 99px;
+    background: rgba(28, 20, 48, .9);
+    border: .4cqw solid rgba(185, 160, 245, .5);
+    color: #efe8ff;
+    font-size: 3cqw;
+    text-align: center;
+  }
+
+  /* Panneau Love Points */
+  #lp { inset: 0; display: none; background: rgba(0,0,0,.55); z-index: 10; }
   #lp.on { display: block; }
   #lp > * { position: absolute; }
   .lp-nom, .lp-score { display: flex; justify-content: center; align-items: center; white-space: nowrap; font-weight: bold; pointer-events: none; }
   .lp-nom { color: #4b3a99; }
   .lp-score { color: #b23a6e; }
   .lp-fill { border-radius: 0 99px 99px 0; background: linear-gradient(#ff9cc2, #ff5c94); opacity: .9; width: 0; transition: width .6s; pointer-events: none; }
-  .lp-heart { background: linear-gradient(#ff9cc2, #ff5c94); opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .lp-heart { object-fit: contain; opacity: 0; transition: opacity .4s; z-index: 2; pointer-events: none; }
   #choix { left: 10%; width: 80%; top: 36%; display: none; flex-direction: column; gap: 2.4cqw; }
   #choix button { padding: 2.4cqw 3cqw; font-size: 3.6cqw; color: #2d1f5e; background: rgba(238,232,255,.96); border: .5cqw solid #7b5ec9; border-radius: 99px; cursor: pointer; }
   #choix button:active { background: #cfc3ff; }
   #choix button.locked { opacity: .55; cursor: default; background: rgba(210,210,220,.92); border-color: #999; }
   #choix button small { display: block; margin-top: .6cqw; font-size: 2.8cqw; font-style: italic; }
 
-  /* Jauge de love verticale : bar-pa1 tournée, texte et remplissage dedans */
+  /* Jauge de love verticale */
   #love { left: 2cqw; top: 26%; width: 8cqw; height: 40cqw; display: none; pointer-events: none; }
   #lrot { position: absolute; left: 50%; top: 50%; width: 40cqw; height: 8cqw; transform: translate(-50%, -50%) rotate(-90deg); background-repeat: no-repeat; }
   #lfill { position: absolute; left: 5%; top: 24%; height: 52%; width: 0; border-radius: 99px; background: linear-gradient(#ff9cc2, #ff5c94); opacity: .85; transition: width .6s; }
@@ -98,11 +237,11 @@
   #delta.go { animation: delta 1.8s ease-out; }
   @keyframes delta { 0% { opacity: 0; transform: translateY(1.5cqw); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3cqw); } }
 
-  #message { position: fixed; left: 50%; bottom: 3%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.8); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 30; }
+  #message { position: fixed; left: 50%; bottom: 3%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.8); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 35; }
   #message.visible { opacity: 1; }
 
   /* ---------- Plus, Chapitres, Gallery ---------- */
-  .sub { position: absolute; inset: 0; z-index: 2; display: none; justify-content: center; align-items: center; }
+  .sub { position: absolute; inset: 0; z-index: 16; display: none; justify-content: center; align-items: center; }
   .sub.on { display: flex; }
   #menu.sous #stage { display: none; }
   .subbox { position: relative; width: min(100vw, calc(var(--plus-h) * var(--w0) / var(--h0))); aspect-ratio: var(--w0) / var(--h0); container-type: inline-size; }
@@ -119,21 +258,58 @@
   #vue.on { display: flex; }
   #vue img { max-width: 100vw; max-height: 100dvh; object-fit: contain; }
 
-  /* ---------- Settings (settings.png) ---------- */
+  /* ---------- Settings ---------- */
   #params { position: fixed; inset: 0; display: none; justify-content: center; align-items: center; z-index: 20; }
   #params.ouvert { display: flex; }
   #setbox { position: relative; width: min(94vw, 640px); aspect-ratio: 2048 / 768; }
   #setbox img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .sz { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); background: transparent; border: 0; border-radius: 99px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .sz.choisi { box-shadow: 0 0 0 3px #fff, 0 0 14px 4px rgba(255,255,255,.7); }
+  .sz.choisi { outline: 3px solid #fff; background: rgba(255,255,255,.22); }
+
+  /* ---------- Modale Pseudo ---------- */
+  #pseudo-modal {
+    position: fixed; inset: 0; z-index: 22;
+    display: none; justify-content: center; align-items: flex-start;
+    padding-top: 16dvh;
+    background: rgba(0, 0, 0, .65);
+  }
+  #pseudo-modal.ouvert { display: flex; }
+  #pseudobox {
+    width: min(88vw, 380px);
+    padding: 22px 20px;
+    background: rgba(244, 238, 255, .97);
+    border: 3px solid #9b7fe0;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    display: flex; flex-direction: column; gap: 14px;
+    text-align: center;
+  }
+  #pseudobox label { color: var(--texte); font-weight: bold; font-size: 18px; letter-spacing: .04em; }
+  #pseudo-input {
+    width: 100%; padding: 12px 16px; font-size: 18px; font-weight: bold; text-align: center;
+    color: #2d1f5e; background: #fff; border: 2px solid #9b7fe0; border-radius: 99px; outline: none;
+  }
+  #pseudo-input:focus { border-color: #7a0030; }
+  .pseudo-actions { display: flex; gap: 10px; justify-content: center; }
+  .pseudo-actions button {
+    flex: 1; padding: 10px 14px; font-size: 16px; font-weight: bold; border-radius: 99px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #pseudo-cancel { background: rgba(220, 212, 242, .9); color: #4b3a99; border: 2px solid #9b7fe0; }
+  #pseudo-ok { background: #9b7fe0; color: #fff; border: 2px solid #7b5ec9; }
 </style>
 </head>
 <body>
+  <div id="loader">
+    <img src="place/overlay/load_spin.webp" alt="">
+    <span>Chargement...</span>
+  </div>
+
   <div id="menu">
     <div class="fond"></div>
     <div id="stage">
       <div id="cadre">
-        <img src="place/overlay/menu_tableaux.png" alt="" draggable="false">
+        <img src="place/overlay/menu_tableaux.webp" alt="" draggable="false">
         <div class="titre" style="--x:7.5%; --w:84.3%; --y:4.1%; --h:8.4%; --fs:9cqw">YUREI</div>
         <button class="zone" data-action="nouvelle" style="--y:23.4%; --h:16.1%">Nouvelle partie</button>
         <button class="zone" data-action="plus"     style="--y:41%;   --h:15.3%">Plus</button>
@@ -143,7 +319,7 @@
     </div>
     <div id="sub" class="sub">
       <div id="subbox" class="subbox" style="--w0:1227; --h0:1282">
-        <img src="place/overlay/saves.png" alt="" draggable="false">
+        <img src="place/overlay/saves.webp" alt="" draggable="false">
         <div class="titre" id="subtitre" style="--x:25.3%; --w:50.5%; --y:10.8%; --h:10.1%; --fs:5.5cqw"></div>
         <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:25.6%; --h:11.6%; --fs:5.4cqw"></button>
         <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:39.3%; --h:11.6%; --fs:5.4cqw"></button>
@@ -155,7 +331,7 @@
 
     <div id="gal" class="sub">
       <div id="galbox" class="subbox" style="--w0:1226; --h0:1283">
-        <img src="place/overlay/gallerie.png" alt="" draggable="false">
+        <img src="place/overlay/gallerie.webp" alt="" draggable="false">
         <button class="fl" id="gprev" style="left:2.8%" aria-label="Page précédente"></button>
         <button class="fl" id="gnext" style="left:89.4%" aria-label="Page suivante"></button>
         <span class="pt" style="left:calc(43.8% - 1.5cqw)"></span>
@@ -181,6 +357,7 @@
       <img id="pabar" alt="" draggable="false">
       <div id="heure"></div>
       <div id="pa-txt"></div>
+      <button id="btn-map" type="button">Carte</button>
       <img id="noeud2" class="noeud" alt="" draggable="false">
       <div id="choix"></div>
       <img id="son-img" alt="" draggable="false">
@@ -188,6 +365,18 @@
       <button id="btn-son" aria-label="Musique"></button>
       <button id="btn-love" aria-label="Love points"></button>
       <div id="lp"><img id="lp-img" alt="" draggable="false"></div>
+      <div id="map" aria-label="Carte du chapitre">
+        <div class="map-top">
+          <div id="map-titre">Carte</div>
+          <button id="map-close" type="button">Fermer</button>
+        </div>
+        <div class="map-stage">
+          <div id="map-cadre" class="map-cadre">
+            <img id="map-img" alt="" draggable="false">
+          </div>
+        </div>
+        <div id="map-hint">Sélectionne un lieu pour te déplacer</div>
+      </div>
     </div>
   </div>
 
@@ -196,39 +385,183 @@
 
   <div id="params">
     <div id="setbox">
-      <img src="place/overlay/settings.png" alt="" draggable="false">
+      <img src="place/overlay/settings.webp" alt="" draggable="false">
       <button class="sz" data-act="recommencer" style="--x:19.6%; --y:14.5%; --w:60.7%; --h:19.7%"></button>
       <button class="sz" data-act="menu"        style="--x:19.6%; --y:37.9%; --w:60.7%; --h:19.8%"></button>
       <button class="sz" data-act="ok"          style="--x:16.9%; --y:62.8%; --w:66.2%; --h:21.5%"></button>
     </div>
   </div>
 
+  <div id="pseudo-modal">
+    <form id="pseudobox" autocomplete="off">
+      <label for="pseudo-input">Entre ton pseudo</label>
+      <input id="pseudo-input" type="text" maxlength="16" enterkeyhint="done" placeholder="Ton prénom...">
+      <div class="pseudo-actions">
+        <button type="button" id="pseudo-cancel">Annuler</button>
+        <button type="submit" id="pseudo-ok">Valider</button>
+      </div>
+    </form>
+  </div>
+
 <script src="pa.js"></script>
-<script src="persos.js"></script>
-<script src="layout.js"></script>
+<script>
+  const RATIO = 852 / 1846;
+  const BAR_BBOX = [
+    [0.0326, 0.2380, 0.9349, 0.5239],
+    [0.0624, 0.1883, 0.8751, 0.4038],
+    [0.0571, 0.2215, 0.8858, 0.4620]
+  ];
+
+  const LIEUX = {
+    toit:      { pill: [25.59, 2.98, 48.83, 2.98], tab: [12.91, 75.73, 34.39, 2.71], panel: [6.57, 78.93, 86.85, 9.59], gear: [90.38, 4.5] },
+    classroom: { pill: [26.73, 4.72, 46.54, 2.82], tab: [14.07, 75.87, 33.06, 3.2],  panel: [5.63, 79.34, 88.75, 9.6],  gear: [91.08, 6.14] },
+    cdi:       { pill: [27.23, 4.93, 45.54, 2.93], tab: [13.62, 77.14, 32.98, 3.09], panel: [6.69, 80.55, 86.38, 8.83], gear: [89.91, 6.34] },
+    stop:      { pill: [26.88, 4.55, 44.95, 2.93], tab: [12.56, 76.44, 34.04, 2.82], panel: [6.57, 79.69, 86.5, 8.61],  gear: [89.79, 6.07] },
+    room:      { pill: [26.06, 4.6, 47.89, 3.09],  tab: [13.73, 77.25, 32.98, 3.09], panel: [6.69, 80.44, 86.62, 8.34], gear: [89.32, 5.96] },
+    coffee:    { pill: [24.88, 4.6, 48.59, 3.09],  tab: [15.38, 77.79, 31.92, 2.71], panel: [6.69, 80.72, 86.62, 8.34], gear: [90.26, 6.07] },
+    self:      { pill: [25.94, 4.6, 48.12, 2.98],  tab: [14.2, 77.63, 32.51, 2.87],  panel: [6.57, 80.77, 86.85, 8.13], gear: [89.91, 6.18] },
+    portail:   { pill: [27.58, 4.93, 44.84, 2.82], tab: [12.21, 72.26, 35.45, 2.82], panel: [6.22, 75.46, 87.56, 9.75], gear: [90.96, 6.28] },
+    cour:      { pill: [27.35, 3.9, 45.31, 2.93],  tab: [11.97, 74.11, 35.8, 2.6],   panel: [6.22, 77.3, 87.56, 9.48],  gear: [91.08, 5.31] },
+    couloir:   { pill: [26.41, 5.15, 47.18, 2.98], tab: [13.03, 75.62, 34.51, 2.87], panel: [6.22, 79.04, 87.56, 9.43], gear: [90.96, 6.66] },
+  };
+
+  const CARTES = {
+    1: {
+      image: "maps/map_ch1.webp",
+      titre: "Campus du Lycée — Matin",
+      pins: {
+        portail:   { x: 43, y: 86, label: "Portail" },
+        cour:      { x: 64, y: 71, label: "Cour" },
+        classroom: { x: 46, y: 52, label: "Salle de classe" },
+        cdi:       { x: 25, y: 31, label: "CDI" },
+        self:      { x: 76, y: 33, label: "Self" },
+        toit:      { x: 61, y: 15, label: "Toit" }
+      }
+    },
+    2: {
+      image: "maps/map_ch2.webp",
+      titre: "Festival Culturel — Stands",
+      pins: {
+        stand_crepes:  { x: 26, y: 31, label: "Stand Crêpes & Tombola", perso: "Rina" },
+        stand_quiz:    { x: 75, y: 45, label: "Stand Quiz & Accueil", perso: "Akane" },
+        stand_photo:   { x: 24, y: 58, label: "Coin Photo & Reportage", perso: "Midori" },
+        stand_boisson: { x: 76, y: 71, label: "Stand Boissons", perso: "Haru", boisson: true },
+        coin_calme:    { x: 26, y: 84, label: "Coin Lecture & Thé", perso: "Shiori" }
+      }
+    },
+    3: {
+      image: "maps/map_ch3.webp",
+      titre: "Parc d'Attractions",
+      pins: {
+        entree_parc:   { x: 46, y: 86, label: "Entrée du Parc" },
+        stands_snacks: { x: 24, y: 63, label: "Allée Snacks & Jeux" },
+        grand_huit:    { x: 71, y: 58, label: "Grand Huit" },
+        maison_hantee: { x: 25, y: 28, label: "Maison Hantée" },
+        grande_roue:   { x: 75, y: 24, label: "Grande Roue" }
+      }
+    },
+    4: {
+      image: "maps/map_ch4.webp",
+      titre: "Colline de l'Observatoire — Nuit",
+      pins: {
+        sentier_lanterne: { x: 46, y: 84, label: "Sentier aux Lanternes" },
+        passerelle_bois:  { x: 32, y: 68, label: "Passerelle aux Lucioles" },
+        sanctuaire_torii: { x: 69, y: 54, label: "Sanctuaire Torii" },
+        belvedere_vallee: { x: 26, y: 36, label: "Belvédère" },
+        banc_cerisier:    { x: 82, y: 35, label: "Cerisier Pleureur" },
+        observatoire:     { x: 67, y: 17, label: "Observatoire" }
+      }
+    },
+    5: {
+      image: "maps/map_ch5.webp",
+      titre: "Lycée — Rumeurs & Secrets",
+      pins: {
+        cour:      { x: 78, y: 84, label: "Cour" },
+        couloir:   { x: 43, y: 70, label: "Casiers & Couloir", perso: "Yuna" },
+        cdi:       { x: 23, y: 47, label: "CDI" },
+        self:      { x: 78, y: 51, label: "Self" },
+        classroom: { x: 58, y: 31, label: "Salle de classe" },
+        toit:      { x: 34, y: 15, label: "Toit" }
+      }
+    },
+    6: {
+      image: "maps/map_ch6.webp",
+      titre: "Quartier & Parc aux Cerisiers",
+      pins: {
+        cour:          { x: 63, y: 16, label: "Cour du Lycée" },
+        coffee:        { x: 24, y: 39, label: "Café Pastel" },
+        salle_musique: { x: 79, y: 42, label: "Salle de Musique", perso: "Ren" },
+        parc_cerisier: { x: 46, y: 67, label: "Parc aux Cerisiers" },
+        rue_soir:      { x: 78, y: 88, label: "Rue Résidentielle" }
+      }
+    },
+    7: {
+      image: "maps/map_ch7.webp",
+      titre: "Grand Final — Crépuscule",
+      pins: {
+        cour:          { x: 25, y: 82, label: "Cour & Gymnase", perso: "Ren" },
+        pont_riviere:  { x: 56, y: 65, label: "Pont sur la Rivière" },
+        quartier_soir: { x: 77, y: 52, label: "Rue Commerçante" },
+        parc_lanterne: { x: 18, y: 35, label: "Belvédère aux Lanternes" },
+        observatoire:  { x: 77, y: 22, label: "Observatoire", perso: "Yuna" }
+      }
+    }
+  };
+
+  const PERSOS = {
+    "Haru":   { dossier: "Haru",   pre: "hugo_",  pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+    "Midori": { dossier: "Midori", pre: "maeva_", pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+    "Shiori": { dossier: "Shiori", pre: "ines-",  pad: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+    "Akane":  { dossier: "Akane",  pre: "jade_",  pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+    "Rina":   { dossier: "Rina",   pre: "lea-",   pad: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+    "Ren":    { dossier: "Ren",    pre: "ren_",   pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+    "Yuna":   { dossier: "Yuna",   pre: "yuna_",  pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12], psycho:[17] } }
+  };
+</script>
 <script>
   if (location.search.includes("debug")) document.body.classList.add("debug");
   document.documentElement.style.setProperty("--ratio", RATIO);
 
-  const SPRITE_GAP = 0;           // espace (% de la hauteur) entre le bas des sprites et le haut du panneau de texte
-  const WEBP = true;              // true après avoir lancé optimiser.py (images .webp beaucoup plus légères)
+  const SPRITE_GAP = 0;
   const BASE = "place/", CLE = "yurei_save";
   const CH = {};
   const $ = s => document.querySelector(s);
-  const X = ext => WEBP ? ".webp" : ext;
 
-  // ---------- Réglages à adapter ----------
-  const MUSIQUE = "audio/boby.mp3";   // chemin du fichier de musique (à adapter)
-  const CH_TITRES = ["Cours", "Festival", "Parc d'attraction", "Pleine lune"];   // 4 lignes max dans le menu Chapitres
+  const MUSIQUE = "audio/boby.m4a";
+  const CH_TITRES = [
+    "Cours",
+    "Festival",
+    "Parc d'attraction",
+    "Pleine lune",
+    "Rumeurs & Secrets",
+    "Quartier & Cerisiers",
+    "Grand Final"
+  ];
 
-  // ---------- Stockage : la galerie et la progression ne sont jamais touchées par reset() ----------
-  const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son";
+  const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo";
   function lire(cle, def) { try { const v = JSON.parse(localStorage.getItem(cle)); return v === null || v === undefined ? def : v; } catch (e) { return def; } }
   function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
   const lireSave = () => lire(CLE, null);
   const progression = () => { const p = lire(CLE_PROG, {}); p.max = p.max || 0; p.snaps = p.snaps || {}; return p; };
   function maxChap() { const s = lireSave(); return Math.max(1, progression().max, s ? s.chap : 0); }
-  const urlIll = id => BASE + (WEBP ? id.replace(/\.\w+$/, ".webp") : id);
+  const urlIll = id => BASE + id.replace(/\.\w+$/, ".webp");
+
+  let PSEUDO = lire(CLE_PSEUDO, "Alex");
+  function getVoisin() {
+    if (FLAGS.pl_R || FLAGS.f5_rina || FLAGS.f6_rina || FLAGS.f7_rina) return "Rina";
+    if (FLAGS.pl_S || FLAGS.f5_shiori || FLAGS.f6_shiori || FLAGS.f7_shiori) return "Shiori";
+    if (FLAGS.pl_Mi || FLAGS.f5_midori || FLAGS.f6_midori || FLAGS.f7_midori) return "Midori";
+    if (FLAGS.pl_A || FLAGS.f5_akane || FLAGS.f6_akane || FLAGS.f7_akane) return "Akane";
+    if (FLAGS.pl_H || FLAGS.f5_haru || FLAGS.f6_haru || FLAGS.f7_haru) return "Haru";
+    return "ton voisin";
+  }
+  function formaterTexte(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/\{pseudo\}/g, PSEUDO)
+      .replace(/\{voisin\}/g, getVoisin());
+  }
+
   function gagner(id) {
     const g = lire(CLE_GAL, []);
     if (g.includes(id)) return false;
@@ -237,22 +570,20 @@
     return true;
   }
 
-  // Illustration de fin de chapitre : le perso avec le plus de love s'il atteint le seuil, sinon ILL_AMITIE.
-  // Fichiers : place/illustrations/ch<n>_<nom en minuscules>.webp (ex : ch1_shiori.webp, ch2_haru.webp)
-  const ILL_SEUIL = 60;          // love minimum du perso le plus proche
-  const ILL_AMITIE = "Haru";     // illustration si personne n'atteint le seuil ("" = aucune)
+  const ILL_SEUIL = 60;
+  const ILL_AMITIE = "Haru";
   function illustrationChap(n) {
     const top = topLove(), nom = top && LOVE[top] >= ILL_SEUIL ? top : ILL_AMITIE;
     return nom ? "illustrations/ch" + n + "_" + nom.toLowerCase() + ".webp" : null;
   }
   let apresVue = null;
   function finChapitre(cb) {
-    const id = lignes === CH[chap] ? illustrationChap(chap) : null;   // pas d'illustration sur l'écran "Suite à venir"
+    const id = lignes === CH[chap] ? illustrationChap(chap) : null;
     if (!id) return cb();
     occupe = true;
     img(urlIll(id)).then(im => {
       if (!im.naturalWidth) { console.warn("Illustration introuvable : " + urlIll(id)); return cb(); }
-      if (!gagner(id)) return cb();                                   // déjà dans la galerie : on enchaîne
+      if (!gagner(id)) return cb();
       apresVue = cb;
       $("#vue img").src = urlIll(id);
       $("#vue").classList.add("on");
@@ -261,10 +592,9 @@
 
   // ---------- Musique ----------
   const audio = new Audio(MUSIQUE);
-  audio.loop = true; audio.volume = 0.5; audio.preload = "none";
+  audio.loop = true; audio.volume = 0.5; audio.preload = "metadata";
   let sonOn = lire(CLE_SON, true);
-  function lancerMusique() { if (sonOn) audio.play().catch(() => {}); }   // à appeler dans un clic (iOS)
-  // Le speaker (sans les ondes) garde exactement la même taille et la même place dans les deux états : seules les ondes de soundon dépassent.
+  function lancerMusique() { if (sonOn) audio.play().catch(() => {}); }
   function majSon() {
     const s = SON[sonOn ? "on" : "off"], [bx, by, bw, bh] = s.corps, g = G.son, im = $("#son-img");
     im.src = urlOv(s.f);
@@ -277,9 +607,9 @@
   const bag = {}, dernier = {};
 
   function reset() {
-    LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30 };
+    LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30, "Haru": 30 };
     FLAGS = {}; FOCUS = null;
-    ETAT = { lieu: "classroom", c: 0, h: "08:00" };
+    ETAT = { lieu: "classroom", h: "08:00" };
   }
   reset();
 
@@ -290,17 +620,24 @@
     timerMsg = setTimeout(() => $("#message").classList.remove("visible"), 2000);
   }
 
-  // ---------- Images : cache + préchargement ----------
+  // ---------- Images : tout en .webp ----------
   const cache = {};
   function img(url) {
-    if (!cache[url]) cache[url] = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(im); im.src = url; });
+    if (!cache[url]) {
+      cache[url] = new Promise(res => {
+        const im = new Image();
+        im.onload = () => im.decode().catch(() => {}).then(() => res(im));
+        im.onerror = () => res(im);
+        im.src = url;
+      });
+    }
     return cache[url];
   }
-  const urlLieu = (l, c) => c > 0 && CURSED.includes(l) ? BASE + "cursed/c." + l + "-" + c + X(".jpg") : BASE + l + X(".PNG");
-  const urlBarre = n => BASE + "overlay/bar-pa" + n + ".png";
-  const urlOv = f => BASE + "overlay/" + f + ".png";
+  const urlLieu = l => BASE + l + ".webp";
+  const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
+  const urlOv = f => BASE + "overlay/" + f.replace(/\.\w+$/, "") + ".webp";
+  const urlMap = u => u.startsWith(BASE) ? u : BASE + u;
 
-  // Tous les sprites de l'émotion sortent avant qu'un revienne, jamais deux fois de suite le même
   function sprite(nom, emo) {
     const p = PERSOS[nom];
     if (!p || !p.e[emo]) return null;
@@ -311,17 +648,22 @@
     }
     const n = bag[k].pop();
     dernier[k] = n;
-    return BASE + "characters/" + p.dossier + "/" + p.pre + (p.pad ? String(n).padStart(2, "0") : n) + X(".png");
+    return BASE + "characters/" + p.dossier + "/" + p.pre + (p.pad ? String(n).padStart(2, "0") : n) + ".webp";
   }
 
-  // Précharge les 4 prochains sprites et les prochains fonds
   function avant() {
-    let e = { ...ETAT };
-    for (let k = i + 1; k < Math.min(lignes.length, i + 15); k++) {
+    let lCourant = ETAT.lieu, spritesPrecharges = 0;
+    for (let k = i + 1; k < Math.min(lignes.length, i + 8); k++) {
       const l = lignes[k];
-      if (l._src && k <= i + 4) img(l._src);
-      if (l.lieu) { e.lieu = l.lieu; e.c = l.c || 0; img(urlLieu(e.lieu, e.c)); }
-      else if (l.c !== undefined) { e.c = l.c; img(urlLieu(e.lieu, e.c)); }
+      if (l.lieu) lCourant = l.lieu;
+
+      const uLieu = urlLieu(lCourant);
+      if (!cache[uLieu]) img(uLieu);
+
+      if (l._src && !cache[l._src] && spritesPrecharges < 2) {
+        img(l._src);
+        spritesPrecharges++;
+      }
     }
   }
 
@@ -346,39 +688,77 @@
     d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
   }
 
+  function appliquerEffetsLigne(l) {
+    if (l._fait === i) return;
+    l._fait = i;
+    if (l.clear) [].concat(l.clear).forEach(f => { delete FLAGS[f]; });
+    if (l.set) [].concat(l.set).forEach(f => { FLAGS[f] = true; });
+    if (l.lieu === "stand_haru" || l.lieu === "stand_boisson") {
+      FLAGS.boisson_haru = true;
+    }
+    if (l.love) {
+      const top = topLove();
+      for (const cle in l.love) {
+        const nom = cle === "@top" ? top : cle;
+        let gain = l.love[cle];
+        if (FLAGS.boisson_haru && gain > 0 && nom !== "Haru") {
+          gain += 3;
+          delete FLAGS.boisson_haru;
+          msg("Boisson fraîche d'Haru offerte : +3 Love Points !");
+        }
+        LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + gain));
+        FOCUS = nom; delta(nom, gain);
+      }
+    }
+  }
+
   async function afficher() {
     const tk = ++token, l = lignes[i];
     occupe = true;
-    if (l.lieu) { ETAT.lieu = l.lieu; ETAT.c = l.c || 0; } else if (l.c !== undefined) ETAT.c = l.c;
+    if (l.va) {
+      const cible = lignes.findIndex(x => x.id === l.va);
+      if (cible !== -1) {
+        i = cible;
+        return afficher();
+      }
+    }
+    appliquerEffetsLigne(l);
+    if (l.lieu) ETAT.lieu = l.lieu;
     if (l.h) ETAT.h = l.h;
-    const ub = urlLieu(ETAT.lieu, ETAT.c), niv = Math.min(ETAT.c, 2) + 1;
-    const lent = setTimeout(() => msg("Chargement..."), 500);
-    await Promise.all([img(ub), ...FICHIERS_OV.map(f => img(urlOv(f))), l._src ? img(l._src) : 0]);
-    clearTimeout(lent);
+    const ub = urlLieu(ETAT.lieu);
+
+    const aCharger = [];
+    if (!cache[ub]) aCharger.push(img(ub));
+    if (l._src && !cache[l._src]) aCharger.push(img(l._src));
+
+    if (aCharger.length) {
+      const lent = setTimeout(() => msg("Chargement..."), 500);
+      await Promise.all(aCharger);
+      clearTimeout(lent);
+    }
     if (tk !== token) return;
     if (l.ill) gagner(l.ill);
 
     $("#bg").src = ub;
-    $("#nom").textContent = l.n || "";
-    $("#texte").textContent = texteLigne(l);
+    $("#nom").textContent = formaterTexte(l.n || "");
+    $("#texte").textContent = formaterTexte(texteLigne(l));
     $("#heure").textContent = ETAT.h;
-    $("#heure").style.color = $("#pa-txt").style.color = niv === 1 ? "#4b3a99" : "#1d3d99";   // couleur du texte selon le niveau cursed
-    // sprite posé juste au-dessus du panneau
+
     const sb = $("#spritebox");
     if (l._src) { $("#sprite").src = l._src; sb.style.display = "flex"; sb.style.bottom = (100 - G.panneauHaut + SPRITE_GAP) + "%"; }
     else sb.style.display = "none";
-    // choix
+
     const ch = $("#choix");
     ch.innerHTML = "";
     if (l.choix) {
       l.choix.forEach(o => {
         const ouvert = condOk(o.si);
-        if (!ouvert && o.secret) return;   // secret : invisible tant que la condition n'est pas remplie
+        if (!ouvert && o.secret) return;
         const bt = document.createElement("button");
-        bt.textContent = o.t;
-        if (!ouvert) {                     // sinon : visible mais grisé, avec un indice facultatif (o.lock)
+        bt.textContent = formaterTexte(o.t);
+        if (!ouvert) {
           bt.classList.add("locked"); bt.disabled = true;
-          if (o.lock) { const s = document.createElement("small"); s.textContent = o.lock; bt.appendChild(s); }
+          if (o.lock) { const s = document.createElement("small"); s.textContent = formaterTexte(o.lock); bt.appendChild(s); }
         }
         bt.addEventListener("click", e => { e.stopPropagation(); choisir(o); });
         ch.appendChild(bt);
@@ -390,14 +770,132 @@
     avant();
   }
 
+  // ---------- Carte interactive (#map) ----------
+  function parlerSurZone(zoneId, pin) {
+    if (pin && pin.perso) return pin.perso;
+    const idx = lignes.findIndex((l, k) => k >= i && l.lieu === zoneId && l.n && l.n !== "{pseudo}");
+    if (idx !== -1) return lignes[idx].n;
+    const idxAny = lignes.findIndex(l => l.lieu === zoneId && l.n && l.n !== "{pseudo}");
+    return idxAny !== -1 ? lignes[idxAny].n : null;
+  }
+
+  function cibleLignePourLieu(zoneId) {
+    const after = lignes.findIndex((l, k) => k > i && l.lieu === zoneId);
+    if (after !== -1) return after;
+    const any = lignes.findIndex(l => l.lieu === zoneId);
+    return any;
+  }
+
+  function fermerMap() {
+    $("#map").classList.remove("on");
+  }
+
+  async function allerLieu(zoneId, pin) {
+    if (occupe) return;
+    if (zoneId === ETAT.lieu) {
+      msg("Tu es déjà ici");
+      return;
+    }
+    if (!PA.depenser()) {
+      msg("Plus de PA, attends un peu");
+      return;
+    }
+    fermerMap();
+    if (pin && pin.boisson) {
+      FLAGS.boisson_haru = true;
+      msg("Haru te file une boisson fraîche !");
+    }
+    ETAT.lieu = zoneId;
+    const idx = cibleLignePourLieu(zoneId);
+    if (idx !== -1) {
+      i = idx;
+      await afficher();
+    } else {
+      const ub = urlLieu(zoneId);
+      await img(ub);
+      $("#bg").src = ub;
+    }
+    sauver();
+  }
+
+  async function ouvrirMap() {
+    if (occupe || lignes[i]?.choix) return;
+    const carte = CARTES[chap] || CARTES[1];
+    const mapUrl = urlMap(carte.image);
+    const hereUrl = urlOv("here");
+    const pinsEntries = Object.entries(carte.pins || {});
+    const talkers = pinsEntries.map(([zid, p]) => parlerSurZone(zid, p)).filter(Boolean);
+    const urls = [mapUrl, hereUrl, ...talkers.map(urlSelfie)];
+
+    const lent = setTimeout(() => msg("Chargement carte..."), 400);
+    await Promise.all(urls.map(img));
+    clearTimeout(lent);
+
+    $("#map-titre").textContent = carte.titre || ("Chapitre " + chap);
+    $("#map-img").src = mapUrl;
+    $("#map-hint").textContent = FLAGS.boisson_haru
+      ? "Tu as une boisson fraîche d'Haru : offre-la à une fille !"
+      : "Sélectionne un lieu pour te déplacer";
+
+    const cadre = $("#map-cadre");
+    cadre.querySelectorAll(".map-pin").forEach(el => el.remove());
+
+    pinsEntries.forEach(([zid, pin]) => {
+      const estIci = zid === ETAT.lieu;
+      const talker = estIci ? null : parlerSurZone(zid, pin);
+
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "map-pin" + (estIci ? " ici" : "");
+      bt.style.setProperty("--px", pin.x + "%");
+      bt.style.setProperty("--py", pin.y + "%");
+
+      const vis = document.createElement("span");
+      vis.className = "map-pin-visual";
+
+      const hereIm = document.createElement("img");
+      hereIm.className = "map-pin-here";
+      hereIm.src = hereUrl;
+      hereIm.alt = "";
+      hereIm.draggable = false;
+      vis.appendChild(hereIm);
+
+      if (talker && PERSOS[talker]) {
+        const sIm = document.createElement("img");
+        sIm.className = "map-pin-selfie";
+        sIm.src = urlSelfie(talker);
+        sIm.alt = talker;
+        sIm.draggable = false;
+        sIm.onerror = () => { sIm.style.display = "none"; };
+        vis.appendChild(sIm);
+      }
+
+      const badge = document.createElement("span");
+      badge.className = "map-pin-badge";
+      badge.textContent = estIci ? (pin.label + " (Ici)") : (talker ? pin.label + " · " + talker : pin.label);
+
+      bt.appendChild(vis);
+      bt.appendChild(badge);
+      bt.addEventListener("click", e => {
+        e.stopPropagation();
+        allerLieu(zid, pin);
+      });
+      cadre.appendChild(bt);
+    });
+
+    $("#map").classList.add("on");
+  }
+
+  $("#btn-map").addEventListener("click", e => { e.stopPropagation(); ouvrirMap(); });
+  $("#map-close").addEventListener("click", e => { e.stopPropagation(); fermerMap(); });
+  $("#map").addEventListener("click", e => { e.stopPropagation(); });
+
   // ---------- Déroulement ----------
-  // Perso avec le plus de love (égalité : le premier dans LOVE)
   function topLove() {
     let best = null;
     for (const nom in LOVE) if (best === null || LOVE[nom] > LOVE[best]) best = nom;
     return best;
   }
-  // Une condition : "Rina>=40", "Rina<25", "flag", "!flag", "top:Rina"
   function condUnit(c) {
     let m = /^top:(\S+)$/.exec(c);
     if (m) return topLove() === m[1];
@@ -405,26 +903,24 @@
     if (m) { const v = LOVE[m[1]] || 0; return m[2] === ">=" ? v >= +m[3] : v < +m[3]; }
     return c[0] === "!" ? !FLAGS[c.slice(1)] : !!FLAGS[c];
   }
-  // "&" = ET, "|" = OU (le ET passe avant le OU) : "Shiori>=36|voisin_shiori", "voisin_akane&!akane_critique"
   function condOk(c) {
     if (!c) return true;
     return c.split("|").some(g => g.split("&").every(condUnit));
   }
 
-  // Niveau de love d'un perso : sert à choisir la version d'une réplique (t = { froid, neutre, ami, proche })
-  const SEUILS = { froid: 25, neutre: 40, ami: 60 };   // < 25 froid, < 40 neutre, < 60 ami, sinon proche
+  const SEUILS = { froid: 25, neutre: 40, ami: 60 };
   const NIV = ["froid", "neutre", "ami", "proche"];
   function niveau(nom) {
     const v = LOVE[nom];
-    if (v === undefined) return "neutre";   // perso sans jauge (ex : Haru)
+    if (v === undefined) return "neutre";
     if (v < SEUILS.froid) return "froid";
     if (v < SEUILS.neutre) return "neutre";
     if (v < SEUILS.ami) return "ami";
     return "proche";
   }
   function texteLigne(l) {
-    if (typeof l.t !== "object") return l.t;
-    for (let j = NIV.indexOf(niveau(l.n)); j >= 0; j--) if (l.t[NIV[j]]) return l.t[NIV[j]];   // version manquante : on descend d'un niveau
+    if (typeof l.t !== "object") return l.t || "";
+    for (let j = NIV.indexOf(niveau(l.n)); j >= 0; j--) if (l.t[NIV[j]]) return l.t[NIV[j]];
     return Object.values(l.t)[0];
   }
   function suivant() {
@@ -442,15 +938,28 @@
       .catch(() => cb(false));
   }
 
-  // tp = true : arrivée par le menu Chapitres (ou test) : ne modifie ni les déblocages ni les points d'arrivée
+  async function prechargerChapitre(listeLignes) {
+    const urls = new Set([urlLieu(ETAT.lieu), ...FICHIERS_OV.map(urlOv)]);
+    listeLignes.forEach(l => { if (l.lieu) urls.add(urlLieu(l.lieu)); });
+    await Promise.all([...urls].map(img));
+  }
+
   function demarrerChap(n, ligne = 0, tp = false) {
-    charger(n, ok => {
-      if (!ok) { lignes = [{ t: "Suite à venir." }]; i = 0; afficher(); return; }
+    $("#loader").classList.add("on");
+    charger(n, async ok => {
+      if (!ok) {
+        $("#loader").classList.remove("on");
+        lignes = [{ t: "Suite à venir." }]; i = 0; afficher(); return;
+      }
       chap = n; lignes = CH[n]; i = ligne;
+      lignes.forEach(l => { delete l._fait; });
       const pr = progression();
       if (ligne === 0) snap = { love: { ...LOVE }, flags: { ...FLAGS }, etat: { ...ETAT }, focus: FOCUS };
       else if (pr.snaps[n]) snap = pr.snaps[n];
       if (!tp) { pr.max = Math.max(pr.max, n); if (ligne === 0) pr.snaps[n] = snap; ecrire(CLE_PROG, pr); }
+
+      await prechargerChapitre(lignes);
+      $("#loader").classList.remove("on");
       $("#menu").style.display = "none";
       $("#jeu").classList.add("on");
       afficher(); sauver();
@@ -463,16 +972,20 @@
     if (!PA.depenser()) { msg("Plus de PA, attends un peu"); return; }
     suivant();
   }
-  // Effets d'un choix. o.alt = [{ si, love, flag }] : le premier effet dont la condition passe est appliqué.
-  // Dans love, la clé "@top" désigne le perso qui a le plus de love. o.flag peut être un texte ou une liste.
   function appliquer(o) {
     const e = o.alt ? (o.alt.find(a => condOk(a.si)) || {}) : o;
     if (e.love) {
       const top = topLove();
       for (const cle in e.love) {
         const nom = cle === "@top" ? top : cle;
-        LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + e.love[cle]));
-        FOCUS = nom; delta(nom, e.love[cle]);
+        let gain = e.love[cle];
+        if (FLAGS.boisson_haru && gain > 0 && nom !== "Haru") {
+          gain += 3;
+          delete FLAGS.boisson_haru;
+          msg("Boisson fraîche d'Haru offerte : +3 Love Points !");
+        }
+        LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + gain));
+        FOCUS = nom; delta(nom, gain);
       }
     }
     [].concat(e.flag || []).forEach(f => { FLAGS[f] = true; });
@@ -504,9 +1017,42 @@
     demarrerChap(chap, 0, true);
   }
 
+  // ---------- Modale Pseudo ----------
+  function ouvrirPseudo() {
+    $("#pseudo-input").value = PSEUDO;
+    $("#pseudo-modal").classList.add("ouvert");
+    majFlou();
+    requestAnimationFrame(() => {
+      $("#pseudo-input").focus();
+      $("#pseudo-input").select();
+    });
+  }
+  function fermerPseudo() {
+    $("#pseudo-input").blur();
+    $("#pseudo-modal").classList.remove("ouvert");
+    majFlou();
+  }
+  $("#pseudobox").addEventListener("submit", e => {
+    e.preventDefault();
+    const val = $("#pseudo-input").value.trim();
+    if (val) {
+      PSEUDO = val;
+      ecrire(CLE_PSEUDO, PSEUDO);
+      msg("Pseudo enregistré : " + PSEUDO);
+      if ($("#sub").classList.contains("on") && $("#subtitre").textContent === "PLUS") {
+        ouvrirSub("plus");
+      }
+      if ($("#jeu").classList.contains("on") && lignes[i]) {
+        afficher();
+      }
+    }
+    fermerPseudo();
+  });
+  $("#pseudo-cancel").addEventListener("click", fermerPseudo);
+
   // ---------- Menu et Settings ----------
   function majFlou() {
-    const p = $("#params").classList.contains("ouvert");
+    const p = $("#params").classList.contains("ouvert") || $("#pseudo-modal").classList.contains("ouvert");
     const sous = $("#sub").classList.contains("on") || $("#gal").classList.contains("on");
     $("#menu").classList.toggle("flou2", p || sous);
     $("#menu").classList.toggle("sous", sous);
@@ -560,7 +1106,7 @@
     if (mode === "plus") {
       titre = "PLUS"; subBack = fermerSub;
       items = [
-        ["Settings", true, () => ouvrirParams()],
+        ["Pseudo : " + PSEUDO, true, () => ouvrirPseudo()],
         ["Last save", true, () => { if (!lireSave()) { msg("Aucune sauvegarde"); return; } lancerMusique(); fermerSub(); chargerSave(); }],
         ["Chapters", true, () => ouvrirSub("chaps")],
         ["Gallery", true, () => ouvrirGal()]
@@ -568,7 +1114,7 @@
     } else {
       titre = "CHAPITRES"; subBack = () => ouvrirSub("plus");
       const m = maxChap();
-      items = CH_TITRES.slice(0, 4).map((t, k) => [k < m ? (k + 1) + ". " + t : "???", k < m, () => allerChap(k + 1)]);
+      items = CH_TITRES.slice(0, 7).map((t, k) => [k < m ? (k + 1) + ". " + t : "???", k < m, () => allerChap(k + 1)]);
     }
     $("#subtitre").textContent = titre;
     document.querySelectorAll("#sub .sl").forEach((b, k) => {
@@ -581,7 +1127,6 @@
   }
   $("#sub-back").addEventListener("click", () => subBack());
 
-  // Téléportation : état du joueur à sa première arrivée dans le chapitre. Écrase la sauvegarde.
   function allerChap(n) {
     const sv = progression().snaps[n];
     let st = sv;
@@ -595,7 +1140,7 @@
     demarrerChap(n, 0, true);
   }
 
-  // Galerie : 12 cases par page, 4 pages. Illustrations dans localStorage (yurei_galerie), jamais effacées par le jeu.
+  // Galerie
   const GC = [13.05, 32.05, 50.9, 69.8], GR = [24.8, 41.7, 58.8];
   let gPage = 0;
   for (let k = 0; k < 12; k++) {
@@ -622,35 +1167,30 @@
     if (f) f();
   });
 
-  // ---------- Overlays communs à tous les lieux ----------
-  // Toutes les mesures sont en pixels dans les images. Si tu changes une image, mets à jour les nombres correspondants.
+  // ---------- Overlays communs ----------
   const OV = {
     bulle: { f: "bullenoeud", w: 2688, h: 1524,
-      panneau: [112, 592, 2464, 564],    // bord extérieur du panneau : x, y, largeur, hauteur
-      texte:   [151, 632, 2386, 485],    // intérieur du panneau (zone de texte)
-      nom:     [328, 417, 879, 164],     // intérieur de l'onglet (zone du nom)
-      noeud:   { cx: 380.14, cy: 624.37, s: 0.18440, rot: -4.244, droite: 494, bas: 724 } },   // position, échelle, inclinaison (deg) du noeud dans l'image, et bord droit / bas de son dessin
+      panneau: [112, 592, 2464, 564],
+      texte:   [151, 632, 2386, 485],
+      nom:     [328, 417, 879, 164],
+      noeud:   { cx: 380.14, cy: 624.37, s: 0.18440, rot: -4.244, droite: 494, bas: 724 } },
     pa: { f: "panoeud", w: 3700, h: 1024,
-      pilule: [928, 199, 1841, 344],     // bord extérieur de la pilule
-      inter:  [962, 234, 1773, 274],     // intérieur de la pilule
-      gear:   [3289, 382.5, 358, 366],   // engrenage : centre x, centre y, largeur, hauteur
-      heure:  [1200, 380],               // zone de l'heure : x de départ, largeur
-      pa:     [2190, 540],               // zone du nombre de PA : x de départ, largeur
+      pilule: [928, 199, 1841, 344],
+      inter:  [962, 234, 1773, 274],
+      gear:   [3289, 382.5, 358, 366],
+      heure:  [1200, 380],
+      pa:     [2190, 540],
       noeud:  { cx: 1043.04, cy: 528.97, s: 0.23081, rot: -2.476 } }
   };
-  const NOEUD = { f: "noeud", w: 2048, ox: 1024.5, oy: 1023.5 };   // noeud.png : taille du canevas et point central du dessin
-  const SON = {                                                    // corps = le speaker seul, sans les ondes : x, y, largeur, hauteur
+  const NOEUD = { f: "noeud", w: 2048, ox: 1024.5, oy: 1023.5 };
+  const SON = {
     on:  { f: "soundon",  w: 1330, h: 1183, corps: [153, 205, 632, 768] },
     off: { f: "soundoff", w: 1329, h: 1183, corps: [186, 119, 807, 944] }
   };
-  // Bouton Love (love.png) : posé sous le noeud de la bulle. corps = la pilule sans la marge transparente : x, y, largeur, hauteur
-  const LOVEBTN = { f: "love", w: 2048, h: 2048, corps: [347, 742, 1354, 563],
-    larg: 13,      // largeur de la pilule à l'écran (cqw)
-    ecart: 1,      // espace entre le bas du noeud et la pilule (cqw)
-    gap: 1.2 };    // espace entre la pilule et le texte (cqw)
-  const FICHIERS_OV = [OV.bulle.f, OV.pa.f, NOEUD.f, LOVEBTN.f];
-  const PAD = [1.6, 3.2];                                          // marges du texte dans le panneau (cqw) : haut/bas, gauche/droite
-  const POS = { panneauBas: null, pilule: null };                  // null = médiane des lieux de layout.js ; sinon un % de la hauteur de l'écran de jeu (bas du panneau, centre de la pilule)
+  const LOVEBTN = { f: "love", w: 2048, h: 2048, corps: [347, 742, 1354, 563], larg: 13, ecart: 1, gap: 1.2 };
+  const FICHIERS_OV = [OV.bulle.f, OV.pa.f, NOEUD.f, LOVEBTN.f, "heart"];
+  const PAD = [1.6, 3.2];
+  const POS = { panneauBas: null, pilule: null };
   const G = {};
 
   const mediane = a => { a = a.filter(isFinite).sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
@@ -658,9 +1198,9 @@
     const ls = Object.values(LIEUX).filter(L => L && L.panel && L.pill);
     const bas = POS.panneauBas ?? (ls.length ? mediane(ls.map(L => L.panel[1] + L.panel[3])) : 96);
     const pcy = POS.pilule ?? (ls.length ? mediane(ls.map(L => L.pill[1] + L.pill[3] / 2)) : 7);
-    const c = v => v + "cqw";                                      // 1% de la hauteur = RATIO cqw
+    const c = v => v + "cqw";
     const poser = (el, x, y, w, h) => { el.style.left = c(x); el.style.top = c(y); el.style.width = c(w); el.style.height = c(h); };
-    const noeud = (el, o, k, y0) => {                              // même position, taille et inclinaison que le noeud de l'overlay
+    const noeud = (el, o, k, y0) => {
       const t = NOEUD.w * o.s * k;
       el.src = urlOv(NOEUD.f);
       el.style.width = el.style.height = c(t);
@@ -669,7 +1209,6 @@
       el.style.transform = "rotate(" + o.rot + "deg)";
     };
 
-    // Bulle : le bas du panneau est calé sur "bas"
     const b = OV.bulle, k = 100 / b.w, hb = bas / RATIO - (b.panneau[1] + b.panneau[3]) * k;
     $("#bulle").src = urlOv(b.f);
     poser($("#bulle"), 0, hb, 100, b.h * k);
@@ -677,20 +1216,19 @@
     const t = $("#texte");
     poser(t, b.texte[0] * k, hb + b.texte[1] * k, b.texte[2] * k, b.texte[3] * k);
     t.style.padding = c(PAD[0]) + " " + c(PAD[1]);
-    // Bouton Love : centré sous le noeud, dans la bulle ; le texte le contourne avec le même flottant que le noeud
+
     const Lb = LOVEBTN, kw = Lb.larg / Lb.corps[2], bw = Lb.larg, bh = Lb.corps[3] * kw;
-    const bx = b.noeud.cx * k - bw / 2, by = b.noeud.bas * k + Lb.ecart;      // by : relatif au haut de l'image de la bulle
+    const bx = b.noeud.cx * k - bw / 2, by = b.noeud.bas * k + Lb.ecart;
     if (by + bh > (b.texte[1] + b.texte[3]) * k) console.warn("Bouton love : dépasse le bas de la bulle, réduis LOVEBTN.larg");
     $("#love-img").src = urlOv(Lb.f);
     poser($("#love-img"), bx - Lb.corps[0] * kw, hb + by - Lb.corps[1] * kw, Lb.w * kw, Lb.h * kw);
     poser($("#btn-love"), bx - 0.8, hb + by - 0.8, bw + 1.6, bh + 1.6);
-    const fdroite = Math.max(b.noeud.droite * k + 1, bx + bw + Lb.gap), fbas = (b.texte[1] + b.texte[3]) * k;   // le flottant descend jusqu'au bas du texte : toutes les lignes restent à droite du bouton
+    const fdroite = Math.max(b.noeud.droite * k + 1, bx + bw + Lb.gap), fbas = (b.texte[1] + b.texte[3]) * k;
     t.style.setProperty("--fw", c(Math.max(0, fdroite - b.texte[0] * k - PAD[1])));
     t.style.setProperty("--fh", c(Math.max(0, fbas - b.texte[1] * k - PAD[0])));
     noeud($("#noeud1"), b.noeud, k, hb);
-    G.panneauHaut = (hb + b.panneau[1] * k) * RATIO;               // haut du panneau en % de la hauteur : les sprites se posent dessus
+    G.panneauHaut = (hb + b.panneau[1] * k) * RATIO;
 
-    // Barre PA : le centre de la pilule est calé sur "pcy"
     const p = OV.pa, kp = 100 / p.w, hp = pcy / RATIO - (p.pilule[1] + p.pilule[3] / 2) * kp;
     $("#pabar").src = urlOv(p.f);
     poser($("#pabar"), 0, hp, 100, p.h * kp);
@@ -698,11 +1236,9 @@
     poser($("#pa-txt"), p.pa[0] * kp, hp + p.inter[1] * kp, p.pa[1] * kp, p.inter[3] * kp);
     noeud($("#noeud2"), p.noeud, kp, hp);
 
-    // Engrenage (dans panoeud, à droite) : bouton centré dessus
     const [gx, gy, gw, gh] = p.gear, hit = Math.max(gw, gh) * 1.15 * kp;
     poser($("#btn-set"), gx * kp - hit / 2, hp + gy * kp - hit / 2, hit, hit);
 
-    // Speaker : symétrique de l'engrenage par rapport au centre de la pilule, même hauteur que l'engrenage (x --son)
     const sx = 2 * (p.pilule[0] + p.pilule[2] / 2) - gx;
     const K = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--son")) || 1;
     const h = gh * kp * K, w = h * SON.off.corps[2] / SON.off.corps[3], m = 1.2;
@@ -711,19 +1247,17 @@
   }
 
   // ---------- Panneau Love Points ----------
-  // Mesures en pixels dans lovepoint.png (ligne 1 ; les 4 autres sont décalées de "pas"). Si tu changes l'image, mets à jour les nombres.
   const PANNEAU = { f: "lovepoint", w: 1728, h: 2304,
-    boite:  [340, 485, 1074, 1333],            // partie visible du panneau (sans marge transparente) : x, y, largeur, hauteur
-    larg:   92,                                // largeur du panneau à l'écran (cqw)
-    pas:    208.5,                             // écart vertical entre deux lignes
-    cercle: { cx: 506, cy: 814.5, d: 184 },    // anneau du cercle de la photo
-    nom:    [600, 742, 230, 38],               // emplacement du nom (lavande)
-    jauge:  [696, 824, 561, 27],               // intérieur de la jauge à remplir (commence juste après le coeur)
-    coeur:  [632, 813, 52, 46],                // intérieur du coeur de la jauge : x, y, largeur, hauteur (rempli dès que le love est > 0)
-    score:  [1160, 867, 102, 44] };            // intérieur de la barre du /100, à droite du petit coeur
-  const SELFIE = { cx: 0.4995, cy: 0.4998, d: 0.9014 };   // anneau dans name_selfie.png (en fraction du carré)
-  const LP_PERSOS = ["Rina", "Shiori", "Midori", "Akane", "Haru"];   // 5 lignes, de haut en bas (Haru n'a pas de love : affiche "Ami")
-  const COEUR_PTS = [[657,823],[652,816],[644,814],[638,815],[634,819],[632,827],[633,836],[640,847],[648,854],[657,858],[665,854],[674,847],[682,837],[684,827],[682,819],[677,815],[669,814],[662,816]];   // contour de l'intérieur du coeur (px dans lovepoint.png)
+    boite:  [340, 485, 1074, 1333],
+    larg:   92,
+    pas:    208.5,
+    cercle: { cx: 506, cy: 814.5, d: 184 },
+    nom:    [600, 742, 230, 38],
+    jauge:  [682, 824, 575, 27],
+    coeur:  [632, 813, 52, 46],
+    score:  [1160, 867, 102, 44] };
+  const SELFIE = { cx: 0.4995, cy: 0.4998, d: 0.9014 };
+  const LP_PERSOS = ["Rina", "Shiori", "Midori", "Akane", "Haru"];
   const urlSelfie = n => urlOv(n.toLowerCase() + "_selfie");
   const cq = v => v + "cqw";
   const LP_LIGNES = [];
@@ -737,17 +1271,18 @@
     };
     const el = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
     poser($("#lp-img"), 0, 0, P.w, P.h);
-    const T = P.cercle.d / SELFIE.d;                                  // côté du carré du selfie dans le panneau
+    const T = P.cercle.d / SELFIE.d;
     LP_PERSOS.forEach((nom, r) => {
       const dy = r * P.pas;
       const im = el("img", "lp-selfie"); im.alt = ""; im.draggable = false;
-      im.onerror = () => { im.style.visibility = "hidden"; };         // selfie absent : on laisse la silhouette
+      im.onerror = () => { im.style.visibility = "hidden"; };
       poser(im, P.cercle.cx - SELFIE.cx * T, P.cercle.cy + dy - SELFIE.cy * T, T, T);
       const n = poser(el("div", "lp-nom"), P.nom[0], P.nom[1] + dy, P.nom[2], P.nom[3]);
       n.style.fontSize = cq(P.nom[3] * 0.78 * k); n.textContent = nom;
-      const hc = poser(el("div", "lp-heart"), P.coeur[0], P.coeur[1] + dy, P.coeur[2], P.coeur[3]);
-      hc.style.clipPath = "polygon(" + COEUR_PTS.map(q => ((q[0] - P.coeur[0]) / P.coeur[2] * 100).toFixed(1) + "% " + ((q[1] - P.coeur[1]) / P.coeur[3] * 100).toFixed(1) + "%").join(",") + ")";
       const f = poser(el("div", "lp-fill"), P.jauge[0], P.jauge[1] + dy + 1, P.jauge[2] - 1, P.jauge[3] - 2);
+      const hc = el("img", "lp-heart"); hc.alt = ""; hc.draggable = false;
+      hc.src = urlOv("heart");
+      poser(hc, P.coeur[0], P.coeur[1] + dy, P.coeur[2], P.coeur[3]);
       const sc = poser(el("div", "lp-score"), P.score[0], P.score[1] + dy, P.score[2], P.score[3]);
       LP_LIGNES.push({ nom, im, f, hc, sc, max: (P.jauge[2] - 1) * k, fs: P.score[3] * 0.55 * k });
     });
@@ -756,27 +1291,27 @@
     LP_LIGNES.forEach(R => {
       const v = LOVE[R.nom];
       R.f.style.width = cq(v === undefined ? 0 : R.max * v / 100);
-      R.hc.style.opacity = v > 0 ? .9 : 0;
+      R.hc.style.opacity = v > 0 ? 1 : 0;
       R.sc.textContent = v === undefined ? "Ami" : v + "/100";
       R.sc.style.fontSize = cq(v >= 100 ? R.fs * 0.85 : R.fs);
     });
   }
   async function ouvrirLove() {
-    const urls = [urlOv(PANNEAU.f), ...LP_PERSOS.map(urlSelfie)];
+    const urls = [urlOv(PANNEAU.f), urlOv("heart"), ...LP_PERSOS.map(urlSelfie)];
     const lent = setTimeout(() => msg("Chargement..."), 400);
     await Promise.all(urls.map(img));
     clearTimeout(lent);
     $("#lp-img").src = urls[0];
     LP_LIGNES.forEach(R => { R.im.src = urlSelfie(R.nom); });
     $("#lp").classList.add("on");
-    requestAnimationFrame(() => requestAnimationFrame(majLP));         // jauges : 0 -> valeur, avec animation
+    requestAnimationFrame(() => requestAnimationFrame(majLP));
   }
   function fermerLove() {
     $("#lp").classList.remove("on");
     LP_LIGNES.forEach(R => { R.f.style.width = "0"; R.hc.style.opacity = 0; });
   }
   $("#btn-love").addEventListener("click", e => { e.stopPropagation(); ouvrirLove(); });
-  $("#lp").addEventListener("click", e => { e.stopPropagation(); fermerLove(); });   // un tap n'importe où ferme
+  $("#lp").addEventListener("click", e => { e.stopPropagation(); fermerLove(); });
 
   // ---------- Bouton musique ----------
   $("#btn-son").addEventListener("click", e => {
@@ -785,9 +1320,9 @@
     if (sonOn) lancerMusique(); else audio.pause();
     majSon();
   });
+
   monter();
   construireLP();
-  setTimeout(() => [urlOv(PANNEAU.f), ...LP_PERSOS.map(urlSelfie)].forEach(u => img(u)), 8000);   // préchargement en fond
   majSon();
   [...FICHIERS_OV, SON.on.f, SON.off.f].forEach(f => img(urlOv(f)));
 
@@ -796,10 +1331,9 @@
 
   img(urlBarre(1));
   cropBg($("#lrot"), 1);
-  PA.onChange = v => { $("#pa-txt").textContent = v; };   // le mot "PA" est déjà dans panoeud.png
+  PA.onChange = v => { $("#pa-txt").textContent = v; };
   PA.demarrer();
 
-  // Test d'un chapitre précis sans toucher aux autres : index.html?chap=6
   const chapTest = new URLSearchParams(location.search).get("chap");
   if (chapTest) { reset(); PA.importer({ pa: PA_MAX, dernierTick: Date.now() }); demarrerChap(+chapTest, 0, true); }
 </script>
