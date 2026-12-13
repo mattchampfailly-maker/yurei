@@ -1,63 +1,277 @@
 {
- "note": "TODO: Jade comme 2e victime a confirmer",
- "lignes": [
-  {
-   "t": "Chapitre 4. Tu es Jade. Trois jours après l'enterrement.",
-   "lieu": "couloir"
-  },
-  {
-   "n": "Jade",
-   "e": "triste",
-   "t": "Elle ne répond plus à aucun message. Je continue d'écrire quand même.",
-   "lieu": "cdi"
-  },
-  {
-   "n": "Jade",
-   "e": "neutre",
-   "t": "Les cours ont repris. Comme si de rien n'était."
-  },
-  {
-   "n": "Jade",
-   "e": "colere",
-   "t": "Quelqu'un sait forcément quelque chose, et personne ne parle."
-  },
-  {
-   "n": "Jade",
-   "e": "surprise",
-   "t": "Un message ? De quel numéro ?",
-   "lieu": "room"
-  },
-  {
-   "n": "Jade",
-   "e": "neutre",
-   "t": "Rendez-vous dans ta classe, ce soir. Elle avait un secret, et je sais ce que c'était."
-  },
-  {
-   "n": "Jade",
-   "e": "honteux",
-   "t": "J'y vais seule, mais je préviens personne. Ça m'embête."
-  },
-  {
-   "t": "La salle est vide. Une porte claque derrière elle.",
-   "lieu": "classroom"
-  },
-  {
-   "n": "Jade",
-   "e": "peur",
-   "t": "Il y a quelqu'un ? C'est toi qui m'as écrit ?"
-  },
-  {
-   "n": "…",
-   "t": "…",
-   "lieu": "c.class"
-  },
-  {
-   "n": "Jade",
-   "e": "peur",
-   "t": "Non. Non, attends..."
-  },
-  {
-   "t": "Jade ne rentrera pas non plus."
-  }
- ]
-}
+  "lignes": [
+    {
+      "t": "Mardi, 08h15. Dès l'arrivée devant le portail, une rumeur électrique parcourt la cour du lycée.",
+      "lieu": "lycee_cour_matin",
+      "h": "08:15",
+      "m": "matin",
+      "clear": [
+        "cg6",
+        "f6_rina", "f6_shiori", "f6_midori", "f6_akane", "f6_haru",
+        "f6_jaloux", "f6_calme", "f6_defendu", "f6_piege", "f6_tension",
+        "f6_reconcilie", "f6_froid_persiste", "f6_cours_zen",
+        "f6_duo_complice", "f6_couloir_stop", "f6_couloir_froid"
+      ]
+    },
+    {"t": "Les élèves échangent des regards intrigués près des bancs avant la première sonnerie."},
+    {"t": "Près des escaliers, un garçon élancé au regard calme discute avec Akane, tandis que Yuna observe les alentours."},
+    {"n": "Akane", "e": "neutre", "t": "Voici la cour principale. Le bâtiment des deuxièmes années se trouve juste derrière."},
+    {"n": "Ren", "e": "content", "t": "Tout est remarquablement bien organisé ici. Merci de prendre ce temps pour nous, Akane."},
+    {"n": "Akane", "e": "honteux", "t": "C-C'est tout à fait normal, je remplis simplement mon rôle de déléguée.", "si": "top:Akane", "set": ["f6_akane"]},
+    {"n": "Akane", "e": "content", "t": "C'est tout à fait normal, c'est mon rôle de déléguée.", "si": "!top:Akane"},
+
+    {"n": "Rina", "e": "surprise", "t": "Regarde {pseudo}, ce sont les nouveaux de Tokyo ! Le garçon a une allure de mannequin !", "si": "top:Rina", "set": ["f6_rina"]},
+    {"n": "Shiori", "e": "neutre", "t": "Bonjour {pseudo}... On dirait que les nouveaux font déjà sensation.", "si": "top:Shiori", "set": ["f6_shiori"]},
+    {"n": "Midori", "e": "content", "t": "Salut {pseudo} ! T'as vu le charisme du nouveau ? On dirait un acteur de drama !", "si": "top:Midori", "set": ["f6_midori"]},
+    {"n": "Haru", "e": "content", "t": "Yo {pseudo} ! Ils ont l'air stylés les deux nouveaux, allons les saluer !", "si": "top:Haru", "set": ["f6_haru"]},
+
+    {"t": "Yuna vous aperçoit et s'approche aussitôt avec un sourire angélique."},
+    {"n": "Yuna", "e": "content", "t": "Tiens, bonjour {pseudo} ! C'est gentil d'être venu nous accueillir ce matin."},
+    {"n": "Ren", "e": "content", "t": "Bonjour à tous. Je suis Ren, enchanté de faire votre connaissance."},
+    {"n": "Ren se tourne vers ta moitié avec un sourire chaleureux et particulièrement attentif."},
+    {"n": "Ren", "e": "content", "t": "Yuna m'a beaucoup parlé de votre groupe. J'ai hâte de discuter avec toi.", "si": "f6_rina"},
+    {"n": "Ren", "e": "content", "t": "J'adore les romans que tu tiens sous le bras, Shiori. Tu as beaucoup de goût.", "si": "f6_shiori"},
+    {"n": "Ren", "e": "content", "t": "Ton appareil photo a l'air semi-pro, Midori. Tu fais de la réalisation ?", "si": "f6_midori"},
+    {"n": "Ren", "e": "content", "t": "Tu as une présence impressionnante, Akane. On sent que tout repose sur toi.", "si": "f6_akane"},
+    {"n": "Ren", "e": "content", "t": "Tu as l'air d'être le moteur de cette bande, Haru. Ravi de te rencontrer.", "si": "f6_haru"},
+    {"n": "{pseudo}", "t": "En quelques secondes, Ren a déjà trouvé le bon mot pour chacun."},
+
+    {
+      "t": "Tu sens immédiatement que Ren attire toute l'attention. Comment réagis-tu ?",
+      "choix": [
+        {
+          "t": "Rester souriant et accueillir Ren naturellement sans montrer de gêne",
+          "love": {"Rina": 5, "Shiori": 4, "Midori": 5, "Akane": 5, "Haru": 4},
+          "flag": "f6_calme"
+        },
+        {
+          "t": "Couper court poliment en te plaçant juste à côté de ta moitié",
+          "love": {"Rina": 3, "Shiori": 3, "Midori": 3, "Akane": 3, "Haru": 3},
+          "flag": "f6_jaloux"
+        }
+      ]
+    },
+    {"n": "Yuna", "e": "content", "t": "Oh, comme c'est mignon cet instinct protecteur dès huit heures du matin...", "si": "f6_jaloux"},
+    {"n": "Ren", "e": "content", "t": "Merci pour l'accueil, {pseudo}. On se retrouve en classe tout à l'heure.", "si": "f6_calme"},
+    {"t": "La cloche retentit au-dessus de la cour et les élèves commencent à monter vers les salles."},
+
+    {
+      "t": "09h00. En salle de classe, le professeur officialise l'arrivée de Ren et Yuna.",
+      "lieu": "lycee_salle_classe",
+      "h": "09:00"
+    },
+    {"t": "Les élèves murmurent pendant que le professeur présente les deux nouveaux arrivants venus de Tokyo."},
+    {"t": "Deux places sont libres : l'une juste à côté de ta moitié, l'autre derrière ton bureau."},
+    {"n": "Ren", "e": "content", "t": "Si ça ne dérange personne, je vais m'installer ici près de la fenêtre."},
+    {"t": "Ren pose son sac juste à côté de ta moitié, tandis que Yuna s'assoit derrière toi."},
+    {"n": "Yuna", "e": "content", "t": "Parfait ! Comme ça on est tous bien entourés.", "si": "f6_jaloux"},
+    {"t": "Dès les premières minutes du cours, Ren sort une trousse soignée et demande quelques repères sur le chapitre."},
+    {"n": "Rina", "e": "honteux", "t": "Elle chuchote une explication à Ren en souriant poliment.", "si": "f6_rina"},
+    {"n": "Shiori", "e": "honteux", "t": "Elle prête son stylo de rechange à Ren d'un geste timide.", "si": "f6_shiori"},
+    {"n": "Midori", "e": "content", "t": "Elle gribouille un schéma rapide sur le cahier de Ren pour lui montrer.", "si": "f6_midori"},
+    {"n": "Akane", "e": "neutre", "t": "Elle lui indique la page exacte du manuel avec son sérieux habituel.", "si": "f6_akane"},
+    {"n": "Haru", "e": "content", "t": "Il échange un check discret avec Ren quand le prof tourne le dos.", "si": "f6_haru"},
+    {"n": "{pseudo}", "t": "De mon côté, j'ai l'impression que la journée va être longue..."},
+
+    {
+      "t": "Derrière toi, Yuna tapote doucement ton épaule avec son stylo.",
+      "choix": [
+        {
+          "t": "L'ignorer et rester concentré sur le cours sans te laisser déconcentrer",
+          "love": {"Rina": 4, "Shiori": 5, "Midori": 4, "Akane": 5, "Haru": 4},
+          "flag": "f6_cours_zen"
+        },
+        {
+          "t": "Lancer un regard noir vers la rangée d'à côté",
+          "love": {"Rina": 2, "Shiori": 2, "Midori": 3, "Akane": 2, "Haru": 3},
+          "flag": "f6_jaloux"
+        }
+      ]
+    },
+    {"n": "Yuna", "e": "content", "t": "Elle étouffe un petit rire en voyant ta réaction.", "si": "f6_jaloux"},
+    {"n": "{pseudo}", "t": "Je garde le cap sur mes notes malgré le brouhaha autour de nous.", "si": "f6_cours_zen"},
+
+    {
+      "t": "12h20. Pour changer de la cantine, toute la bande rejoint un café pastel du centre-ville.",
+      "lieu": "cafe_centre_ville",
+      "h": "12:20",
+      "m": "midi"
+    },
+    {"t": "La lumière de midi traverse les grandes vitrines pendant que Yuna et Ren s'assoient avec vous."},
+    {"t": "L'odeur du café et des pâtisseries flotte dans la salle pendant que chacun commande."},
+    {"n": "Midori", "e": "content", "t": "Alors, vous venez de quel quartier de Tokyo exactement ?"},
+    {"n": "Ren", "e": "content", "t": "De Shibuya. Mais j'avoue que l'ambiance calme de votre ville me plaît beaucoup plus."},
+    {"n": "Yuna", "e": "content", "t": "Surtout l'ambiance romantique, non ? Tout le lycée ne parle que de cette photo sur la colline vendredi soir !"},
+    {"t": "Les conversations s'arrêtent net autour de la table en bois."},
+    {"n": "Yuna", "e": "neutre", "t": "Apparemment, deux personnes ici seraient déjà en couple en cachette..."},
+    {"n": "Yuna", "e": "content", "t": "Mais franchement, si quelqu'un cache sa relation comme ça, c'est peut-être qu'il n'en est pas très fier, non ?"},
+    {"n": "Rina", "e": "triste", "t": "Rina baisse les yeux sur sa tasse, soudain crispée.", "si": "f6_rina"},
+    {"n": "Shiori", "e": "triste", "t": "Shiori serre les poings sur ses genoux, visiblement blessée par la remarque.", "si": "f6_shiori"},
+    {"n": "Midori", "e": "neutre", "t": "Midori fronce les sourcils, sentant immédiatement le piège tendu par Yuna.", "si": "f6_midori"},
+    {"n": "Akane", "e": "neutre", "t": "Akane fixe Yuna d'un regard glacial, prête à répliquer.", "si": "f6_akane"},
+    {"n": "Haru", "e": "neutre", "t": "Haru pose son verre un peu trop fort sur la table.", "si": "f6_haru"},
+    {"n": "{pseudo}", "t": "Yuna a posé sa pique avec un sourire parfait, comme si elle attendait juste une faille."},
+
+    {
+      "t": "Yuna vient d'attaquer directement devant tout le groupe. Quelle est ta riposte ?",
+      "choix": [
+        {
+          "t": "« Préserver ce qui compte n'a rien à voir avec la honte, Yuna. Tu devrais essayer. »",
+          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 5},
+          "flag": "f6_defendu"
+        },
+        {
+          "t": "« Occupe-toi de tes affaires au lieu de chercher à foutre la pagaille dès ton premier jour ! »",
+          "love": {"Rina": 3, "Shiori": 2, "Midori": 4, "Akane": 2, "Haru": 4},
+          "flag": ["f6_defendu", "f6_tension"]
+        },
+        {
+          "t": "Rester silencieux et laisser passer la remarque pour éviter un scandale",
+          "love": {"Rina": 1, "Shiori": 1, "Midori": 2, "Akane": 2, "Haru": 2},
+          "flag": ["f6_piege", "f6_tension"]
+        }
+      ]
+    },
+    {"n": "Yuna", "e": "surprise", "t": "Ouh là, quelle répartie ! J'ai dû toucher un point très sensible...", "si": "f6_defendu"},
+    {"n": "Ren", "e": "neutre", "t": "Ça suffit, Yuna. On est invités à leur table, respecte un peu les gens.", "si": "f6_defendu"},
+    {"n": "Yuna", "e": "content", "t": "Personne ne répond ? C'est bien ce que je pensais, tout n'est que façade ici.", "si": "f6_piege"},
+    {"t": "Le déjeuner s'achève dans une atmosphère pesante alors que vous regagnez le lycée."},
+
+    {
+      "t": "14h15. En salle de musique, l'après-midi s'ouvre sur une répétition où Ren prend vite ses marques.",
+      "lieu": "lycee_salle_musique",
+      "h": "14:15",
+      "m": "aprem"
+    },
+    {"t": "Près du piano à queue et des guitares, Ren s'approche avec aisance de ta moitié pour accorder une partition."},
+    {"n": "Ren", "e": "content", "t": "Tu as une excellente oreille musicale. On pourrait presque jouer ce morceau à deux."},
+    {"n": "Rina", "e": "honteux", "t": "Rina sourit poliment mais jette un regard discret vers toi pour voir ta réaction.", "si": "f6_rina"},
+    {"n": "Shiori", "e": "honteux", "t": "Shiori baisse les yeux vers sa partition, mal à l'aise face à tant d'assurance.", "si": "f6_shiori"},
+    {"n": "Midori", "e": "content", "t": "Midori observe la scène en croisant les bras, attentive à l'ambiance.", "si": "f6_midori"},
+    {"n": "Akane", "e": "neutre", "t": "Akane garde une distance polie tout en notant les repères de répétition.", "si": "f6_akane"},
+    {"n": "Haru", "e": "content", "t": "Haru tape le rythme sur sa cuisse en attendant de voir ce que ça donne.", "si": "f6_haru"},
+    {"t": "Les rayons dorés de l'après-midi éclairent les pupitres tandis que chacun ajuste son instrument."},
+
+    {
+      "t": "Yuna s'appuie près de la fenêtre de la salle de musique et te glisse à voix basse :",
+      "choix": [
+        {
+          "t": "Garder le sourire et proposer un duo avec ta moitié pour reprendre la main",
+          "love": {"Rina": 5, "Shiori": 4, "Midori": 5, "Akane": 4, "Haru": 5},
+          "flag": "f6_duo_complice"
+        },
+        {
+          "t": "Intervenir immédiatement pour te placer entre Ren et ta moitié",
+          "love": {"Rina": 2, "Shiori": 3, "Midori": 2, "Akane": 3, "Haru": 3},
+          "flag": "f6_jaloux"
+        }
+      ]
+    },
+    {"n": "Yuna", "e": "content", "t": "« Regarde comme il est à l'aise... Tu ne trouves pas qu'il prend vite de la place ? »", "si": "f6_jaloux"},
+    {"n": "Rina", "e": "content", "t": "Rina se tourne aussitôt vers toi avec un grand sourire : « Oui, faisons-le ensemble, {pseudo} ! »", "si": "f6_rina&f6_duo_complice"},
+    {"n": "Shiori", "e": "content", "t": "Shiori lève les yeux vers toi avec soulagement : « Je préférerais que tu sois à côté de moi, {pseudo}... »", "si": "f6_shiori&f6_duo_complice"},
+    {"n": "Midori", "e": "content", "t": "Midori te fait un clin d'œil : « Allez {pseudo}, montre-lui comment on gère la scène ! »", "si": "f6_midori&f6_duo_complice"},
+    {"n": "Akane", "e": "content", "t": "Akane acquiesce d'un signe de tête : « Bonne idée, {pseudo}. Coordonnons-nous tous les deux. »", "si": "f6_akane&f6_duo_complice"},
+    {"n": "Haru", "e": "content", "t": "Haru rigole : « Parfait, on assure le show tous ensemble ! »", "si": "f6_haru&f6_duo_complice"},
+    {"n": "{pseudo}", "t": "La répétition se termine sur une note animée avant la fin des cours."},
+
+    {
+      "t": "15h45. À la sortie du lycée, vous faites une pause sous les cerisiers en fleurs du parc.",
+      "lieu": "parc_cerisiers_aprem",
+      "h": "15:45"
+    },
+    {"t": "Des pétales roses tombent lentement sur le chemin de pierre tandis que l'air s'adoucit."},
+    {"t": "Au loin, quelques promeneurs profitent des bancs sous la lumière dorée de fin d'après-midi."},
+    {"t": "Un peu à l'écart, vous avez enfin l'occasion de parler franchement de cette journée agitée."},
+
+    {"n": "Rina", "e": "triste", "t": "{pseudo}... Tu n'as rien dit quand Yuna a sous-entendu que tu avais honte de moi...", "si": "f6_rina&f6_piege"},
+    {"n": "Rina", "e": "triste", "t": "Et cet après-midi, j'avais l'impression que tu m'en voulais juste parce que Ren parlait musique...", "si": "f6_rina&f6_jaloux&!f6_piege"},
+    {"n": "Rina", "e": "honteux", "t": "Merci de m'avoir défendue à midi, {pseudo}... Yuna essaie vraiment de nous monter les uns contre les autres.", "si": "f6_rina&!f6_piege&!f6_jaloux"},
+
+    {"n": "Shiori", "e": "triste", "t": "Peut-être que Yuna a raison, {pseudo}... Je suis trop discrète pour être à tes côtés au grand jour.", "si": "f6_shiori&f6_piege"},
+    {"n": "Shiori", "e": "triste", "t": "Tu étais si tendu depuis ce matin à cause de Ren... Tu ne me fais pas confiance ?", "si": "f6_shiori&f6_jaloux&!f6_piege"},
+    {"n": "Shiori", "e": "honteux", "t": "Ta réponse à midi m'a fait un bien fou... Mais j'ai peur de ce que Yuna prépare encore.", "si": "f6_shiori&!f6_piege&!f6_jaloux"},
+
+    {"n": "Midori", "e": "triste", "t": "Franchement {pseudo}, j'aurais aimé que tu lui cloues le bec devant tout le monde...", "si": "f6_midori&f6_piege"},
+    {"n": "Midori", "e": "neutre", "t": "Dis-moi pas que tu fais une crise de jalousie parce que Ren s'intéresse à la musique ?", "si": "f6_midori&f6_jaloux&!f6_piege"},
+    {"n": "Midori", "e": "content", "t": "T'as géré comme un chef face à Yuna ! Mais elle n'a pas dit son dernier mot.", "si": "f6_midori&!f6_piege&!f6_jaloux"},
+
+    {"n": "Akane", "e": "neutre", "t": "Ton silence à midi a laissé Yuna croire qu'elle avait raison, {pseudo}. C'était une erreur.", "si": "f6_akane&f6_piege"},
+    {"n": "Akane", "e": "neutre", "t": "J'espère que tu ne doutes pas de moi simplement parce que Ren m'a adressé la parole.", "si": "f6_akane&f6_jaloux&!f6_piege"},
+    {"n": "Akane", "e": "content", "t": "Tu as réagi avec sang-froid à table. Yuna cherche clairement à fissurer notre groupe.", "si": "f6_akane&!f6_piege&!f6_jaloux"},
+
+    {"n": "Haru", "e": "neutre", "t": "Mec, t'as laissé Yuna balancer ses piques sans broncher, toute la table était glacée.", "si": "f6_haru&f6_piege"},
+    {"n": "Haru", "e": "content", "t": "T'as assuré face à Yuna, mais reste sur tes gardes : elle prépare un coup tordu.", "si": "f6_haru&!f6_piege"},
+
+    {
+      "t": "Sous les pétales roses, c'est le moment de dissiper les malentendus entre vous.",
+      "choix": [
+        {
+          "t": "« Pardonne-moi si j'ai mal réagi. Rien ni personne ne compte plus que toi pour moi. »",
+          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 5},
+          "flag": "f6_reconcilie"
+        },
+        {
+          "t": "« Yuna cherche juste à nous diviser. Faisons bloc et ne lui donnons plus prise. »",
+          "love": {"Rina": 4, "Shiori": 4, "Midori": 5, "Akane": 5, "Haru": 5},
+          "flag": "f6_reconcilie"
+        },
+        {
+          "t": "« J'ai juste besoin qu'on reste prudents encore un peu, c'est tout. »",
+          "love": {"Rina": 2, "Shiori": 3, "Midori": 2, "Akane": 3, "Haru": 3},
+          "flag": "f6_froid_persiste"
+        }
+      ]
+    },
+    {"n": "Rina", "e": "honteux", "t": "Elle sourit enfin et pose sa main sur la tienne sur le banc. « Merci, {pseudo}... »", "si": "f6_rina&f6_reconcilie"},
+    {"n": "Shiori", "e": "honteux", "t": "Ses yeux brillent d'émotion. « Je te crois, {pseudo}. Ne doutons plus jamais. »", "si": "f6_shiori&f6_reconcilie"},
+    {"n": "Midori", "e": "content", "t": "« Voilà le {pseudo} que je connais ! Yuna n'a aucune chance contre nous ! »", "si": "f6_midori&f6_reconcilie"},
+    {"n": "Akane", "e": "content", "t": "« Entendu. Désormais, nous avançons sur la même longueur d'onde. »", "si": "f6_akane&f6_reconcilie"},
+    {"n": "Haru", "e": "content", "t": "« C'est ça l'esprit ! On reste soudés quoi qu'elle tente ! »", "si": "f6_haru&f6_reconcilie"},
+    {"t": "Un léger malaise persiste encore dans l'air alors que le soleil décline.", "si": "f6_froid_persiste"},
+
+    {
+      "t": "16h50. Tu repasses brièvement par le couloir principal du lycée pour récupérer une affaire oubliée.",
+      "lieu": "lycee_couloir",
+      "h": "16:50"
+    },
+    {"t": "Les casiers s'étendent le long de la galerie déserte, baignée d'une lumière ambrée."},
+    {"t": "En passant près de l'escalier, tu entends Yuna chuchoter avec un sourire entendu."},
+    {"n": "Yuna", "e": "content", "t": "Parfait... la photo est prête. Ils vont enfin comprendre que tout se sait ici."},
+    {"n": "{pseudo}", "t": "Elle parlait déjà de sa mise en scène avant même de quitter le lycée."},
+
+    {
+      "t": "Tu décides de te manifester immédiatement dans le couloir.",
+      "choix": [
+        {
+          "t": "« Tu prépares encore un coup, Yuna ? Dis-le directement en face. »",
+          "love": {"Rina": 4, "Shiori": 4, "Midori": 5, "Akane": 5, "Haru": 4},
+          "flag": "f6_couloir_stop"
+        },
+        {
+          "t": "La laisser parler seule sans lui donner l'importance qu'elle cherche",
+          "love": {"Rina": 4, "Shiori": 4, "Midori": 3, "Akane": 4, "Haru": 4},
+          "flag": "f6_couloir_froid"
+        }
+      ]
+    },
+    {"n": "Yuna", "e": "surprise", "t": "Oh... {pseudo} ! Tu étais là depuis combien de temps ?", "si": "f6_couloir_stop"},
+    {"n": "{pseudo}", "t": "Assez longtemps pour voir que tu cherches des problèmes là où il n'y en a pas.", "si": "f6_couloir_stop"},
+
+    {
+      "t": "17h40. Sur le chemin du retour, la rue s'illumine peu à peu sous un ciel rose et violet.",
+      "lieu": "rue_crepuscule",
+      "h": "17:40",
+      "m": "soir"
+    },
+    {"t": "Les lampadaires s'allument le long du trottoir alors que quelques passants regagnent leurs foyers."},
+    {"t": "Soudain, une voix familière résonne derrière vous : Yuna surgit au coin de la rue, suivie de Ren."},
+    {"n": "Ren", "e": "neutre", "t": "Arrête maintenant, Yuna ! Tu vas beaucoup trop loin, rends-moi ce téléphone !"},
+    {"n": "Yuna", "e": "content", "t": "Pas question ! Ils jouent aux innocents depuis deux jours, il est temps de révéler la vérité !"},
+    {"n": "{pseudo}", "t": "Qu'est-ce que tu fabriques encore, Yuna ?"},
+    {"t": "Yuna tourne son écran vers toi : elle affiche en plein écran une photo nette prise sur le toit hier au coucher du soleil.", "set": ["cg6"]},
+    {"n": "Yuna", "e": "content", "t": "Surprise ! Là, impossible de dire que c'est flou ou pris de trop loin !"},
+    {"n": "Yuna", "e": "content", "t": "Demain après les cours, tout le groupe se retrouve à l'observatoire. Soit vous assumez devant tout le monde, soit je poste cette photo sur le réseau du lycée !"},
+    {"n": "Ren", "e": "triste", "t": "{pseudo}... Je suis désolé, je n'avais aucune idée qu'elle avait pris ça."},
+    {"n": "{pseudo}", "t": "On sera là demain, Yuna. Et cette histoire s'arrêtera là."},
+    {"t": "Fin du Chapitre 6 — À suivre dans le Chapitre 7...",
