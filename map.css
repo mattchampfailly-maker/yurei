@@ -1,0 +1,164 @@
+.map-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 12, 20, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 12px;
+}
+
+.map-overlay.is-open {
+  display: flex;
+}
+
+.map-frame {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  background: #141722;
+}
+
+.map-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.map-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(18, 22, 34, 0.82);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Zone cliquable positionnée en pourcentage sur la carte */
+.map-zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.map-zone:active .map-pin-wrap {
+  transform: scale(0.92);
+}
+
+.map-zone.is-current {
+  cursor: default;
+  z-index: 15;
+}
+
+.map-zone.is-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Pin here.png + selfie centré à l'intérieur */
+.map-pin-wrap {
+  position: relative;
+  width: 58px;
+  height: 70px;
+  transition: transform 0.15s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.map-pin-wrap__pin {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Cercle centré dans l'anneau supérieur du pin here.png */
+.map-pin-wrap__selfie {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #222638;
+}
+
+/* Badge de position actuelle ("Ici") */
+.map-here-badge {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #3b82f6;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.75);
+  animation: mapPulse 1.6s infinite;
+}
+
+@keyframes mapPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+/* Petit label discret sous le marqueur */
+.map-zone__label {
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 18, 28, 0.78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.map-zone__quest {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
