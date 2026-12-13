@@ -224,7 +224,9 @@ async function afficher() {
   if (tk !== token) return;
   if (l.ill) gagner(l.ill);
 
-  $("#bg").src = srcImg(ub);
+    const bgEl = $("#bg");
+  bgEl.onerror = () => { console.warn("Lieu introuvable :", ub); };
+  bgEl.src = srcImg(ub);
   $("#nom").textContent = formaterTexte(l.n || "");
   $("#texte").textContent = formaterTexte(texteLigne(l));
   $("#heure").textContent = ETAT.h;
