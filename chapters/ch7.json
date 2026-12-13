@@ -1,59 +1,221 @@
 {
- "note": "TODO: raison du meurtre inventee, a remplacer",
- "lignes": [
-  {
-   "t": "Chapitre 3. Tu es Maëva, quelques minutes avant la fin.",
-   "lieu": "portail"
-  },
-  {
-   "n": "Maëva",
-   "e": "content",
-   "t": "Dernière vidéo de la journée, et je rentre."
-  },
-  {
-   "n": "Maëva",
-   "e": "neutre",
-   "t": "Tu m'as suivie depuis le café ?"
-  },
-  {
-   "n": "…",
-   "t": "…",
-   "lieu": "c.portail"
-  },
-  {
-   "n": "Maëva",
-   "e": "surprise",
-   "t": "C'est toi qui as supprimé mes vidéos du groupe ? Pourquoi ?"
-  },
-  {
-   "n": "…",
-   "t": "Tu as filmé ce que personne ne devait voir."
-  },
-  {
-   "n": "Maëva",
-   "e": "honteux",
-   "t": "J'ai juste filmé ce qui était là. Je savais pas que ça comptait."
-  },
-  {
-   "n": "…",
-   "t": "Justement."
-  },
-  {
-   "n": "Maëva",
-   "e": "peur",
-   "t": "Je dirai rien, je te le jure. Laisse-moi partir."
-  },
-  {
-   "n": "…",
-   "t": "…"
-  },
-  {
-   "n": "Maëva",
-   "e": "triste",
-   "t": "Hugo... Inès... pardon."
-  },
-  {
-   "t": "Tu ne vois toujours pas son visage."
-  }
- ]
+  "lignes": [
+    {
+      "t": "Mercredi, 08h20. L'air du matin est frais et chacun sent que la journée va être décisive.",
+      "lieu": "lycee_cour_matin",
+      "h": "08:20",
+      "m": "matin",
+      "clear": [
+        "cg7",
+        "f7_rina", "f7_shiori", "f7_midori", "f7_akane", "f7_haru",
+        "f7_assumer_public", "f7_calme_ren", "f7_yuna_pardonne",
+        "f7_yuna_ferme", "f7_couple_officiel", "f7_promesse_nuit"
+      ]
+    },
+    {"t": "Quelques pétales de cerisier traînent encore sur les pavés de la cour avant la première sonnerie."},
+    {"t": "Près du portail, tu retrouves ta moitié avant que les rumeurs de la veille ne prennent trop d'ampleur."},
+    {"n": "Rina", "e": "honteux", "t": "J'ai presque pas dormi cette nuit... Mais avec toi à mes côtés, je me sens prête pour tout, {pseudo} !", "si": "top:Rina", "set": ["f7_rina"]},
+    {"n": "Shiori", "e": "honteux", "t": "Bonjour, {pseudo}... Je suis encore nerveuse à cause de la photo, mais... je te fais confiance.", "si": "top:Shiori", "set": ["f7_shiori"]},
+    {"n": "Midori", "e": "content", "t": "Salut {pseudo} ! Prêt à régler cette histoire avec Yuna sans trembler d'un poil ?", "si": "top:Midori", "set": ["f7_midori"]},
+    {"n": "Akane", "e": "neutre", "t": "Bonjour, {pseudo}. Nous devons garder la tête froide aujourd'hui, quoi que Yuna tente.", "si": "top:Akane", "set": ["f7_akane"]},
+    {"n": "Haru", "e": "content", "t": "Yo {pseudo} ! Aujourd'hui on met les choses au clair une bonne fois pour toutes !", "si": "top:Haru", "set": ["f7_haru"]},
+
+    {"t": "Le souvenir de la réconciliation sous les cerisiers vous donne de l'élan.", "si": "f6_reconcilie"},
+    {"t": "Le léger froid d'hier flotte encore entre vous, mais l'enjeu de la journée vous oblige à avancer.", "si": "f6_froid_persiste"},
+    {"n": "{pseudo}", "t": "Quoi qu'il arrive cet après-midi, on ne laissera pas Yuna dicter la suite."},
+
+    {
+      "t": "Avant de monter en classe, comment abordez-vous ce mercredi ?",
+      "choix": [
+        {
+          "t": "« Si Yuna veut jouer cartes sur table, on assumera tout avec fierté. »",
+          "love": {"Rina": 5, "Shiori": 4, "Midori": 5, "Akane": 4, "Haru": 4},
+          "flag": "f7_assumer_public"
+        },
+        {
+          "t": "« On garde notre calme et on refuse de se laisser dicter notre rythme par Yuna. »",
+          "love": {"Rina": 4, "Shiori": 5, "Midori": 4, "Akane": 5, "Haru": 5},
+          "flag": "f7_calme_ren"
+        }
+      ]
+    },
+    {"n": "Rina", "e": "honteux", "t": "« O-Ouais ! Je n'ai plus envie de me cacher ! »", "si": "f7_rina&f7_assumer_public"},
+    {"n": "Shiori", "e": "content", "t": "« Merci de me rassurer, {pseudo}... Ça me donne du courage. »", "si": "f7_shiori&f7_calme_ren"},
+    {"n": "Midori", "e": "content", "t": "« J'adore l'idée ! On va lui clouer le bec en beauté ! »", "si": "f7_midori&f7_assumer_public"},
+    {"n": "Akane", "e": "content", "t": "« Parfait. La maîtrise de soi reste notre meilleure arme. »", "si": "f7_akane&f7_calme_ren"},
+    {"n": "Haru", "e": "content", "t": "« C'est carré ! On gère ça avec classe ! »", "si": "f7_haru&f7_calme_ren"},
+    {"t": "Les élèves convergent vers les escaliers alors que la matinée démarre."},
+
+    {
+      "t": "10h15. En salle de classe, les regards se tournent régulièrement vers votre rangée.",
+      "lieu": "lycee_salle_classe",
+      "h": "10:15"
+    },
+    {"t": "Le professeur poursuit son cours pendant que l'attention de la classe semble partagée."},
+    {"t": "Ren est silencieux et évite de croiser votre regard, visiblement gêné par l'attitude de sa sœur."},
+    {"n": "Ren", "e": "triste", "t": "Il baisse brièvement les yeux vers son cahier quand vous passez à côté de son bureau."},
+    {"n": "Yuna", "e": "content", "t": "Elle te fait un petit signe discret au fond de la salle : « À tout à l'heure à l'observatoire... »"},
+    {"n": "{pseudo}", "t": "Elle joue les joueuses jusqu'au bout, mais l'heure de vérité approche."},
+    {"t": "La sonnerie de la pause de midi libère finalement la salle."},
+
+    {
+      "t": "12h15. À la cafétéria, toute la bande discute à voix basse autour des plateaux.",
+      "lieu": "lycee_cafeteria",
+      "h": "12:15",
+      "m": "midi"
+    },
+    {"t": "L'ambiance est animée autour des tables, mais votre petit groupe forme un cercle soudé."},
+    {"n": "Midori", "e": "neutre", "t": "Franchement, Yuna a dépassé les bornes hier soir avec cette photo."},
+    {"n": "Haru", "e": "neutre", "t": "Ouais, on est là pour vous soutenir cet aprèm. Vous n'affronterez pas ça tout seuls."},
+    {"n": "Akane", "e": "neutre", "t": "Le conseil des élèves ne tolère aucune diffusion non consentie de photos. Si elle publie quoi que ce soit, elle en subira les conséquences."},
+    {"n": "Rina", "e": "content", "t": "Vous êtes trop géniaux les amis... Merci d'être là !", "si": "f7_rina"},
+    {"n": "Shiori", "e": "content", "t": "Ça me rassure tellement de savoir que vous êtes avec nous...", "si": "f7_shiori"},
+    {"n": "Midori", "e": "content", "t": "Normal, la team ne lâche jamais personne !", "si": "f7_midori"},
+    {"n": "Akane", "e": "content", "t": "C'est simplement la justice et la loyauté qui l'exigent.", "si": "f7_akane"},
+    {"n": "Haru", "e": "content", "t": "Toujours ensemble, jusqu'au bout !", "si": "f7_haru"},
+    {"n": "{pseudo}", "t": "Avoir le soutien de tout le monde enlève déjà une grosse pression."},
+
+    {
+      "t": "14h30. Avant de monter sur la colline, vous passez par le gymnase pour décompresser un peu.",
+      "lieu": "lycee_gymnase",
+      "h": "14:30",
+      "m": "aprem"
+    },
+    {"t": "Le soleil traverse les hautes fenêtres et éclaire le parquet ciré pendant que quelques élèves s'entraînent au fond."},
+    {"t": "Le bruit des ballons qui rebondissent et des baskets sur le bois aide à relâcher les nerfs."},
+    {"t": "Ren s'approche de vous près du banc, l'air sérieux et déterminé."},
+    {"n": "Ren", "e": "triste", "t": "{pseudo}... Je voulais te parler avant cet après-midi. Yuna a agi sans réfléchir."},
+    {"n": "Ren", "e": "neutre", "t": "Quand on a déménagé de Tokyo, elle avait peur qu'on se sente exclus... alors elle a voulu provoquer les choses à sa manière."},
+    {"n": "{pseudo}", "t": "Je vois... Elle a voulu forcer le destin à sa façon, mais elle a choisi le mauvais moyen."},
+
+    {
+      "t": "Ren attend ta réponse avant de rejoindre le reste du groupe.",
+      "choix": [
+        {
+          "t": "« Je comprends qu'elle ait voulu s'intégrer, Ren, mais elle a franchi une limite. »",
+          "love": {"Rina": 4, "Shiori": 5, "Midori": 4, "Akane": 5, "Haru": 5},
+          "flag": "f7_calme_ren"
+        },
+        {
+          "t": "« Si tu veux vraiment l'aider, assure-toi qu'elle efface cette photo aujourd'hui. »",
+          "love": {"Rina": 4, "Shiori": 4, "Midori": 5, "Akane": 5, "Haru": 4},
+          "flag": "f7_yuna_ferme"
+        }
+      ]
+    },
+    {"n": "Ren", "e": "content", "t": "C'est entendu, {pseudo}. Je vais m'en occuper personnellement devant tout le monde."},
+    {"t": "Ren vous salue d'un geste posé avant de remonter vers la sortie du gymnase."},
+
+    {
+      "t": "16h30. Vous gravissez le sentier vers l'observatoire où le ciel s'embrase d'orange et de rose.",
+      "lieu": "observatoire_coucher_soleil",
+      "h": "16:30",
+      "m": "soir"
+    },
+    {"t": "La longue-vue en laiton se détache sur la vallée tandis que Yuna et Ren vous attendent près de la balustrade."},
+    {"t": "Le vent du soir fait voler quelques pétales au-dessus des toits de la ville en contrebas."},
+    {"n": "Yuna", "e": "neutre", "t": "Vous êtes là. Tout le monde est réuni, comme prévu."},
+    {"n": "Yuna", "e": "content", "t": "Alors, {pseudo}... qu'est-ce que tu as à dire pour ta défense ?"},
+    {"n": "Ren", "e": "neutre", "t": "Ça suffit, Yuna. Tu n'as rien à prouver en exposant les autres."},
+    {"n": "Ren", "e": "triste", "t": "J'ai regardé la photo de plus près : on ne voit même pas de malveillance, juste deux personnes qui tiennent l'une à l'autre."},
+    {"n": "{pseudo}", "t": "Je n'ai rien à cacher ni à justifier. Tout ce qui s'est passé était sincère."},
+
+    {
+      "t": "Tous les regards sont fixés sur toi au bord de la terrasse panoramique.",
+      "choix": [
+        {
+          "t": "Prendre la main de ta moitié et assumer votre relation au grand jour devant tout le monde",
+          "love": {"Rina": 6, "Shiori": 6, "Midori": 6, "Akane": 6, "Haru": 5},
+          "flag": ["f7_couple_officiel", "f7_assumer_public"]
+        },
+        {
+          "t": "Affirmer votre lien avec calme et demander à Yuna de supprimer la photo sur-le-champ",
+          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 6, "Haru": 5},
+          "flag": ["f7_couple_officiel", "f7_yuna_ferme"]
+        }
+      ]
+    },
+
+    {"n": "Rina", "e": "honteux", "t": "Rina serre ta main très fort, le visage rouge mais radieux : « Oui... c'est vrai ! On est ensemble, {pseudo} et moi ! »", "si": "f7_rina"},
+    {"n": "Shiori", "e": "honteux", "t": "Shiori lève les yeux vers toi avec un sourire tremblant d'émotion : « Je veux être à tes côtés, {pseudo}... devant tout le monde. »", "si": "f7_shiori"},
+    {"n": "Midori", "e": "content", "t": "Midori lève le poing avec un grand sourire : « Voilà ! Pas de cachotteries, {pseudo} et moi on forme un vrai duo ! »", "si": "f7_midori"},
+    {"n": "Akane", "e": "honteux", "t": "Akane garde la tête haute et pose sa main dans la tienne : « Oui. Notre relation n'a rien à cacher, {pseudo}. »", "si": "f7_akane"},
+    {"n": "Haru", "e": "content", "t": "Haru te donne une tape amicale sur l'épaule : « Respect mec, t'as assuré comme un chef ! »", "si": "f7_haru"},
+
+    {"t": "Midori", "e": "content", "t": "Hé ! C'est pas le scoop de l'année ça ?! On est tous super contents pour vous !"},
+    {"t": "Yuna", "e": "surprise", "t": "Tu... tu n'as même pas essayé de nier ?"},
+    {"t": "Yuna", "e": "triste", "t": "Elle soupire longuement, baisse son téléphone et efface la photo sous les yeux de Ren."},
+    {"n": "Yuna", "e": "triste", "t": "Pardon, {pseudo}... Je me suis comportée comme une gamine. Je voulais juste ne pas rester à l'écart."},
+    {"t": "Le silence retombe quelques secondes sur la terrasse pendant que la lumière dorée s'adoucit."},
+
+    {
+      "t": "Yuna te tend son téléphone en attendant ta réaction.",
+      "choix": [
+        {
+          "t": "« C'est oublié, Yuna. Tu fais partie du groupe maintenant, à condition de jouer franc-jeu. »",
+          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 5},
+          "flag": "f7_yuna_pardonne"
+        },
+        {
+          "t": "« Merci d'avoir effacé la photo. On repart sur de bonnes bases, mais sans plus de coups bas. »",
+          "love": {"Rina": 4, "Shiori": 4, "Midori": 5, "Akane": 5, "Haru": 4},
+          "flag": "f7_yuna_ferme"
+        }
+      ]
+    },
+    {"n": "Yuna", "e": "content", "t": "Elle esquisse un vrai sourire sincère : « Merci, {pseudo}... Promis, plus de coups tordus. »", "si": "f7_yuna_pardonne"},
+    {"n": "Ren", "e": "content", "t": "Ren sourit soulagé : « Merci pour ta générosité, {pseudo}. »", "si": "f7_yuna_pardonne"},
+    {"n": "Yuna", "e": "neutre", "t": "Elle acquiesce gravement : « D'accord. Je respecte ta franchise. »", "si": "f7_yuna_ferme"},
+    {"t": "Le reste du groupe se détend enfin et les discussions reprennent plus naturellement."},
+
+    {
+      "t": "18h20. Après avoir quitté le groupe, vous flânez dans la galerie marchande illuminée du soir.",
+      "lieu": "arcade_lumieres_soir",
+      "h": "18:20"
+    },
+    {"t": "Les lanternes chaudes et les guirlandes éclairent les passants le long des boutiques."},
+    {"t": "Le cliquetis des vélos et les conversations du soir accompagnent votre promenade tranquille."},
+    {"n": "Rina", "e": "content", "t": "Tu as vu comment tout s'est apaisé ? J'ai l'impression qu'un poids s'est envolé !", "si": "f7_rina"},
+    {"n": "Shiori", "e": "content", "t": "Marcher ainsi à côté de toi sous ces lumières... C'est presque irréel.", "si": "f7_shiori"},
+    {"n": "Midori", "e": "content", "t": "Franchement, quel final de journée ! On dirait la fin d'un bon film !", "si": "f7_midori"},
+    {"n": "Akane", "e": "content", "t": "Tout est rentré dans l'ordre avec dignité. Tu as fait preuve d'une grande maturité, {pseudo}.", "si": "f7_akane"},
+    {"n": "Haru", "e": "content", "t": "Journée mémorable ! La bande est plus soudée que jamais !", "si": "f7_haru"},
+    {"n": "{pseudo}", "t": "Pour la première fois depuis mardi matin, on peut souffler sans regarder par-dessus son épaule."},
+
+    {
+      "t": "19h30. Vous rejoignez le pont au-dessus de la rivière, bordé de cerisiers et de lanternes.",
+      "lieu": "pont_riviere_nuit",
+      "h": "19:30",
+      "m": "nuit"
+    },
+    {"t": "L'eau calme reflète les lueurs dorées des lanternes sous un ciel indigo étoilé."},
+    {"t": "Quelques promeneurs traversent le pont au loin tandis que vous vous arrêtez au milieu de l'arche."},
+    {"t": "La brise nocturne effleure les branches fleuries le long des berges."},
+
+    {
+      "t": "C'est l'instant de sceller votre promesse pour la suite.",
+      "choix": [
+        {
+          "t": "« Quoi que l'avenir nous réserve, je veux avancer main dans la main avec toi. »",
+          "love": {"Rina": 8, "Shiori": 8, "Midori": 8, "Akane": 8, "Haru": 6},
+          "flag": "f7_promesse_nuit"
+        },
+        {
+          "t": "« Merci d'être entrée dans ma vie et de l'avoir rendue tellement plus lumineuse. »",
+          "love": {"Rina": 8, "Shiori": 8, "Midori": 7, "Akane": 8, "Haru": 6},
+          "flag": "f7_promesse_nuit"
+        }
+      ]
+    },
+
+    {"n": "Rina", "e": "honteux", "t": "Rina pose sa tête contre ton épaule en souriant : « Moi aussi, {pseudo}... Pour toujours, je veux chanter chaque jour à tes côtés ! »", "si": "f7_rina"},
+    {"n": "Shiori", "e": "honteux", "t": "Shiori lève vers toi un regard brillant d'amour : « Avec toi, {pseudo}, même la nuit est douce... Ne me lâche jamais. »", "si": "f7_shiori"},
+    {"n": "Midori", "e": "honteux", "t": "Midori entrelace ses doigts aux tiens en riant doucement : « Alors on écrit la suite ensemble, {pseudo} ? »", "si": "f7_midori"},
+    {"n": "Akane", "e": "honteux", "t": "Akane te regarde avec une tendresse rare : « C'est toi qui as fait tomber mes défenses, {pseudo}. Reste près de moi. »", "si": "f7_akane"},
+    {"n": "Haru", "e": "content", "t": "Haru regarde l'eau scintillante à tes côtés : « T'es un vrai frère, {pseudo}. On aura toujours nos soirées ensemble. »", "si": "f7_haru"},
+    {"n": "{pseudo}", "t": "Quels que soient les prochains défis, je sais exactement où est ma place."},
+
+    {"t": "Sous les lanternes reflétées sur la rivière, vous partagez un instant inoubliable.", "set": ["cg7"], "si": "f7_promesse_nuit"},
+    {"t": "Fin du Chapitre 7 — Une nouvelle page s'ouvre pour {pseudo} et ses amis.", "clear": ["cg7"]}
+  ]
 }
