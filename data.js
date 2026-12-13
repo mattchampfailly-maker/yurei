@@ -141,7 +141,7 @@ const SON = {
   off: { f: "soundoff", w: 1329, h: 1183, corps: [186, 119, 807, 944] }
 };
 const LOVEBTN = { f: "love", w: 2048, h: 2048, corps: [347, 742, 1354, 563], larg: 13, ecart: 1, gap: 1.2 };
-const FICHIERS_OV = [OV.bulle.f, OV.pa.f, NOEUD.f, LOVEBTN.f, "heart"];
+const FICHIERS_OV = [OV.bulle.f, OV.pa.f, NOEUD.f, LOVEBTN.f, "heart", "map"];
 
 const PANNEAU = { f: "lovepoint", w: 1728, h: 2304,
   boite:  [340, 485, 1074, 1333],
@@ -150,7 +150,7 @@ const PANNEAU = { f: "lovepoint", w: 1728, h: 2304,
   cercle: { cx: 506, cy: 814.5, d: 184 },
   nom:    [600, 742, 230, 38],
   jauge:  [682, 824, 575, 27],
-  coeur:  [632, 813, 52, 46],
+  coeur:  [648, 811, 56, 52],
   score:  [1160, 867, 102, 44] };
 const SELFIE = { cx: 0.4995, cy: 0.4998, d: 0.9014 };
 const LP_PERSOS = ["Rina", "Shiori", "Midori", "Akane", "Haru"];
