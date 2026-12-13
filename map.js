@@ -14,7 +14,9 @@ function cibleLignePourLieu(zoneId) {
 
 function fermerMap() {
   $("#map").classList.remove("on");
+  $("#scene").classList.remove("map-open");
 }
+
 
 async function allerLieu(zoneId, pin) {
   if (occupe) return;
