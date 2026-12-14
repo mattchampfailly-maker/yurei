@@ -1,1 +1,302 @@
-"kx"
+{
+  "route": "double",
+  "titre": "Dénouement — Agent Double",
+  "lignes": [
+    {
+      "t": "Mercredi, 19h45. Sur la terrasse de l'observatoire baignée par le crépuscule, personne ne sait exactement jusqu'où allait ton plan depuis lundi.",
+      "lieu": "observatoire_coucher_soleil",
+      "h": "19:45",
+      "m": "nuit",
+      "set": ["cg7"]
+    },
+    { "n": "{pseudo}", "e": "content", "t": "Pour battre un stratège sur son propre échiquier, il ne faut jamais abattre ses cartes avant le dernier coup." },
+    { "n": "Yuna", "e": "surprise", "t": "Yuna te dévisage avec un mélange de stupéfaction et d'admiration silencieuse." },
+    { "n": "Yuna", "e": "content", "t": "Depuis notre première rencontre sur le palier, je pensais que tu jouais dans mon camp... ou contre moi. En réalité, tu contrôlais les deux côtés du plateau." },
+    { "n": "Ren", "e": "neutre", "t": "Tu as laissé ma sœur croire qu'elle tenait les rênes tout en protégeant ta classe en sous-main... C'est du grand art, {pseudo}." },
+    { "n": "Akane", "e": "neutre", "t": "J'avoue que tes méthodes m'ont donné des sueurs froides cette semaine, mais le résultat est là : tout est sous contrôle." },
+    { "n": "Haru", "e": "content", "t": "Moi j'ai pas tout capté à tes coups d'avance, mais tant que t'es de notre côté, ça me va !" },
+    { "n": "Midori", "e": "content", "t": "Un vrai scénario de thriller psychologique ! Personne n'a vu venir le retournement final !" },
+    { "n": "Shiori", "e": "neutre", "t": "...Tu portes un masque calme, {pseudo}, mais chaque décision que tu as prise avait un but précis." },
+    {
+      "n": "{pseudo}",
+      "t": "Tandis que les étoiles apparaissent au-dessus de la terrasse, quelle phrase scelle ta stratégie ?",
+      "choix": [
+        {
+          "t": "« Un bon joueur d'ombre n'a pas besoin de gloire : il lui suffit que la partie se termine selon ses règles. »",
+          "love": { "Yuna": 3, "Ren": 3, "Shiori": 2 }
+        },
+        {
+          "t": "« J'ai joué double jeu pour une seule raison : éviter que mes amis ne paient le prix de vos secrets. »",
+          "love": { "Akane": 3, "Haru": 3, "Rina": 2 }
+        }
+      ]
+    },
+    {
+      "lieu": "colline_tunnel_arbres",
+      "h": "20:20",
+      "t": "20h20. Pendant la descente sous les cerisiers nocturnes, les conversations se font plus calmes, presque complices."
+    },
+    { "t": "Chaque membre du groupe sent que tu as gardé une part d'ombre — mais personne ne doute plus de ton efficacité." },
+    { "n": "Yuna", "e": "content", "t": "Dis-moi la vérité, {pseudo}... combien de coups d'avance avais-tu déjà calculés samedi pendant le festival ?" },
+    { "n": "{pseudo}", "e": "content", "t": "Juste assez pour savoir que tu finirais par nous inviter à l'observatoire ce soir." },
+    { "n": "Yuna", "e": "content", "t": "Elle éclate d'un rire léger : décidément, tu es imprévisible." },
+    {
+      "lieu": "lycee_cour_matin",
+      "h": "08:05",
+      "m": "matin",
+      "t": "Jeudi, 08h05. Le lendemain matin, la cour du lycée a retrouvé son calme habituel, comme si la tempête de la semaine n'avait été qu'un mirage."
+    },
+    { "t": "Les posts anonymes ont disparu du forum, les dossiers du conseil sont verrouillés, et personne ne connaît le rôle exact que tu as joué dans les coulisses." },
+    { "n": "Akane", "e": "neutre", "t": "Officiellement, l'incident est clos sans vague. Merci d'avoir évité le scandale public, {pseudo}." },
+    { "n": "Midori", "e": "content", "t": "Et les rushs compromettants sont bien au chaud dans notre coffre chiffré !" },
+    { "n": "Ren", "e": "content", "t": "Tu as gagné le respect de Tokyo, {pseudo}. À partir de maintenant, on joue sur le même échiquier." },
+    {
+      "n": "{pseudo}",
+      "t": "Alors que la sonnerie du matin résonne, vers quel horizon se tourne ton regard ?",
+      "choix": [
+        {
+          "t": "Vers la personne qui a su lire derrière ton masque d'agent double",
+          "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2, "Yuna": 2 }
+        },
+        {
+          "t": "Vers les coulisses silencieuses du lycée dont tu connais désormais chaque rouage",
+          "love": { "Yuna": 3, "Ren": 2, "Shiori": 2 }
+        }
+      ]
+    },
+    { "t": "Les pièces sont en place — voici l'issue exacte que tes manœuvres ont dessinée..." },
+
+    { "si": "fin_27", "lieu": "pont_riviere_nuit", "h": "19:30", "m": "nuit", "t": "Jeudi soir, 19h30. Loin des jeux d'influence et des doubles discours du lycée, les lumières du vieux pont se reflètent paisiblement sur la rivière." },
+    { "si": "fin_27", "t": "Tu avais calculé chaque mouvement de Yuna, chaque réaction de la classe et chaque sortie de secours — mais tu n'avais pas prévu de tomber sincèrement amoureux(se) en chemin." },
+    { "si": "fin_27", "n": "{pseudo}", "e": "neutre", "t": "Ici, au bord de l'eau, plus besoin de calculer un coup d'avance ni de peser chaque mot." },
+    { "si": "fin_27&f4_rina", "n": "Rina", "e": "content", "t": "Tu as joué les stratèges mystérieux toute la semaine, {pseudo}... mais quand tu me regardes comme ça, je sais que c'est 100 % sincère !" },
+    { "si": "fin_27&f4_shiori", "n": "Shiori", "e": "honteux", "t": "Tu caches tes intentions à tout le lycée, {pseudo}... mais avec moi, tu as toujours posé tes cartes à découvert." },
+    { "si": "fin_27&f4_midori", "n": "Midori", "e": "content", "t": "Le grand manipulateur de la 2-B désarmé par ses propres sentiments ! C'est mon retournement de situation préféré !" },
+    { "si": "fin_27&f4_akane", "n": "Akane", "e": "honteux", "t": "J'ai détesté ne pas savoir ce que tu préparais... jusqu'à ce que je comprenne que tout était fait pour nous protéger." },
+    { "si": "fin_27&f4_haru", "n": "Haru", "e": "content", "t": "T'as roulé tout le lycée dans la farine, mais devant moi tu rougis comme un débutant, {pseudo} !" },
+    { "si": "fin_27&!f4_rina&!f4_shiori&!f4_midori&!f4_akane&!f4_haru", "n": "Yuna", "e": "content", "t": "Même le meilleur joueur d'échecs finit par se laisser surprendre par son propre cœur, {pseudo}." },
+    {
+      "si": "fin_27",
+      "n": "{pseudo}",
+      "t": "Accoudé à la rambarde de pierre au-dessus de l'eau scintillante, tu souris :",
+      "choix": [
+        { "t": "« Tu es la seule variable que je ne chercherai jamais à contrôler. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } },
+        { "t": "« Avec toi, j'ai enfin envie de poser tous mes masques au grand jour. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } }
+      ]
+    },
+    { "si": "fin_27", "t": "Vos mains s'unissent sous les lampadaires dorés tandis que la rivière emporte les derniers secrets de la semaine." },
+    { "si": "fin_27", "t": "【FIN 27 / 65 — L'Amour au-dessus de l'Échiquier】\nTu as maîtrisé chaque manœuvre dans l'ombre, mais c'est un sentiment bien réel et assumé au grand jour qui remporte la partie.", "clear": ["cg7"] },
+
+    { "si": "fin_28", "lieu": "rue_crepuscule", "h": "19:45", "m": "nuit", "t": "Jeudi soir, 19h45. Dans la rue commerçante baignée par les lueurs violettes du crépuscule, vous marchez côte à côte en échangeant un sourire discret." },
+    { "si": "fin_28", "t": "Pour toute la classe 2-B, vous n'êtes que de simples camarades parmi d'autres — mais dès que les lumières de la ville s'allument, vous partagez tous vos secrets." },
+    { "si": "fin_28&f4_rina", "n": "Rina", "e": "honteux", "t": "Personne en classe ne se doute que le grand stratège de la 2-B m'envoie des messages codés tous les soirs, {pseudo} !" },
+    { "si": "fin_28&f4_shiori", "n": "Shiori", "e": "honteux", "t": "Nous avons gardé nos secrets intacts... et le plus doux de tous reste celui que nous vivons loin du lycée." },
+    { "si": "fin_28&f4_midori", "n": "Midori", "e": "honteux", "t": "Deux agents doubles qui se retrouvent incognito après les cours : avoue que ça a un charme fou !" },
+    { "si": "fin_28&f4_akane", "n": "Akane", "e": "honteux", "t": "Le jour nous gardons chacun notre rôle officiel... et le soir nous n'avons plus rien à dissimuler." },
+    { "si": "fin_28&f4_haru", "n": "Haru", "e": "honteux", "t": "Personne n'a grillé notre couverture, {pseudo} ! Notre petit secret est blindé." },
+    { "si": "fin_28&!f4_rina&!f4_shiori&!f4_midori&!f4_akane&!f4_haru", "n": "Yuna", "e": "content", "t": "Les plus belles alliances amoureuses sont celles que personne n'a su deviner, {pseudo}." },
+    {
+      "si": "fin_28",
+      "n": "{pseudo}",
+      "t": "Sous les enseignes lumineuses de la rue calme, tu murmures :",
+      "choix": [
+        { "t": "« Notre couverture est parfaite : le monde entier croit encore que nous sommes juste camarades. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } },
+        { "t": "« Tant que je te retrouve chaque soir ici, le reste n'a aucune importance. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } }
+      ]
+    },
+    { "si": "fin_28", "t": "Un clin d'œil complice scelle votre pacte silencieux dans la douceur du soir." },
+    { "si": "fin_28", "t": "【FIN 28 / 65 — Complices dans l'Ombre】\nMaîtres de la discrétion, vous poursuivez votre histoire d'amour à l'abri des regards, comme votre secret le mieux gardé.", "clear": ["cg7"] },
+
+    { "si": "fin_29", "lieu": "cafe_centre_ville", "h": "18:00", "m": "soir", "t": "Jeudi, 18h00. Dans un box isolé au fond du café pastel, tu fais le bilan de la semaine autour d'un café noir." },
+    { "si": "fin_29", "t": "Aucune romance n'est venue troubler ton jugement : tu as noué un pacte d'esprit pur avec ceux qui savent voir au-delà des apparences." },
+    { "si": "fin_29", "n": "Yuna", "e": "content", "t": "Pas de sentimentalisme inutile, juste une lecture parfaite des rapports de force. Tu es redoutable, {pseudo}." },
+    { "si": "fin_29", "n": "Akane", "e": "neutre", "t": "Je ne partagerai jamais toutes tes méthodes, mais je reconnais que ta lucidité a évité un désastre au conseil." },
+    { "si": "fin_29", "n": "Shiori", "e": "content", "t": "Nous savons désormais tous les trois jusqu'où chacun est prêt à aller pour maintenir l'équilibre." },
+    {
+      "si": "fin_29",
+      "n": "{pseudo}",
+      "t": "Tu poses ta tasse sur la soucoupe avec un sourire calme :",
+      "choix": [
+        { "t": "« Entre esprits lucides, un regard suffit pour comprendre les règles du jeu. »", "love": { "Yuna": 3, "Akane": 2, "Shiori": 2 } },
+        { "t": "« Tant que notre accord tient, le lycée restera paisible. »", "love": { "Yuna": 2, "Ren": 2 } }
+      ]
+    },
+    { "si": "fin_29", "t": "Aucun mot superflu n'est nécessaire : votre alliance silencieuse est scellée." },
+    { "si": "fin_29", "t": "【FIN 29 / 65 — Le Pacte des Conspirateurs】\nDétaché de toute romance, tu forges un cercle fermé de fins stratèges qui veillent sur les coulisses de l'établissement.", "clear": ["cg7"] },
+
+    { "si": "fin_30", "lieu": "rumeurs", "h": "17:35", "m": "soir", "t": "Jeudi, 17h35. Sur le palier de l'escalier au deuxième étage, tu reçois tour à tour deux messages privés sur ton téléphone." },
+    { "si": "fin_30", "t": "La classe demeure coupée entre le clan de Rina et celui d'Akane — mais toutes deux ignorent que l'autre vient te demander conseil en secret." },
+    { "si": "fin_30", "n": "Rina", "e": "neutre", "t": "Je sais que je peux au moins te faire confiance à toi, {pseudo}. Dis-moi ce que tu penses de notre prochaine action pour le club..." },
+    { "si": "fin_30", "n": "Akane", "e": "neutre", "t": "Rina refuse toujours de m'écouter directement, {pseudo}. Je compte sur toi pour lui faire passer mes consignes en douceur." },
+    { "si": "fin_30", "n": "Yuna", "e": "content", "t": "Fascinant... Les deux camps te prennent pour leur confident exclusif alors que c'est toi qui arbitres chaque décision." },
+    {
+      "si": "fin_30",
+      "n": "{pseudo}",
+      "t": "Accoudé à la rambarde verte du palier, tu souris en verrouillant ton écran :",
+      "choix": [
+        { "t": "« Tant qu'elles passent par moi, je peux empêcher la guerre ouverte. »", "love": { "Rina": 2, "Akane": 2, "Yuna": 2 } },
+        { "t": "« Celui qui détient la confiance des deux camps contrôle tout l'équilibre de la classe. »", "love": { "Yuna": 3 } }
+      ]
+    },
+    { "si": "fin_30", "t": "Les rayons obliques du soir éclairent ton visage calme : tu es devenu l'arbitre invisible de la 2-B." },
+    { "si": "fin_30", "t": "【FIN 30 / 65 — L'Arbitre des Deux Clans】\nRina et Akane s'affrontent encore, mais toutes deux te confient leurs secrets, faisant de toi le véritable maître d'orchestre.", "clear": ["cg7"] },
+
+    { "si": "fin_31", "lieu": "lycee_portail_soir", "h": "18:05", "m": "soir", "t": "Jeudi, 18h05. Tu franchis le portail du lycée d'un pas tranquille tandis que les élèves chuchotent encore sur ton départ." },
+    { "si": "fin_31", "t": "Tu as laissé la direction croire que tu étais l'instigateur des fuites — une mise en scène parfaite pour sortir du radar tout en gardant la main sur tes pions." },
+    { "si": "fin_31", "n": "Yuna", "e": "content", "t": "Un coup de maître, {pseudo}... En prenant officiellement le rôle du coupable, tu es désormais libre de tes mouvements hors du lycée." },
+    { "si": "fin_31", "n": "Midori", "e": "neutre", "t": "Le serveur relais est prêt : même depuis chez toi, tu reçois toutes les alertes en temps réel." },
+    { "si": "fin_31", "n": "Haru", "e": "triste", "t": "Ils savent pas ce qu'ils perdent en te suspendant... mais je sais que t'as déjà un plan pour la suite !" },
+    {
+      "si": "fin_31",
+      "n": "{pseudo}",
+      "t": "En passant devant les grilles sous le ciel violet, tu murmures :",
+      "choix": [
+        { "t": "« Parfois, il faut quitter le plateau pour mieux déplacer les pièces. »", "love": { "Yuna": 3, "Midori": 2 } },
+        { "t": "« Dans quelques jours, tout se déroulera exactement comme prévu. »", "love": { "Haru": 2, "Ren": 2 } }
+      ]
+    },
+    { "si": "fin_31", "t": "Un sourire énigmatique éclaire ton visage tandis que tu t'éloignes vers le centre-ville." },
+    { "si": "fin_31", "t": "【FIN 31 / 65 — Le Faux Coupable】\nTu as endossé une sanction de façade pour brouiller toutes les pistes et continuer à tirer les ficelles depuis l'extérieur.", "clear": ["cg7"] },
+
+    { "si": "fin_32", "lieu": "arcade_lumieres_soir", "h": "19:00", "m": "soir", "t": "Jeudi soir, 19h00. Au milieu des néons et des bornes musicales de la galerie marchande, Yuna et Ren t'attendent près de l'entrée." },
+    { "si": "fin_32", "t": "Après une semaine de feintes et de contre-attaques, les jumeaux de Tokyo ont reconnu que tu les avais égalés à leur propre jeu." },
+    { "si": "fin_32", "n": "Yuna", "e": "content", "t": "Trêve officielle, {pseudo}. Tu as prouvé que la 2-B n'était pas un terrain facile, et nous avons obtenu la vérité sur Aoi." },
+    { "si": "fin_32", "n": "Ren", "e": "content", "t": "Au lieu de continuer à se piéger mutuellement, autant unir nos forces pour le reste de l'année." },
+    { "si": "fin_32", "n": "Rina", "e": "content", "t": "Super ! Qui veut faire une partie de danse en duo pour fêter la paix avec Tokyo ?" },
+    {
+      "si": "fin_32",
+      "n": "{pseudo}",
+      "t": "Tu tends la main à Yuna et Ren sous les lumières colorées :",
+      "choix": [
+        { "t": "« Trêve acceptée. Mais gardez vos coups tordus pour nos adversaires extérieurs ! »", "love": { "Yuna": 3, "Ren": 3, "Rina": 2 } },
+        { "t": "« Tokyo et la 2-B réunis : personne ne pourra nous surprendre maintenant. »", "love": { "Yuna": 3, "Ren": 3, "Midori": 2 } }
+      ]
+    },
+    { "si": "fin_32", "t": "Une poignée de main ferme scelle la paix entre les deux camps dans l'ambiance électrique de l'arcade." },
+    { "si": "fin_32", "t": "【FIN 32 / 65 — La Trêve de Tokyo】\nÀ force de ruse et de sang-froid, tu as forcé le respect de Yuna et Ren et instauré une paix durable.", "clear": ["cg7"] },
+
+    { "si": "fin_33", "lieu": "lycee_toit_soir", "h": "18:30", "m": "soir", "t": "Jeudi, 18h30. Depuis le toit du lycée baigné par les dernières lueurs pourpres du soleil, tu contemples avec Yuna la cour vide en contrebas." },
+    { "si": "fin_33", "t": "Votre pacte secret a fonctionné au-delà de toute attente : entre vos informations croisées et votre influence sur chaque clan, rien n'échappe plus à votre duo." },
+    { "si": "fin_33", "n": "Yuna", "e": "content", "t": "Regarde ce lycée, {pseudo}... En quatre jours, nous sommes passés de simples observateurs à véritables architectes de tout ce qui s'y passe." },
+    { "si": "fin_33", "n": "Ren", "e": "content", "t": "Même le conseil des élèves et le forum suivent désormais le tempo que vous avez posé." },
+    { "si": "fin_33", "n": "Yuna", "e": "content", "t": "Alors, partenaire... quelle sera notre prochaine règle du jeu ?" },
+    {
+      "si": "fin_33",
+      "n": "{pseudo}",
+      "t": "Mains posées sur le parapet face à l'horizon embrasé, tu réponds :",
+      "choix": [
+        { "t": "« Garder la paix en surface, tout en gardant chaque carte maîtresse dans notre manche. »", "love": { "Yuna": 4, "Ren": 2 } },
+        { "t": "« Faire en sorte que plus personne ne puisse manipuler ce lycée sans notre accord. »", "love": { "Yuna": 3, "Ren": 3 } }
+      ]
+    },
+    { "si": "fin_33", "t": "Le vent du soir souffle sur le toit tandis que vos deux silhouettes dominent l'établissement." },
+    { "si": "fin_33", "t": "【FIN 33 / 65 — Les Rois de l'Échiquier】\nAllié à Yuna dans l'ombre, tu prends discrètement les commandes de toutes les dynamiques du lycée.", "clear": ["cg7"] },
+        { "si": "fin_34", "lieu": "lycee_cour_matin", "h": "08:15", "m": "matin", "t": "Vendredi, 08h15. Dès ton arrivée devant le bâtiment principal, ton regard croise celui de Ren près des casiers extérieurs." },
+    { "si": "fin_34", "t": "En public, vous échangez des salutations parfaitement courtoises — mais chacun sait que l'autre prépare déjà sa prochaine manœuvre." },
+    { "si": "fin_34", "n": "Ren", "e": "content", "t": "Belle esquive mercredi soir à l'observatoire, {pseudo}. Tu as neutralisé notre plan sans même hausser la voix." },
+    { "si": "fin_34", "n": "Yuna", "e": "content", "t": "Je n'ai pas vu mon frère aussi concentré depuis nos années à Tokyo. Vous deux, vous ne lâcherez jamais l'affaire." },
+    { "si": "fin_34", "n": "Akane", "e": "neutre", "t": "Tant que votre petite guerre froide ne perturbe pas les réunions du conseil, faites ce que vous voulez." },
+    { "si": "fin_34", "n": "Haru", "e": "neutre", "t": "Moi j'ai l'impression qu'ils se parlent en code secret à chaque phrase !" },
+    {
+      "si": "fin_34",
+      "n": "{pseudo}",
+      "t": "Tu ajustes ton sac avec un sourire poli et déclares à Ren :",
+      "choix": [
+        { "t": "« Profite bien de ton avance ce matin : la journée ne fait que commencer. »", "love": { "Ren": 3, "Yuna": 2 } },
+        { "t": "« Tant que tu restes loyal envers la classe, je veux bien continuer cette partie. »", "love": { "Ren": 2, "Akane": 2 } }
+      ]
+    },
+    { "si": "fin_34", "t": "Ren incline légèrement la tête avec un sourire entendu avant de monter les marches vers la salle 2-B." },
+    { "si": "fin_34", "t": "【FIN 34 / 65 — Guerre Froide avec Ren】\nSourires polis le jour, coups calculés en coulisses : ton duel stratégique avec Ren anime désormais chaque semaine du lycée.", "clear": ["cg7"] },
+
+    { "si": "fin_35", "lieu": "lycee_salle_classe", "h": "13:50", "m": "aprem", "t": "Jeudi, 13h50. Devant toute la classe 2-B et les délégués réunis, tu présentes les preuves de l'innocence d'Aoi avec un sens du timing redoutable." },
+    { "si": "fin_35", "t": "Tu n'as pas agi par simple idéalisme : en choisissant l'instant exact pour publier le dossier, tu as désamorcé toutes les critiques contre toi et gagné le soutien unanime de la salle." },
+    { "si": "fin_35", "n": "Akane", "e": "content", "t": "Les documents sont irréfutables. Le nom d'Aoi est officiellement blanchi, et ton initiative est saluée par tout le conseil." },
+    { "si": "fin_35", "n": "Yuna", "e": "content", "t": "Un coup double magistral, {pseudo}... Tu rends justice à notre cousine tout en te plaçant au centre du jeu." },
+    { "si": "fin_35", "n": "Rina", "e": "content", "t": "T'es trop fort, {pseudo} ! Tout le monde te félicite depuis ce matin !" },
+    {
+      "si": "fin_35",
+      "n": "{pseudo}",
+      "t": "Sous les regards admiratifs de la classe, tu conclues calmement :",
+      "choix": [
+        { "t": "« La vérité est encore plus efficace lorsqu'elle arrive au moment opportun. »", "love": { "Yuna": 3, "Midori": 2 } },
+        { "t": "« L'essentiel est que l'honneur d'Aoi soit rétabli et que la 2-B avance sereinement. »", "love": { "Akane": 3, "Shiori": 2 } }
+      ]
+    },
+    { "si": "fin_35", "t": "Les applaudissements éclatent dans la salle 2-B : tu sors de la crise en héros incontesté." },
+    { "si": "fin_35", "t": "【FIN 35 / 65 — La Vérité Monnayée】\nTu as révélé la vérité sur Aoi au moment exact qui servait ta stratégie, transformant ton coup d'éclat en triomphe public.", "clear": ["cg7"] },
+
+    { "si": "fin_36", "lieu": "rumeurs", "h": "17:45", "m": "soir", "t": "Jeudi, 17h45. Le couloir du deuxième étage est plongé dans une lumière orangée tandis que tu ajustes un ruban rouge près de la rambarde verte." },
+    { "si": "fin_36", "t": "Tu as compris qu'un mythe bien entretenu vaut mieux qu'un règlement : en laissant planer le doute sur la présence de Yurei, personne n'ose plus fouiller dans tes dossiers." },
+    { "si": "fin_36", "n": "Yuna", "e": "content", "t": "Utiliser la légende de notre cousine comme bouclier psychologique... J'avoue que même moi je n'y avais pas pensé, {pseudo}." },
+    { "si": "fin_36", "n": "Midori", "e": "content", "t": "Depuis ce matin, plus personne ne traîne près de l'aile Est après 17h00 ! Ton aura mystérieuse fonctionne à merveille !" },
+    { "si": "fin_36", "n": "Shiori", "e": "neutre", "t": "Tant que tu utilises cette rumeur pour protéger la paix de notre classe, je garderai le silence." },
+    {
+      "si": "fin_36",
+      "n": "{pseudo}",
+      "t": "Accoudé à la rambarde baignée par le crépuscule, tu murmures :",
+      "choix": [
+        { "t": "« La peur des ombres empêche les curieux de déranger ceux qui veillent dans le calme. »", "love": { "Yuna": 3, "Shiori": 2 } },
+        { "t": "« Parfois, un simple murmure suffit à maintenir l'ordre dans tout un lycée. »", "love": { "Yuna": 2, "Midori": 2 } }
+      ]
+    },
+    { "si": "fin_36", "t": "Le silence du palier résonne d'un léger souffle d'air, comme une approbation complice." },
+    { "si": "fin_36", "t": "【FIN 36 / 65 — L'Ombre Qui Chuchote】\nStratège subtil, tu entretiens toi-même la légende du palier pour dissuader quiconque d'approcher tes secrets.", "clear": ["cg7"] },
+
+    { "si": "fin_37", "lieu": "rumeurs", "h": "18:30", "m": "soir", "t": "Jeudi, 18h30. Alors que le lycée se vide peu à peu, tu glisses silencieusement le long de la galerie menant à l'aile Est." },
+    { "si": "fin_37", "t": "Aoi a trouvé la paix, mais le rôle de Yurei était trop utile pour disparaître : c'est désormais toi qui poses les rubans rouges et les billets énigmatiques aux moments clés." },
+    { "si": "fin_37", "n": "Shiori", "e": "surprise", "t": "Ce ruban neuf sur la poignée de la salle de musique... C'est toi qui l'as posé ce soir, n'est-ce pas, {pseudo} ?" },
+    { "si": "fin_37", "n": "Yuna", "e": "content", "t": "Le fantôme a changé de visage, mais sa mission reste la même : rappeler à chacun que tout finit par se savoir." },
+    { "si": "fin_37", "n": "Ren", "e": "content", "t": "Personne dans ce lycée ne saura jamais qui se cache vraiment derrière le nouveau Yurei." },
+    {
+      "si": "fin_37",
+      "n": "{pseudo}",
+      "t": "Tu attaches un dernier nœud écarlate sur la rambarde et déclares :",
+      "choix": [
+        { "t": "« Un mythe ne meurt jamais : il trouve simplement un successeur à sa hauteur. »", "love": { "Yuna": 3, "Shiori": 2 } },
+        { "t": "« Désormais, c'est moi qui écris les avertissements dans les couloirs. »", "love": { "Yuna": 3, "Ren": 2 } }
+      ]
+    },
+    { "si": "fin_37", "t": "Tu t'éloignes sans un bruit dans la pénombre dorée du couloir, tel un spectre bienveillant." },
+    { "si": "fin_37", "t": "【FIN 37 / 65 — Le Masque de Yurei】\nTu reprends à ton compte l'identité secrète de Yurei, devenant la silhouette énigmatique qui veille et manipule dans l'ombre.", "clear": ["cg7"] },
+
+    { "si": "fin_38", "lieu": "lycee_bibliotheque", "h": "17:55", "m": "soir", "t": "Jeudi, 17h55. Seul dans l'allée centrale de la bibliothèque baignée d'ombres longues, tu ouvres la dernière enveloppe scellée que Yuna t'a remise avant de partir." },
+    { "si": "fin_38", "t": "Tu pensais avoir eu le dernier mot sur toute la ligne — mais en dépliant la feuille, un sourire involontaire étire tes lèvres." },
+    { "si": "fin_38", "t": "Sur le papier est écrit : « Tu as brillamment retourné mon plan, {pseudo}... mais j'avais prévu ton coup d'avance dès lundi midi. Bien joué quand même. — Yuna »." },
+    { "si": "fin_38", "n": "Midori", "e": "surprise", "t": "Attends... elle savait depuis lundi que tu allais doubler son jeu ?!" },
+    { "si": "fin_38", "n": "Shiori", "e": "content", "t": "On dirait que vous êtes exactement faits pour vous affronter toute l'année, {pseudo}." },
+    {
+      "si": "fin_38",
+      "n": "{pseudo}",
+      "t": "Tu replies lentement la lettre avec un rire discret :",
+      "choix": [
+        { "t": "« Match nul alors, Yuna. La prochaine manche sera encore plus serrée. »", "love": { "Yuna": 4, "Ren": 2 } },
+        { "t": "« Il y a toujours un double fond dans un bon échiquier... et j'adore ça. »", "love": { "Midori": 2, "Shiori": 2 } }
+      ]
+    },
+    { "si": "fin_38", "t": "Tu glisses la lettre dans ton carnet : la partie entre vous deux ne fait en réalité que commencer." },
+    { "si": "fin_38", "t": "【FIN 38 / 65 — Le Double Fond】\nConvaincu d'avoir maîtrisé chaque pion, tu découvres que Yuna avait anticipé ton double jeu — promettant une revanche mémorable.", "clear": ["cg7"] },
+
+    { "si": "fin_39", "lieu": "colline_temple_sanctuaire", "h": "22:00", "m": "nuit", "t": "Jeudi soir, 22h00. Sous la pleine lune argentée, tu montes seul jusqu'aux marches de pierre du vieux sanctuaire de la colline." },
+    { "si": "fin_39", "t": "Ayant réuni l'intégralité des cinq indices du ruban rouge tout en maîtrisant chaque secret de l'ombre, tu sens l'air vibrer doucement autour du torii ancien." },
+    { "si": "fin_39", "t": "Entre les lanternes éteintes, l'apparition lumineuse d'Aoi se matérialise devant toi, son regard lucide plongé dans le tien." },
+    { "si": "fin_39", "n": "Aoi (Yurei)", "e": "content", "t": "« Tu as marché sur le fil entre l'ombre et la lumière sans jamais trahir ceux qui comptaient sur toi, {pseudo}... »" },
+    { "si": "fin_39", "n": "Aoi (Yurei)", "e": "neutre", "t": "« Ce lycée a besoin d'un gardien qui comprenne les secrets des hommes autant que le silence des archives. »" },
+    { "si": "fin_39", "t": "Sur la pierre froide du sanctuaire, un ancien porte-clés en laiton orné d'un fil rouge tressé scintille doucement sous les rayons lunaires." },
+    {
+      "si": "fin_39",
+      "n": "{pseudo}",
+      "t": "Tu saisis la clé ancienne sous le regard bienveillant du spectre :",
+      "choix": [
+        { "t": "« J'accepte ce pacte, Aoi. Je veillerai sur les coulisses de ce lycée à ta place. »", "love": { "Yuna": 3, "Shiori": 3 } },
+        { "t": "« Ton secret et ton honneur sont désormais sous ma garde éternelle. »", "love": { "Shiori": 3, "Ren": 3 } }
+      ]
+    },
+    { "si": "fin_39", "t": "Dans un tourbillon silencieux de pétales argentés, Aoi te salue d'un hochement de tête complice avant de s'évanouir dans la nuit étoilée." },
+    { "si": "fin_39", "t": "【FIN CACHÉE 39 / 65 — Le Pacte avec le Fantôme】\nAyant percé tous les mystères occultes et stratégiques, tu reçois des mains mêmes d'Aoi les clés secrètes du lycée.", "clear": ["cg7"] },
+
+    {
+      "t": "Fin du Dénouement — Route Agent Double. Relance une partie pour explorer les autres routes et débloquer les 65 fins !"
+    }
+  ]
+}
