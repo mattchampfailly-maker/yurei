@@ -6,10 +6,6 @@
 <title>Yurei</title>
 <style>
 :root {
-  --duree: 12s;
-  --zoom: 1.14;
-  --dep: 3%;
-  --marge: -16%;
   --transp: 0.92;
   --texte: #7a0030;
   --sprite-h: 15.5%;
@@ -55,25 +51,28 @@ button, input { font-family: inherit; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
-#menu-troncs { z-index: 1; }
-#menu-feuilles {
-  z-index: 2;
-  inset: -1.5%; width: 103%; height: 103%;
+#menu-fond     { z-index: 1; }
+#menu-branches { z-index: 2; }
+#menu-leaves   {
+  z-index: 3;
+  inset: -1.8%; width: 103.6%; height: 103.6%;
   transform-origin: 25% 15%;
   animation: ventFeuilles 5.2s ease-in-out infinite;
   will-change: transform;
 }
 #petales-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  pointer-events: none; z-index: 3;
+  pointer-events: none; z-index: 4;
 }
+#menu-fil      { z-index: 5; }
+
 @keyframes ventFeuilles {
   0%, 100% { transform: rotate(0deg) skewX(0deg) translate(0, 0); }
-  28%      { transform: rotate(-0.85deg) skewX(0.8deg) translate(0.55%, 0.25%); }
-  62%      { transform: rotate(0.6deg) skewX(-0.55deg) translate(-0.4%, 0.15%); }
+  28%      { transform: rotate(-0.9deg) skewX(0.85deg) translate(0.6%, 0.25%); }
+  62%      { transform: rotate(0.65deg) skewX(-0.6deg) translate(-0.45%, 0.15%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #menu-feuilles { animation: none; }
+  #menu-leaves { animation: none; }
   #petales-canvas { display: none; }
 }
 
@@ -83,7 +82,7 @@ button, input { font-family: inherit; }
   transition: background .25s; z-index: 15;
 }
 #menu.flou2::after, #jeu.flou2::after { background: rgba(0, 0, 0, 0.55); }
-#stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 4; }
+#stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 6; }
 #cadre { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; container-type: inline-size; }
 #cadre img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--transp); pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .zone, .titre {
@@ -473,9 +472,10 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
     <div class="menu-bg-wrap">
       <div class="menu-scene">
         <img id="menu-fond" class="menu-layer" src="place/overlay/menu_fond.webp" alt="" draggable="false">
-        <img id="menu-troncs" class="menu-layer" src="place/overlay/menu_arbres.webp" alt="" draggable="false">
-        <img id="menu-feuilles" class="menu-layer" alt="" draggable="false">
+        <img id="menu-branches" class="menu-layer" src="place/overlay/branches.webp" alt="" draggable="false">
+        <img id="menu-leaves" class="menu-layer" src="place/overlay/leaves.webp" alt="" draggable="false">
         <canvas id="petales-canvas"></canvas>
+        <img id="menu-fil" class="menu-layer" src="place/overlay/fil.webp" alt="" draggable="false">
       </div>
     </div>
     <div id="stage">
@@ -596,7 +596,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   <script src="config.js"></script>
   <script src="pa.js"></script>
   <script>
-  if (location.search.includes("debug")) document.body.classList.add("debug");
+if (location.search.includes("debug")) document.body.classList.add("debug");
 document.documentElement.style.setProperty("--ratio", RATIO);
 
 const SPRITE_GAP = 0;
@@ -607,78 +607,6 @@ const $ = s => document.querySelector(s);
 
 const MUSIQUE = "audio/boby.m4a";
 const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo", CLE_FINS = "yurei_fins";
-
-// ---------- Détourage blanc + séparation troncs fixes / feuilles animées ----------
-function detoureBlanc(imgEl, seuil = 240) {
-  const appliquer = () => {
-    if (!imgEl || !imgEl.naturalWidth || imgEl.dataset.detoure) return;
-    imgEl.dataset.detoure = "1";
-    const c = document.createElement("canvas");
-    c.width = imgEl.naturalWidth;
-    c.height = imgEl.naturalHeight;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(imgEl, 0, 0);
-    const id = ctx.getImageData(0, 0, c.width, c.height);
-    const d = id.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const min = Math.min(d[i], d[i + 1], d[i + 2]);
-      if (min >= seuil) d[i + 3] = 0;
-      else if (min >= seuil - 20) d[i + 3] = Math.round(((seuil - min) / 20) * 255);
-    }
-    ctx.putImageData(id, 0, 0);
-    imgEl.src = c.toDataURL("image/png");
-  };
-  if (imgEl.complete && imgEl.naturalWidth) appliquer();
-  else imgEl.addEventListener("load", appliquer, { once: true });
-}
-
-function separerArbresEtFeuilles(troncsEl, feuillesEl, seuilBlanc = 240) {
-  const appliquer = () => {
-    if (!troncsEl || !feuillesEl || !troncsEl.naturalWidth || troncsEl.dataset.separe) return;
-    troncsEl.dataset.separe = "1";
-    const w = troncsEl.naturalWidth, h = troncsEl.naturalHeight;
-    const cSrc = document.createElement("canvas");
-    cSrc.width = w; cSrc.height = h;
-    const ctxSrc = cSrc.getContext("2d");
-    ctxSrc.drawImage(troncsEl, 0, 0);
-    const src = ctxSrc.getImageData(0, 0, w, h);
-
-    const cTroncs = document.createElement("canvas");
-    const cFeuilles = document.createElement("canvas");
-    cTroncs.width = cFeuilles.width = w;
-    cTroncs.height = cFeuilles.height = h;
-    const ctxT = cTroncs.getContext("2d");
-    const ctxF = cFeuilles.getContext("2d");
-    const imgT = ctxT.createImageData(w, h);
-    const imgF = ctxF.createImageData(w, h);
-
-    const s = src.data, t = imgT.data, f = imgF.data;
-    for (let i = 0; i < s.length; i += 4) {
-      const r = s[i], g = s[i + 1], b = s[i + 2], a = s[i + 3];
-      const min = Math.min(r, g, b);
-      let alpha = a;
-      if (min >= seuilBlanc) alpha = 0;
-      else if (min >= seuilBlanc - 20) alpha = Math.round(((seuilBlanc - min) / 20) * a);
-      if (alpha === 0) continue;
-
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      const estRoseOuVert = (r - g > 22 && lum > 135) || (g > r + 8 && g > b + 12);
-      const estTroncOuLanterne = lum < 130 || (r > 180 && g > 135 && b < 115);
-
-      if (estRoseOuVert && !estTroncOuLanterne) {
-        f[i] = r; f[i + 1] = g; f[i + 2] = b; f[i + 3] = alpha;
-      } else {
-        t[i] = r; t[i + 1] = g; t[i + 2] = b; t[i + 3] = alpha;
-      }
-    }
-    ctxT.putImageData(imgT, 0, 0);
-    ctxF.putImageData(imgF, 0, 0);
-    troncsEl.src = cTroncs.toDataURL("image/png");
-    feuillesEl.src = cFeuilles.toDataURL("image/png");
-  };
-  if (troncsEl.complete && troncsEl.naturalWidth) appliquer();
-  else troncsEl.addEventListener("load", appliquer, { once: true });
-}
 
 // ---------- Pétales et feuilles au vent sur le menu ----------
 let petalesRaf = null;
@@ -694,7 +622,7 @@ let petalesRaf = null;
   resize();
   window.addEventListener("resize", resize);
 
-  const items = Array.from({ length: 22 }, (_, idx) => ({
+  const items = Array.from({ length: 24 }, (_, idx) => ({
     x: Math.random() * w,
     y: Math.random() * h,
     r: 4 + Math.random() * 5,
@@ -720,10 +648,10 @@ let petalesRaf = null;
       ctx.rotate(p.rot);
       ctx.beginPath();
       if (p.feuille) {
-        ctx.fillStyle = "rgba(138, 178, 92, 0.82)";
+        ctx.fillStyle = "rgba(138, 178, 92, 0.84)";
         ctx.ellipse(0, 0, p.r * 1.25, p.r * 0.55, 0, 0, Math.PI * 2);
       } else {
-        ctx.fillStyle = "rgba(255, 198, 222, 0.88)";
+        ctx.fillStyle = "rgba(255, 198, 222, 0.9)";
         ctx.moveTo(0, -p.r);
         ctx.quadraticCurveTo(p.r * 0.95, 0, 0, p.r);
         ctx.quadraticCurveTo(-p.r * 0.95, 0, 0, -p.r);
@@ -937,7 +865,7 @@ function finChapitre(cb) {
     if (!im.naturalWidth) { console.warn("Illustration introuvable : " + urlIll(id)); return cb(); }
     if (!gagner(id)) return cb();
     apresVue = cb;
-    $("#vue img").src = srcImg(urlIll(id));
+    $("#vue img").src = urlIll(id);
     $("#vue").classList.add("on");
   });
 }
@@ -960,7 +888,7 @@ function prechargerAudio() {
 }
 function majSon() {
   const s = SON[sonOn ? "on" : "off"], [bx, by, bw, bh] = s.corps, g = G.son, im = $("#son-img");
-  im.src = srcImg(urlOv(s.f));
+  im.src = urlOv(s.f);
   im.style.width = (s.w / bw * g.w) + "cqw"; im.style.height = (s.h / bh * g.h) + "cqw";
   im.style.left = (g.x - bx / bw * g.w) + "cqw"; im.style.top = (g.y - by / bh * g.h) + "cqw";
 }
@@ -1012,40 +940,18 @@ function appliquerLove(loveObj) {
   }
 }
 
-// ---------- Images : fallback webp -> png -> jpg ----------
-const EXTS = ["webp", "WEBP", "png", "PNG", "jpg", "JPG", "jpeg", "JPEG"];
+// ---------- Images (100 % .webp direct) ----------
 const cache = {};
-const resolvedUrl = {};
-const sansExt = u => u.replace(/\.(webp|png|jpe?g)$/i, "");
-const srcImg = u => resolvedUrl[sansExt(u)] || u;
-
-function testerImg(u) {
-  return new Promise(res => {
-    const im = new Image();
-    im.onload = () => im.decode().catch(() => {}).then(() => res(im.naturalWidth > 0 ? im : null));
-    im.onerror = () => res(null);
-    im.src = u;
-  });
-}
-
 function img(url) {
-  const base = sansExt(url);
-  if (!cache[base]) {
-    cache[base] = (async () => {
-      const m = /\.(webp|png|jpe?g)$/i.exec(url);
-      const ordre = m ? [m[1], ...EXTS.filter(e => e !== m[1])] : EXTS;
-      for (const ext of ordre) {
-        const candidat = base + "." + ext;
-        const im = await testerImg(candidat);
-        if (im) {
-          resolvedUrl[base] = candidat;
-          return im;
-        }
-      }
-      return new Image();
-    })();
+  if (!cache[url]) {
+    cache[url] = new Promise(res => {
+      const im = new Image();
+      im.onload = () => im.decode().catch(() => {}).then(() => res(im));
+      im.onerror = () => res(new Image());
+      im.src = url;
+    });
   }
-  return cache[base];
+  return cache[url];
 }
 
 const lieuLigne = l => l ? (l.lieu || l.place || l.bg || l.fond || null) : null;
@@ -1054,7 +960,7 @@ const normLieu = l => String(l || "lycee_salle_classe").trim().toLowerCase()
 const urlLieu = l => BASE + normLieu(l) + ".webp";
 const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
 const urlOv = f => BASE + "overlay/" + f.replace(/\.\w+$/, "") + ".webp";
-const urlMap = u => u.startsWith(BASE) ? u : BASE + u;
+const urlMap = u => (u.startsWith(BASE) ? u : BASE + u).replace(/\.\w+$/, ".webp");
 const aSelfie = nom => Boolean(nom && PERSOS[nom] && PERSOS[nom].selfie);
 const urlSelfie = n => urlOv("selfie_" + n.toLowerCase());
 
@@ -1106,8 +1012,8 @@ function avant() {
     const lz = lieuLigne(l);
     if (lz) lCourant = lz;
     const uLieu = urlLieu(lCourant);
-    if (!cache[sansExt(uLieu)]) img(uLieu);
-    if (l._src && !cache[sansExt(l._src)] && spritesPrecharges < 2) {
+    if (!cache[uLieu]) img(uLieu);
+    if (l._src && !cache[l._src] && spritesPrecharges < 2) {
       img(l._src);
       spritesPrecharges++;
     }
@@ -1143,7 +1049,7 @@ function majObjetQuete() {
   }
   btn.style.left = QUETE_ACTIVE.x + "%";
   btn.style.top = QUETE_ACTIVE.y + "%";
-  $("#objet-quete-img").src = srcImg(urlOv(q.image));
+  $("#objet-quete-img").src = urlOv(q.image);
   btn.classList.add("on");
 }
 
@@ -1166,7 +1072,7 @@ $("#objet-quete").addEventListener("click", e => {
 // ---------- Affichage ----------
 function cropBg(el, n) {
   const [bx, by, bw, bh] = BAR_BBOX[n - 1];
-  el.style.backgroundImage = 'url("' + srcImg(urlBarre(n)) + '")';
+  el.style.backgroundImage = 'url("' + urlBarre(n) + '")';
   el.style.backgroundSize = (100 / bw) + "% " + (100 / bh) + "%";
   el.style.backgroundPosition = (bx / (1 - bw) * 100) + "% " + (by / (1 - bh) * 100) + "%";
 }
@@ -1248,8 +1154,8 @@ async function afficher() {
   const ub = urlLieu(ETAT.lieu);
 
   const aCharger = [];
-  if (!cache[sansExt(ub)]) aCharger.push(img(ub));
-  if (l._src && !cache[sansExt(l._src)]) aCharger.push(img(l._src));
+  if (!cache[ub]) aCharger.push(img(ub));
+  if (l._src && !cache[l._src]) aCharger.push(img(l._src));
 
   if (aCharger.length) {
     const lent = setTimeout(() => msg("Chargement..."), 500);
@@ -1261,7 +1167,7 @@ async function afficher() {
 
   const bgEl = $("#bg");
   bgEl.onerror = () => { console.warn("Lieu introuvable :", bgEl.src, "(brut :", ETAT.lieu + ")"); };
-  bgEl.src = srcImg(ub);
+  bgEl.src = ub;
   $("#nom").textContent = formaterTexte(l.n || "");
   $("#texte").textContent = formaterTexte(texteLigne(l));
   $("#heure").textContent = ETAT.h;
@@ -1270,7 +1176,7 @@ async function afficher() {
   const sp = $("#sprite");
   if (l._src) {
     sp.onerror = () => { sb.style.display = "none"; };
-    sp.src = srcImg(l._src);
+    sp.src = l._src;
     sb.style.display = "flex";
     sb.style.bottom = (100 - G.panneauHaut + SPRITE_GAP) + "%";
   } else {
@@ -1713,13 +1619,11 @@ function rendreGal() {
     if (id) {
       const im = document.createElement("img");
       im.alt = "";
-      img(urlIll(id)).then(() => { im.src = srcImg(urlIll(id)); });
+      im.src = urlIll(id);
       b.appendChild(im);
       b.onclick = () => {
-        img(urlIll(id)).then(() => {
-          $("#vue img").src = srcImg(urlIll(id));
-          $("#vue").classList.add("on");
-        });
+        $("#vue img").src = urlIll(id);
+        $("#vue").classList.add("on");
       };
     }
   });
@@ -1750,7 +1654,7 @@ function monter() {
   const poser = (el, x, y, w, h) => { el.style.left = cq(x); el.style.top = cq(y); el.style.width = cq(w); el.style.height = cq(h); };
   const noeud = (el, o, k, y0) => {
     const t = NOEUD.w * o.s * k;
-    el.src = srcImg(urlOv(NOEUD.f));
+    el.src = urlOv(NOEUD.f);
     el.style.width = el.style.height = cq(t);
     el.style.left = cq(o.cx * k - NOEUD.ox * o.s * k); el.style.top = cq(y0 + o.cy * k - NOEUD.oy * o.s * k);
     el.style.transformOrigin = cq(NOEUD.ox * o.s * k) + " " + cq(NOEUD.oy * o.s * k);
@@ -1758,7 +1662,7 @@ function monter() {
   };
 
   const b = OV.bulle, k = 100 / b.w, hb = bas / RATIO - (b.panneau[1] + b.panneau[3]) * k;
-  $("#bulle").src = srcImg(urlOv(b.f));
+  $("#bulle").src = urlOv(b.f);
   poser($("#bulle"), 0, hb, 100, b.h * k);
   poser($("#nom"), b.nom[0] * k, hb + b.nom[1] * k, b.nom[2] * k, b.nom[3] * k);
   const t = $("#texte");
@@ -1767,7 +1671,7 @@ function monter() {
 
   const Lb = LOVEBTN, kw = Lb.larg / Lb.corps[2], bw = Lb.larg, bh = Lb.corps[3] * kw;
   const bx = b.noeud.cx * k - bw / 2, by = b.noeud.bas * k + Lb.ecart;
-  $("#love-img").src = srcImg(urlOv(Lb.f));
+  $("#love-img").src = urlOv(Lb.f);
   poser($("#love-img"), bx - Lb.corps[0] * kw, hb + by - Lb.corps[1] * kw, Lb.w * kw, Lb.h * kw);
   poser($("#btn-love"), bx - 0.8, hb + by - 0.8, bw + 1.6, bh + 1.6);
   const fdroite = Math.max(b.noeud.droite * k + 1, bx + bw + Lb.gap), fbas = (b.texte[1] + b.texte[3]) * k;
@@ -1781,7 +1685,7 @@ function monter() {
     mapBtn.style.top = cq(Math.max(12, bulleTopCqw - 16.5));
   }
   const p = OV.pa, kp = 100 / p.w, hp = pcy / RATIO - (p.pilule[1] + p.pilule[3] / 2) * kp;
-  $("#pabar").src = srcImg(urlOv(p.f));
+  $("#pabar").src = urlOv(p.f);
   poser($("#pabar"), 0, hp, 100, p.h * kp);
   poser($("#heure"), p.heure[0] * kp, hp + p.inter[1] * kp, p.heure[1] * kp, p.inter[3] * kp);
   poser($("#pa-txt"), p.pa[0] * kp, hp + p.inter[1] * kp, p.pa[1] * kp, p.inter[3] * kp);
@@ -1817,7 +1721,7 @@ function construireLP() {
     n.style.fontSize = cq(P.nom[3] * 0.78 * k); n.textContent = nom;
     const f = poser(el("div", "lp-fill"), P.jauge[0], P.jauge[1] + dy + 1, P.jauge[2] - 1, P.jauge[3] - 2);
     const hc = el("img", "lp-heart"); hc.alt = ""; hc.draggable = false;
-    hc.src = srcImg(urlOv("heart"));
+    hc.src = urlOv("heart");
     const hw = P.coeur[2] * HEART_SCALE, hh = P.coeur[3] * HEART_SCALE;
     const hx = P.coeur[0] - (hw - P.coeur[2]) / 2;
     const hy = P.coeur[1] + dy - (hh - P.coeur[3]) / 2;
@@ -1836,10 +1740,10 @@ function majLP() {
   });
 }
 async function ouvrirLove() {
-  $("#lp-img").src = srcImg(urlOv(PANNEAU.f));
+  $("#lp-img").src = urlOv(PANNEAU.f);
   LP_LIGNES.forEach(R => {
-    if (aSelfie(R.nom)) R.im.src = srcImg(urlSelfie(R.nom));
-    R.hc.src = srcImg(urlOv("heart"));
+    if (aSelfie(R.nom)) R.im.src = urlSelfie(R.nom);
+    R.hc.src = urlOv("heart");
   });
   $("#lp").classList.add("on");
   requestAnimationFrame(() => requestAnimationFrame(majLP));
@@ -1970,7 +1874,7 @@ async function ouvrirMap() {
   ]);
 
   $("#map-titre").textContent = LIBRE.titre || carte.titre || ("Chapitre " + chap);
-  $("#map-img").src = srcImg(mapUrl);
+  $("#map-img").src = mapUrl;
 
   $("#map-hint").textContent = LIBRE.hint || "Explore les lieux et croise les infos pour faire avancer l'histoire";
 
@@ -1997,7 +1901,7 @@ async function ouvrirMap() {
 
     const hereIm = document.createElement("img");
     hereIm.className = "map-pin-here";
-    hereIm.src = srcImg(hereUrl);
+    hereIm.src = hereUrl;
     hereIm.alt = "";
     hereIm.draggable = false;
     vis.appendChild(hereIm);
@@ -2005,7 +1909,7 @@ async function ouvrirMap() {
     if (talker && aSelfie(talker)) {
       const sIm = document.createElement("img");
       sIm.className = "map-pin-selfie";
-      sIm.src = srcImg(urlSelfie(talker));
+      sIm.src = urlSelfie(talker);
       sIm.alt = talker;
       sIm.draggable = false;
       sIm.onerror = () => { sIm.style.display = "none"; };
@@ -2034,19 +1938,8 @@ $("#map-close").addEventListener("click", e => { e.stopPropagation(); fermerMap(
 $("#map-suite").addEventListener("click", e => { e.stopPropagation(); fermerMap(); cloreHubLibre(); });
 $("#map").addEventListener("click", e => { e.stopPropagation(); });
 
-// ---------- Résolution des images statiques & démarrage ----------
-document.querySelectorAll("img[src]").forEach(el => {
-  const raw = el.getAttribute("src");
-  if (!raw) return;
-  img(raw).then(() => {
-    el.src = srcImg(raw);
-    if (el.id === "menu-troncs") separerArbresEtFeuilles(el, $("#menu-feuilles"), 240);
-    if (el.id === "menu-cadres-img") detoureBlanc(el, 240);
-  });
-});
+// ---------- Préchargement des overlays & démarrage ----------
 Promise.all([...FICHIERS_OV, SON.on.f, SON.off.f].map(f => img(urlOv(f)))).then(() => {
-  const mImg = $("#map-btn-img");
-  if (mImg) mImg.src = srcImg(urlOv("map"));
   monter();
   construireLP();
   majSon();
@@ -2064,3 +1957,4 @@ if (chapTest) { reset(); PA.importer({ pa: PA_MAX, dernierTick: Date.now() }); d
   </script>
 </body>
 </html>
+
