@@ -161,6 +161,71 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #vue.on { display: flex; }
 #vue img { max-width: 100vw; max-height: 100dvh; object-fit: contain; }
 
+/* ---------- Galerie des 65 Fins ---------- */
+#fins-modal {
+  position: fixed; inset: 0; z-index: 26;
+  display: none; flex-direction: column;
+  background: rgba(12, 10, 26, .95);
+  padding: 16px;
+}
+#fins-modal.on { display: flex; }
+.fins-wrap {
+  width: 100%; max-width: 720px; height: 100%;
+  margin: 0 auto; display: flex; flex-direction: column; gap: 12px;
+}
+.fins-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.fins-head h2 {
+  font-size: 18px; color: #f4eeff; letter-spacing: .04em;
+}
+.fins-close {
+  padding: 8px 16px; border-radius: 99px; border: 2px solid #9b7fe0;
+  background: rgba(238,232,255,.95); color: var(--texte);
+  font-weight: bold; font-size: 14px; cursor: pointer;
+}
+.fins-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.fins-tab {
+  padding: 6px 12px; border-radius: 99px;
+  border: 1px solid rgba(155, 127, 224, .5);
+  background: rgba(255, 255, 255, .07); color: #e6dcff;
+  font-size: 12px; font-weight: bold; cursor: pointer;
+}
+.fins-tab.on {
+  background: #9b7fe0; color: #fff; border-color: #fff;
+}
+.fins-grid {
+  flex: 1; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px; align-content: start; padding-right: 4px;
+}
+.fin-card {
+  padding: 10px 12px; border-radius: 14px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(155, 127, 224, .25);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.fin-card.ok {
+  background: linear-gradient(145deg, rgba(155, 127, 224, .26), rgba(122, 0, 48, .28));
+  border-color: #ff85b3;
+}
+.fin-card.secret.ok {
+  background: linear-gradient(145deg, rgba(255, 200, 87, .24), rgba(155, 127, 224, .32));
+  border-color: #ffd166;
+}
+.fin-meta {
+  font-size: 11px; opacity: .8; color: #d8cbff;
+}
+.fin-card.secret .fin-meta { color: #ffd166; font-weight: bold; }
+.fin-title {
+  font-size: 13.5px; font-weight: bold; color: #fff; line-height: 1.3;
+}
+.fin-card:not(.ok) .fin-title {
+  color: rgba(255, 255, 255, .45); font-style: italic; font-weight: normal;
+}
+
 /* ---------- Settings ---------- */
 #params { position: fixed; inset: 0; display: none; justify-content: center; align-items: center; z-index: 20; }
 #params.ouvert { display: flex; }
@@ -396,10 +461,11 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
       <div id="subbox" class="subbox" style="--w0:1227; --h0:1282">
         <img src="place/overlay/saves.webp" alt="" draggable="false">
         <div class="titre" id="subtitre" style="--x:25.3%; --w:50.5%; --y:10.8%; --h:10.1%; --fs:5.5cqw"></div>
-        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:25.6%; --h:11.6%; --fs:5.4cqw"></button>
-        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:39.3%; --h:11.6%; --fs:5.4cqw"></button>
-        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:53.0%; --h:11.6%; --fs:5.4cqw"></button>
-        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:66.9%; --h:11.6%; --fs:5.4cqw"></button>
+        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:24.2%; --h:10.4%; --fs:5.1cqw"></button>
+        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:36.2%; --h:10.4%; --fs:5.1cqw"></button>
+        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:48.2%; --h:10.4%; --fs:5.1cqw"></button>
+        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:60.2%; --h:10.4%; --fs:5.1cqw"></button>
+        <button class="zone sl" style="--x:9.7%; --w:80.5%; --y:72.2%; --h:10.4%; --fs:5.1cqw"></button>
         <button class="zone back" id="sub-back" style="--x:30%; --w:40%; --y:90%; --h:7.4%; --fs:5cqw">Back</button>
       </div>
     </div>
@@ -466,6 +532,17 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   <div id="message"></div>
   <div id="vue"><img alt=""></div>
 
+  <div id="fins-modal" aria-label="Galerie des 65 fins">
+    <div class="fins-wrap">
+      <div class="fins-head">
+        <h2 id="fins-compteur">Fins débloquées : 0 / 65</h2>
+        <button type="button" class="fins-close" id="fins-close">Fermer</button>
+      </div>
+      <div class="fins-tabs" id="fins-tabs"></div>
+      <div class="fins-grid" id="fins-grid"></div>
+    </div>
+  </div>
+
   <div id="params">
     <div id="setbox">
       <img src="place/overlay/settings.webp" alt="" draggable="false">
@@ -495,10 +572,92 @@ document.documentElement.style.setProperty("--ratio", RATIO);
 const SPRITE_GAP = 0;
 const BASE = "place/", CLE = "yurei_save";
 const CH = {};
+const FINS_CACHE = {};
 const $ = s => document.querySelector(s);
 
 const MUSIQUE = "audio/boby.m4a";
-const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo";
+const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo", CLE_FINS = "yurei_fins";
+
+// ---------- Catalogue & routage dynamique des 65 fins ----------
+const ROUTE_FINS_FILES = {
+  r_active_enqueteur: "chapters/fins_enqueteur.json",
+  r_active_pilier:    "chapters/fins_pilier.json",
+  r_active_double:    "chapters/fins_double.json",
+  r_active_solitaire: "chapters/fins_solitaire.json",
+  r_active_chaos:     "chapters/fins_chaos.json"
+};
+
+const FINS_CATALOGUE = {
+  fin_01: { num: "01", route: "Enquêteur", titre: "L'Enquêteur & Le Cœur Ouvert", secret: false },
+  fin_02: { num: "02", route: "Enquêteur", titre: "Le Secret des Étoiles", secret: false },
+  fin_03: { num: "03", route: "Enquêteur", titre: "Les Archivistes de la 2-B", secret: false },
+  fin_04: { num: "04", route: "Enquêteur", titre: "La Vérité Divisée", secret: false },
+  fin_05: { num: "05", route: "Enquêteur", titre: "L'Innocent Sacrifié", secret: false },
+  fin_06: { num: "06", route: "Enquêteur", titre: "L'Alliance Tokyo-2B", secret: false },
+  fin_07: { num: "07", route: "Enquêteur", titre: "Le Maître des Dossiers", secret: false },
+  fin_08: { num: "08", route: "Enquêteur", titre: "Le Duel des Stratèges", secret: false },
+  fin_09: { num: "09", route: "Enquêteur", titre: "La Réhabilitation d'Aoi", secret: false },
+  fin_10: { num: "10", route: "Enquêteur", titre: "Le Gardien du Silence", secret: false },
+  fin_11: { num: "11", route: "Enquêteur", titre: "L'Héritier du Ruban Rouge", secret: false },
+  fin_12: { num: "12", route: "Enquêteur", titre: "Le Dernier Indice", secret: false },
+  fin_13: { num: "13", route: "Enquêteur", titre: "L'Écho de Yurei", secret: true },
+
+  fin_14: { num: "14", route: "Pilier", titre: "La Bande & L'Amour au Grand Jour", secret: false },
+  fin_15: { num: "15", route: "Pilier", titre: "Le Refuge Sous les Cerisiers", secret: false },
+  fin_16: { num: "16", route: "Pilier", titre: "Le Serment de la 2-B", secret: false },
+  fin_17: { num: "17", route: "Pilier", titre: "Le Pont Entre Deux Camps", secret: false },
+  fin_18: { num: "18", route: "Pilier", titre: "Le Bouclier de la Classe", secret: false },
+  fin_19: { num: "19", route: "Pilier", titre: "Sept autour de la Table", secret: false },
+  fin_20: { num: "20", route: "Pilier", titre: "Le Pacte Protecteur", secret: false },
+  fin_21: { num: "21", route: "Pilier", titre: "Match Retour avec Ren", secret: false },
+  fin_22: { num: "22", route: "Pilier", titre: "La Mélodie d'Aoi", secret: false },
+  fin_23: { num: "23", route: "Pilier", titre: "Une Légende Bienveillante", secret: false },
+  fin_24: { num: "24", route: "Pilier", titre: "La Sentinelle du Toit", secret: false },
+  fin_25: { num: "25", route: "Pilier", titre: "Le Souvenir Retrouvé", secret: false },
+  fin_26: { num: "26", route: "Pilier", titre: "La Bénédiction de la Pleine Lune", secret: true },
+
+  fin_27: { num: "27", route: "Agent Double", titre: "L'Amour au-dessus de l'Échiquier", secret: false },
+  fin_28: { num: "28", route: "Agent Double", titre: "Complices dans l'Ombre", secret: false },
+  fin_29: { num: "29", route: "Agent Double", titre: "Le Pacte des Conspirateurs", secret: false },
+  fin_30: { num: "30", route: "Agent Double", titre: "L'Arbitre des Deux Clans", secret: false },
+  fin_31: { num: "31", route: "Agent Double", titre: "Le Faux Coupable", secret: false },
+  fin_32: { num: "32", route: "Agent Double", titre: "La Trêve de Tokyo", secret: false },
+  fin_33: { num: "33", route: "Agent Double", titre: "Les Rois de l'Échiquier", secret: false },
+  fin_34: { num: "34", route: "Agent Double", titre: "Guerre Froide avec Ren", secret: false },
+  fin_35: { num: "35", route: "Agent Double", titre: "La Vérité Monnayée", secret: false },
+  fin_36: { num: "36", route: "Agent Double", titre: "L'Ombre Qui Chuchote", secret: false },
+  fin_37: { num: "37", route: "Agent Double", titre: "Le Masque de Yurei", secret: false },
+  fin_38: { num: "38", route: "Agent Double", titre: "Le Double Fond", secret: false },
+  fin_39: { num: "39", route: "Agent Double", titre: "Le Pacte avec le Fantôme", secret: true },
+
+  fin_40: { num: "40", route: "Solitaire", titre: "Seul Contre Tous, Sauf Toi", secret: false },
+  fin_41: { num: "41", route: "Solitaire", titre: "Le Sanctuaire Caché", secret: false },
+  fin_42: { num: "42", route: "Solitaire", titre: "Libre Comme le Vent", secret: false },
+  fin_43: { num: "43", route: "Solitaire", titre: "L'Observateur Neutre", secret: false },
+  fin_44: { num: "44", route: "Solitaire", titre: "Le Départ Silencieux", secret: false },
+  fin_45: { num: "45", route: "Solitaire", titre: "La Paix Sans Chaînes", secret: false },
+  fin_46: { num: "46", route: "Solitaire", titre: "L'Accord de Non-Ingérence", secret: false },
+  fin_47: { num: "47", route: "Solitaire", titre: "Respect Entre Solitaires", secret: false },
+  fin_48: { num: "48", route: "Solitaire", titre: "La Justice Sans Gloire", secret: false },
+  fin_49: { num: "49", route: "Solitaire", titre: "Le Passant Silencieux", secret: false },
+  fin_50: { num: "50", route: "Solitaire", titre: "Le Veilleur Solitaire", secret: false },
+  fin_51: { num: "51", route: "Solitaire", titre: "La Paix Retrouvée", secret: false },
+  fin_52: { num: "52", route: "Solitaire", titre: "Dialogue sous les Étoiles", secret: true },
+
+  fin_53: { num: "53", route: "Chaos", titre: "Le Chaos & La Passion", secret: false },
+  fin_54: { num: "54", route: "Chaos", titre: "Complices du Scandale", secret: false },
+  fin_55: { num: "55", route: "Chaos", titre: "Les Rois de la Fête", secret: false },
+  fin_56: { num: "56", route: "Chaos", titre: "La Cour en Ébullition", secret: false },
+  fin_57: { num: "57", route: "Chaos", titre: "L'Enfant Terrible", secret: false },
+  fin_58: { num: "58", route: "Chaos", titre: "La Réconciliation Explosive", secret: false },
+  fin_59: { num: "59", route: "Chaos", titre: "L'Usine à Rumeurs", secret: false },
+  fin_60: { num: "60", route: "Chaos", titre: "Le Choc des Titans", secret: false },
+  fin_61: { num: "61", route: "Chaos", titre: "Le Coup de Théâtre", secret: false },
+  fin_62: { num: "62", route: "Chaos", titre: "Le Mythe Amplifié", secret: false },
+  fin_63: { num: "63", route: "Chaos", titre: "Le Fantôme Farceur", secret: false },
+  fin_64: { num: "64", route: "Chaos", titre: "Jusqu'au Bout de la Nuit", secret: false },
+  fin_65: { num: "65", route: "Chaos", titre: "Le Sourire de Yurei", secret: true }
+};
 
 function lire(cle, def) { try { const v = JSON.parse(localStorage.getItem(cle)); return v === null || v === undefined ? def : v; } catch (e) { return def; } }
 function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
@@ -506,6 +665,82 @@ const lireSave = () => lire(CLE, null);
 const progression = () => { const p = lire(CLE_PROG, {}); p.max = p.max || 0; p.snaps = p.snaps || {}; return p; };
 function maxChap() { const s = lireSave(); return Math.max(1, progression().max, s ? s.chap : 0); }
 const urlIll = id => BASE + id.replace(/\.\w+$/, ".webp");
+
+function getFinsDebloquees() {
+  const arr = lire(CLE_FINS, []);
+  return Array.isArray(arr) ? arr : [];
+}
+
+function debloquerFin(finId) {
+  if (!finId || !FINS_CATALOGUE[finId]) return false;
+  const list = getFinsDebloquees();
+  if (list.includes(finId)) return false;
+  list.push(finId);
+  ecrire(CLE_FINS, list);
+  const info = FINS_CATALOGUE[finId];
+  msg((info.secret ? "★ Fin cachée débloquée : " : "Fin débloquée : ") + info.titre + " (" + list.length + "/65)");
+  return true;
+}
+
+function verifierDeblocageFin(l) {
+  if (!l) return;
+  if (l.si) {
+    const m = /\b(fin_\d{2})\b/.exec(l.si);
+    if (m && condOk(m[1])) debloquerFin(m[1]);
+  }
+  if (typeof l.t === "string") {
+    const mTxt = /【FIN(?:\s+CACHÉE)?\s+(\d{2})\s*\/\s*65/.exec(l.t);
+    if (mTxt) debloquerFin("fin_" + mTxt[1]);
+  }
+}
+
+let filtreFinsActif = "Toutes";
+function rendreGalerieFins() {
+  const unlocked = getFinsDebloquees();
+  $("#fins-compteur").textContent = "Fins débloquées : " + unlocked.length + " / 65";
+
+  const routes = ["Toutes", "Enquêteur", "Pilier", "Agent Double", "Solitaire", "Chaos"];
+  const tabsEl = $("#fins-tabs");
+  tabsEl.innerHTML = "";
+  routes.forEach(r => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "fins-tab" + (filtreFinsActif === r ? " on" : "");
+    b.textContent = r;
+    b.onclick = () => { filtreFinsActif = r; rendreGalerieFins(); };
+    tabsEl.appendChild(b);
+  });
+
+  const gridEl = $("#fins-grid");
+  gridEl.innerHTML = "";
+  Object.entries(FINS_CATALOGUE).forEach(([id, info]) => {
+    if (filtreFinsActif !== "Toutes" && info.route !== filtreFinsActif) return;
+    const ok = unlocked.includes(id);
+    const card = document.createElement("div");
+    card.className = "fin-card" + (ok ? " ok" : "") + (info.secret ? " secret" : "");
+
+    const meta = document.createElement("div");
+    meta.className = "fin-meta";
+    meta.textContent = "Fin " + info.num + "/65 • " + (info.secret ? "★ CACHÉE (" + info.route + ")" : info.route);
+
+    const titre = document.createElement("div");
+    titre.className = "fin-title";
+    titre.textContent = ok ? info.titre : (info.secret ? "??? — Fin Cachée" : "Fin verrouillée");
+
+    card.appendChild(meta);
+    card.appendChild(titre);
+    gridEl.appendChild(card);
+  });
+}
+
+function ouvrirGalerieFins() {
+  filtreFinsActif = "Toutes";
+  rendreGalerieFins();
+  $("#fins-modal").classList.add("on");
+}
+$("#fins-close").addEventListener("click", () => {
+  $("#fins-modal").classList.remove("on");
+});
 
 let PSEUDO = lire(CLE_PSEUDO, "Alex");
 function getVoisin() {
@@ -537,7 +772,7 @@ function illustrationChap(n) {
 }
 let apresVue = null;
 function finChapitre(cb) {
-  const id = lignes === CH[chap] ? illustrationChap(chap) : null;
+  const id = (lignes === CH[chap] || routeFinActive) ? illustrationChap(chap) : null;
   if (!id) return cb();
   occupe = true;
   img(urlIll(id)).then(im => {
@@ -573,6 +808,7 @@ function majSon() {
 }
 
 let chap = 1, i = 0, lignes = [], choix = null, selSet = null, timerMsg, token = 0, occupe = false, snap = null;
+let routeFinActive = null;
 let LOVE = {}, FLAGS = {}, ETAT = {}, FOCUS = null;
 let LIBRE = null, SUB_SCENE = null, QUETE_ACTIVE = null;
 const bag = {}, dernier = {};
@@ -580,6 +816,7 @@ const bag = {}, dernier = {};
 function reset() {
   LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30, "Haru": 30 };
   FLAGS = {}; FOCUS = null; LIBRE = null; SUB_SCENE = null; QUETE_ACTIVE = null;
+  routeFinActive = null;
   ETAT = { lieu: "lycee_salle_classe", h: "08:00" };
 }
 reset();
@@ -797,7 +1034,7 @@ function majBtnMap() {
 }
 
 function appliquerEffetsLigne(l, idx) {
-  const cleFait = SUB_SCENE ? (SUB_SCENE.uid + "_" + idx) : ("main_" + idx);
+  const cleFait = SUB_SCENE ? (SUB_SCENE.uid + "_" + idx) : ((routeFinActive || "main") + "_" + idx);
   if (l._fait === cleFait) return;
   l._fait = cleFait;
   if (l.clear) [].concat(l.clear).forEach(f => { delete FLAGS[f]; });
@@ -808,6 +1045,7 @@ function appliquerEffetsLigne(l, idx) {
   if (lz === "stand_haru" || lz === "stand_boisson") FLAGS.boisson_haru = true;
   if (l.love) appliquerLove(l.love);
   notifierCheminSiActif(ajoutes, l.chemin, l.voie);
+  verifierDeblocageFin(l);
 }
 
 async function afficher() {
@@ -956,6 +1194,44 @@ function terminerSubScene() {
   if (LIBRE) ouvrirMap();
 }
 
+function chargerRouteFins(routeKey, ligneDepart = 0) {
+  const fichier = ROUTE_FINS_FILES[routeKey];
+  if (!fichier) return false;
+  occupe = true;
+  $("#loader").classList.add("on");
+  const lancerBloc = arrFins => {
+    routeFinActive = routeKey;
+    lignes = arrFins;
+    resetFlagsLignes(lignes);
+    let k = ligneDepart;
+    while (k < lignes.length && !condOk(lignes[k].si)) k++;
+    i = k < lignes.length ? k : 0;
+    prechargerChapitre(chap, lignes).then(() => {
+      $("#loader").classList.remove("on");
+      occupe = false;
+      afficher();
+      sauver();
+    });
+  };
+  if (FINS_CACHE[routeKey]) {
+    lancerBloc(FINS_CACHE[routeKey]);
+    return true;
+  }
+  fetch(fichier)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      preparerBlocLignes(d.lignes);
+      FINS_CACHE[routeKey] = d.lignes;
+      lancerBloc(d.lignes);
+    })
+    .catch(() => {
+      $("#loader").classList.remove("on");
+      occupe = false;
+      finChapitre(() => demarrerChap(chap + 1));
+    });
+  return true;
+}
+
 function suivant() {
   if (SUB_SCENE) {
     let k = SUB_SCENE.i + 1;
@@ -972,8 +1248,17 @@ function suivant() {
 
   let k = i + 1;
   while (k < lignes.length && !condOk(lignes[k].si)) k++;
-  if (k >= lignes.length) finChapitre(() => demarrerChap(chap + 1));
-  else { i = k; afficher(); sauver(); }
+  if (k >= lignes.length) {
+    if (chap === 7 && !routeFinActive) {
+      const routeCle = Object.keys(ROUTE_FINS_FILES).find(rf => FLAGS[rf]);
+      if (routeCle && chargerRouteFins(routeCle, 0)) return;
+    }
+    finChapitre(() => demarrerChap(chap + 1));
+  } else {
+    i = k;
+    afficher();
+    sauver();
+  }
 }
 
 function charger(n, cb) {
@@ -1043,20 +1328,28 @@ function resetFlagsLignes(arr) {
   });
 }
 
-function demarrerChap(n, ligne = 0, tp = false) {
+function demarrerChap(n, ligne = 0, tp = false, savedRouteFin = null) {
   $("#loader").classList.add("on");
   charger(n, async ok => {
     if (!ok) {
       $("#loader").classList.remove("on");
       lignes = [{ t: "Suite à venir." }]; i = 0; afficher(); return;
     }
-    chap = n; lignes = CH[n]; i = ligne;
+    chap = n; lignes = CH[n]; i = savedRouteFin ? 0 : ligne;
+    routeFinActive = null;
     LIBRE = null; SUB_SCENE = null;
     resetFlagsLignes(lignes);
     const pr = progression();
-    if (ligne === 0) snap = { love: { ...LOVE }, flags: { ...FLAGS }, etat: { ...ETAT }, focus: FOCUS };
+    if (ligne === 0 && !savedRouteFin) snap = { love: { ...LOVE }, flags: { ...FLAGS }, etat: { ...ETAT }, focus: FOCUS };
     else if (pr.snaps[n]) snap = pr.snaps[n];
-    if (!tp) { pr.max = Math.max(pr.max, n); if (ligne === 0) pr.snaps[n] = snap; ecrire(CLE_PROG, pr); }
+    if (!tp) { pr.max = Math.max(pr.max, n); if (ligne === 0 && !savedRouteFin) pr.snaps[n] = snap; ecrire(CLE_PROG, pr); }
+
+    if (n === 7 && savedRouteFin && ROUTE_FINS_FILES[savedRouteFin]) {
+      $("#menu").style.display = "none";
+      $("#jeu").classList.add("on");
+      chargerRouteFins(savedRouteFin, ligne);
+      return;
+    }
 
     await prechargerChapitre(n, lignes);
     $("#loader").classList.remove("on");
@@ -1097,7 +1390,7 @@ function choisir(o) {
 function sauver() {
   try {
     localStorage.setItem(CLE, JSON.stringify({
-      chap, i, pa: PA.exporter(), love: LOVE, flags: FLAGS, etat: ETAT, focus: FOCUS,
+      chap, i, routeFin: routeFinActive, pa: PA.exporter(), love: LOVE, flags: FLAGS, etat: ETAT, focus: FOCUS,
       libre: LIBRE, subScene: SUB_SCENE, quete: QUETE_ACTIVE
     }));
   } catch (e) {}
@@ -1113,11 +1406,12 @@ function chargerSave() {
   LOVE = s.love || LOVE; FLAGS = s.flags || {}; ETAT = s.etat || ETAT; FOCUS = s.focus || null;
   QUETE_ACTIVE = s.quete || null;
   PA.importer(s.pa);
-  demarrerChap(s.chap, s.i);
+  demarrerChap(s.chap, s.i, false, s.routeFin || null);
 }
 function recommencerChap() {
   if (snap) { LOVE = { ...snap.love }; FLAGS = { ...snap.flags }; ETAT = { ...snap.etat }; FOCUS = snap.focus; }
   QUETE_ACTIVE = null;
+  routeFinActive = null;
   demarrerChap(chap, 0, true);
 }
 
@@ -1202,11 +1496,13 @@ function ouvrirSub(mode) {
   let titre, items;
   if (mode === "plus") {
     titre = "PLUS"; subBack = fermerSub;
+    const nbFins = getFinsDebloquees().length;
     items = [
       ["Pseudo : " + PSEUDO, true, () => ouvrirPseudo()],
       ["Last save", true, () => { if (!lireSave()) { msg("Aucune sauvegarde"); return; } lancerMusique(); fermerSub(); chargerSave(); }],
       ["Chapters", true, () => ouvrirSub("chaps")],
-      ["Gallery", true, () => ouvrirGal()]
+      ["Gallery", true, () => ouvrirGal()],
+      ["Fins (" + nbFins + "/65)", true, () => ouvrirGalerieFins()]
     ];
   } else {
     titre = "CHAPITRES"; subBack = () => ouvrirSub("plus");
