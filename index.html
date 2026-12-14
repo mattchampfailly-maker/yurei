@@ -10,7 +10,7 @@
   --zoom: 1.14;
   --dep: 3%;
   --marge: -16%;
-  --transp: 0.8;
+  --transp: 0.92;
   --texte: #7a0030;
   --sprite-h: 15.5%;
   --sprite-x: 70%;
@@ -38,22 +38,51 @@ button, input { font-family: inherit; }
 #loader span { font-size: 14px; letter-spacing: .08em; color: #e6dcff; text-shadow: 0 1px 4px #000; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Menu ---------- */
-#menu { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
-.fond {
-  position: absolute; inset: var(--marge);
-  background: url("place/overlay/menu-room.webp") center / cover no-repeat;
-  animation: camera var(--duree) ease-in-out infinite;
+/* ---------- Menu multicouche animé ---------- */
+#menu { position: relative; width: 100%; height: 100dvh; overflow: hidden; background: #140f24; }
+.menu-bg-wrap {
+  position: absolute; inset: 0;
+  display: flex; justify-content: center; align-items: center;
+  overflow: hidden;
+}
+.menu-scene {
+  position: relative;
+  width: max(100vw, calc(100dvh * 9 / 16));
+  height: max(100dvh, calc(100vw * 16 / 9));
+  overflow: hidden;
+}
+.menu-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+#menu-arbres {
+  inset: -2%; width: 104%; height: 104%;
+  transform-origin: 18% 8%;
+  animation: ventArbres 6.5s ease-in-out infinite;
   will-change: transform;
 }
+#petales-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2;
+}
+@keyframes ventArbres {
+  0%, 100% { transform: rotate(0deg) skewX(0deg) translate(0, 0); }
+  30%      { transform: rotate(-1.15deg) skewX(0.9deg) translate(0.6%, 0.3%); }
+  65%      { transform: rotate(0.75deg) skewX(-0.6deg) translate(-0.4%, 0.1%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu-arbres { animation: none; }
+  #petales-canvas { display: none; }
+}
+
 #menu::after, #jeu::after {
   content: ""; position: absolute; inset: 0;
   background: rgba(0, 0, 0, 0); pointer-events: none;
   transition: background .25s; z-index: 15;
 }
 #menu.flou2::after, #jeu.flou2::after { background: rgba(0, 0, 0, 0.55); }
-#stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
-#cadre { position: relative; width: min(100vw, calc(100dvh * 2 / 3)); aspect-ratio: 2 / 3; container-type: inline-size; }
+#stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 3; }
+#cadre { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; container-type: inline-size; }
 #cadre img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--transp); pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .zone, .titre {
   position: absolute; left: var(--x, 8.4%); top: var(--y); width: var(--w, 83.2%); height: var(--h);
@@ -61,17 +90,10 @@ button, input { font-family: inherit; }
   color: var(--texte); font-weight: bold; font-size: var(--fs, 7cqw);
 }
 .titre { pointer-events: none; letter-spacing: .15em; }
-.zone { background: transparent; border: 0; border-radius: 5cqw; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.zone.choisi { outline: .6cqw solid #fff; background: rgba(255,255,255,.22); }
-.zone:active { background: rgba(255,255,255,.2); }
+.zone { background: transparent; border: 0; border-radius: 5cqw; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, outline .15s; }
+.zone.choisi { outline: .7cqw solid #fff; background: rgba(255, 255, 255, .24); box-shadow: 0 0 14px rgba(255, 220, 245, .65); }
+.zone:active { background: rgba(255, 255, 255, .22); }
 body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug #texte, body.debug #heure, body.debug #pa-txt, body.debug #btn-set, body.debug #btn-son, body.debug #btn-love, body.debug #btn-map { outline: 2px dashed red; }
-@keyframes camera {
-  0%, 100% { transform: scale(1) translate(0, 0); }
-  25% { transform: scale(1.07) translate(calc(var(--dep) * -1), calc(var(--dep) * .6)); }
-  50% { transform: scale(var(--zoom)) translate(calc(var(--dep) * .6), var(--dep)); }
-  75% { transform: scale(1.07) translate(var(--dep), calc(var(--dep) * -.5)); }
-}
-@media (prefers-reduced-motion: reduce) { .fond { animation: none; } }
 
 /* ---------- Jeu ---------- */
 #jeu { position: fixed; inset: 0; background: #000; display: none; justify-content: center; align-items: center; }
@@ -446,15 +468,20 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   </div>
 
   <div id="menu">
-    <div class="fond"></div>
+    <div class="menu-bg-wrap">
+      <div class="menu-scene">
+        <img id="menu-fond" class="menu-layer" src="place/overlay/menu_fond.webp" alt="" draggable="false">
+        <img id="menu-arbres" class="menu-layer" src="place/overlay/menu_arbres.webp" alt="" draggable="false">
+        <canvas id="petales-canvas"></canvas>
+      </div>
+    </div>
     <div id="stage">
       <div id="cadre">
-        <img src="place/overlay/menu_tableaux.webp" alt="" draggable="false">
-        <div class="titre" style="--x:7.5%; --w:84.3%; --y:4.1%; --h:8.4%; --fs:9cqw">YUREI</div>
-        <button class="zone" data-action="nouvelle" style="--y:23.4%; --h:16.1%">Nouvelle partie</button>
-        <button class="zone" data-action="plus"     style="--y:41%;   --h:15.3%">Plus</button>
-        <button class="zone" data-action="params"   style="--y:57.6%; --h:15.3%">Settings</button>
-        <button class="zone" data-action="ok"       style="--x:24.4%; --w:51.3%; --y:87.8%; --h:6.6%; --fs:6cqw">OK</button>
+        <img src="place/overlay/menu_cadres.webp" alt="" draggable="false">
+        <button class="zone" data-action="nouvelle" aria-label="Nouvelle partie" style="--x:18%; --w:64%; --y:52%;   --h:7.5%"></button>
+        <button class="zone" data-action="params"   aria-label="Settings"        style="--x:24%; --w:52%; --y:61.2%; --h:6.8%"></button>
+        <button class="zone" data-action="plus"     aria-label="Plus"            style="--x:24%; --w:52%; --y:69.5%; --h:6.8%"></button>
+        <button class="zone" data-action="ok"       aria-label="Okay"            style="--x:31%; --w:38%; --y:87.8%; --h:6.4%"></button>
       </div>
     </div>
     <div id="sub" class="sub">
@@ -577,6 +604,62 @@ const $ = s => document.querySelector(s);
 
 const MUSIQUE = "audio/boby.m4a";
 const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo", CLE_FINS = "yurei_fins";
+
+// ---------- Pétales et feuilles au vent sur le menu ----------
+let petalesRaf = null;
+(function initPetalesMenu() {
+  const canvas = $("#petales-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0;
+  const resize = () => {
+    w = canvas.width = canvas.offsetWidth || window.innerWidth;
+    h = canvas.height = canvas.offsetHeight || window.innerHeight;
+  };
+  resize();
+  window.addEventListener("resize", resize);
+
+  const items = Array.from({ length: 22 }, (_, idx) => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 4 + Math.random() * 5,
+    vx: 0.45 + Math.random() * 0.85,
+    vy: 0.55 + Math.random() * 0.95,
+    phase: Math.random() * Math.PI * 2,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.04,
+    feuille: idx % 5 === 0
+  }));
+
+  const step = t => {
+    if ($("#menu").style.display === "none") { petalesRaf = null; return; }
+    ctx.clearRect(0, 0, w, h);
+    for (const p of items) {
+      p.x += p.vx + Math.sin(t * 0.0012 + p.phase) * 0.55;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.y > h + 16) { p.y = -16; p.x = Math.random() * w; }
+      if (p.x > w + 16) p.x = -16;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.beginPath();
+      if (p.feuille) {
+        ctx.fillStyle = "rgba(138, 178, 92, 0.82)";
+        ctx.ellipse(0, 0, p.r * 1.25, p.r * 0.55, 0, 0, Math.PI * 2);
+      } else {
+        ctx.fillStyle = "rgba(255, 198, 222, 0.88)";
+        ctx.moveTo(0, -p.r);
+        ctx.quadraticCurveTo(p.r * 0.95, 0, 0, p.r);
+        ctx.quadraticCurveTo(-p.r * 0.95, 0, 0, -p.r);
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+    petalesRaf = requestAnimationFrame(step);
+  };
+  petalesRaf = requestAnimationFrame(step);
+})();
 
 // ---------- Catalogue & routage dynamique des 65 fins ----------
 const ROUTE_FINS_FILES = {
@@ -1109,8 +1192,15 @@ async function afficher() {
   $("#heure").textContent = ETAT.h;
 
   const sb = $("#spritebox");
-  if (l._src) { $("#sprite").src = srcImg(l._src); sb.style.display = "flex"; sb.style.bottom = (100 - G.panneauHaut + SPRITE_GAP) + "%"; }
-  else sb.style.display = "none";
+  const sp = $("#sprite");
+  if (l._src) {
+    sp.onerror = () => { sb.style.display = "none"; };
+    sp.src = srcImg(l._src);
+    sb.style.display = "flex";
+    sb.style.bottom = (100 - G.panneauHaut + SPRITE_GAP) + "%";
+  } else {
+    sb.style.display = "none";
+  }
 
   const ch = $("#choix");
   ch.innerHTML = "";
