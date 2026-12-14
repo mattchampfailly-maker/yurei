@@ -21,8 +21,8 @@ const LIEUX = {
 
 const CARTES = {
   1: {
-    image: "maps/map_ch1.webp",
-    titre: "Campus du Lycée — Matin",
+    image: "maps/ch1.webp",
+    titre: "Campus du Lycée",
     pins: {
       portail:   { x: 43, y: 86, label: "Portail" },
       cour:      { x: 64, y: 71, label: "Cour" },
@@ -33,7 +33,7 @@ const CARTES = {
     }
   },
   2: {
-    image: "maps/map_ch2.webp",
+    image: "maps/ch2.webp",
     titre: "Festival Culturel — Stands",
     pins: {
       stand_crepes:  { x: 26, y: 31, label: "Stand Crêpes & Tombola", perso: "Rina" },
@@ -44,7 +44,7 @@ const CARTES = {
     }
   },
   3: {
-    image: "maps/map_ch3.webp",
+    image: "maps/ch3.webp",
     titre: "Parc d'Attractions",
     pins: {
       entree_parc:   { x: 46, y: 86, label: "Entrée du Parc" },
@@ -55,7 +55,7 @@ const CARTES = {
     }
   },
   4: {
-    image: "maps/map_ch4.webp",
+    image: "maps/ch4.webp",
     titre: "Colline de l'Observatoire — Nuit",
     pins: {
       sentier_lanterne: { x: 46, y: 84, label: "Sentier aux Lanternes" },
@@ -67,7 +67,7 @@ const CARTES = {
     }
   },
   5: {
-    image: "maps/map_ch5.webp",
+    image: "maps/ch5.webp",
     titre: "Lycée — Rumeurs & Secrets",
     pins: {
       cour:      { x: 78, y: 84, label: "Cour" },
@@ -79,7 +79,7 @@ const CARTES = {
     }
   },
   6: {
-    image: "maps/map_ch6.webp",
+    image: "maps/ch6.webp",
     titre: "Quartier & Parc aux Cerisiers",
     pins: {
       cour:          { x: 63, y: 16, label: "Cour du Lycée" },
@@ -90,7 +90,7 @@ const CARTES = {
     }
   },
   7: {
-    image: "maps/map_ch7.webp",
+    image: "maps/ch7.webp",
     titre: "Grand Final — Crépuscule",
     pins: {
       cour:          { x: 25, y: 82, label: "Cour & Gymnase", perso: "Ren" },
@@ -103,13 +103,13 @@ const CARTES = {
 };
 
 const PERSOS = {
-  "Haru":   { dossier: "Haru",   pre: "hugo_",  pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Midori": { dossier: "Midori", pre: "maeva_", pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Shiori": { dossier: "Shiori", pre: "ines-",  pad: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Akane":  { dossier: "Akane",  pre: "jade_",  pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Rina":   { dossier: "Rina",   pre: "lea-",   pad: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Ren":    { dossier: "Ren",    pre: "ren_",   pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Yuna":   { dossier: "Yuna",   pre: "yuna_",  pad: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12], psycho:[17] } }
+  "Haru":   { dossier: "Haru",   pre: "hugo_",  pad: true,  selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Midori": { dossier: "Midori", pre: "maeva_", pad: true,  selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Shiori": { dossier: "Shiori", pre: "ines-",  pad: false, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Akane":  { dossier: "Akane",  pre: "jade_",  pad: true,  selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Rina":   { dossier: "Rina",   pre: "lea-",   pad: false, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Ren":    { dossier: "Ren",    pre: "ren_",   pad: true,  selfie: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Yuna":   { dossier: "Yuna",   pre: "yuna_",  pad: true,  selfie: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12], psycho:[17] } }
 };
 
 const CH_TITRES = [
@@ -145,7 +145,7 @@ const SON = {
 };
 
 const LOVEBTN = { f: "love", w: 2048, h: 2048, corps: [347, 742, 1354, 563], larg: 13, ecart: 1, gap: 1.2 };
-const FICHIERS_OV = [OV.bulle.f, OV.pa.f, NOEUD.f, LOVEBTN.f, "heart", "map"];
+const FICHIERS_OV = [OV.bulle.f, OV.pa.f, NOEUD.f, LOVEBTN.f, "heart", "map", "here"];
 
 const PANNEAU = { f: "lovepoint", w: 1728, h: 2304,
   boite:  [340, 485, 1074, 1333],
