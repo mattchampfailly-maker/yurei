@@ -1,518 +1,457 @@
 {
+  "chapitre": 4,
+  "titre": "La Colline de la Pleine Lune",
   "lignes": [
     {
-      "t": "Vendredi, 20h00. La nuit est douce au pied de la colline de l'observatoire.",
+      "t": "Dimanche, 20h15. Après le dîner, toute la bande se retrouve au pied de la colline qui surplombe la ville.",
       "lieu": "colline_entree",
-      "h": "20:00",
+      "h": "20:15",
       "m": "nuit",
       "clear": [
         "cg4",
+        "vu_c4_tunnel", "vu_c4_foret", "vu_c4_temple", "vu_c4_belvedere",
         "f4_rina", "f4_shiori", "f4_midori", "f4_akane", "f4_haru",
-        "f4_detour", "f4_confiance", "f4_promesse", "f4_main", "f4_fin_couple", "f4_fin_proche"
+        "f4_fin_couple", "f4_fin_secret", "f4_fin_proche",
+        "piste_yurei_4", "yurei_sanctuaire_vu", "espion_colline_repere", "fausse_piste_colline", "photo_colline_prise"
       ]
     },
-    {"t": "De petites lanternes bordent les marches de pierre qui grimpent vers les hauteurs."},
-    {"n": "{pseudo}", "t": "Pas un nuage à l'horizon... Ce soir, la pleine lune sera parfaite."},
-    {"t": "Des pas légers résonnent sur le pavé derrière toi."},
-
-    {"n": "Rina", "e": "content", "t": "{pseudo} ! Tu es déjà là ! J'ai couru depuis la gare pour ne pas te faire attendre !", "si": "top:Rina", "set": ["f4_rina"]},
-    {"n": "Shiori", "e": "neutre", "t": "...Bonsoir, {pseudo}. J'avais peur d'arriver en retard.", "si": "top:Shiori", "set": ["f4_shiori"]},
-    {"n": "Midori", "e": "content", "t": "Tadaaa ! Zéro caméra ce soir, promesse tenue, {pseudo} !", "si": "top:Midori", "set": ["f4_midori"]},
-    {"n": "Akane", "e": "neutre", "t": "20h00 pile. Toujours aussi ponctuel, {pseudo}.", "si": "top:Akane", "set": ["f4_akane"]},
-    {"n": "Haru", "e": "content", "t": "Salut, {pseudo} ! Quel ciel ce soir, on va en prendre plein les yeux !", "si": "top:Haru", "set": ["f4_haru"]},
-
+    { "t": "La pleine lune éclaire les marches de pierre et les premiers cerisiers d'une lueur argentée presque irréelle." },
+    { "n": "Haru", "e": "content", "love": { "Haru": 3 }, "t": "Vous avez vu la taille de la lune ce soir ? On dirait qu'on peut la toucher depuis la coupole de l'observatoire !" },
+    { "n": "Rina", "e": "content", "love": { "Rina": 2 }, "t": "C'est trop beau ! Et dire que demain matin on retourne en classe avec deux nouveaux élèves..." },
     {
-      "t": "Vous franchissez ensemble le premier portique de pierre.",
+      "si": "ombre_parc_soir",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "Tu jettes un coup d'œil vers les arbres en bas du sentier. Après le flash aperçu devant le parc d'attractions, tu sais que quelqu'un vous suit peut-être encore."
+    },
+    {
+      "si": "piste_yurei_3|indice_manoir_yurei",
+      "n": "Shiori",
+      "e": "neutre",
+      "love": { "Shiori": 2 },
+      "t": "...Sur les anciens plans du lycée, le vieux sanctuaire à mi-pente de cette colline était le lieu de rendez-vous des membres du conseil il y a deux ans."
+    },
+    {
+      "n": "Akane",
+      "e": "neutre",
+      "t": "Gardons un rythme régulier et restons groupés jusqu'au belvédère. La forêt est dense hors des lanternes."
+    },
+    {
+      "n": "{pseudo}",
+      "t": "Comment abordes-tu le début de cette ascension nocturne ?",
       "choix": [
         {
-          "t": "« J'avais hâte qu'on se retrouve, rien que tous les deux. »",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 3},
-          "flag": "f4_debut_rom"
+          "t": "Proposer un détour par l'ancien sanctuaire pour vérifier les notes de Shiori sur Yurei",
+          "love": { "Shiori": 4, "Midori": 3 },
+          "flag": ["piste_yurei_4", "route_enqueteur"],
+          "chemin": true
         },
         {
-          "t": "« On a toute la soirée devant nous, rien ne presse. »",
-          "love": {"Rina": 3, "Shiori": 4, "Midori": 3, "Akane": 4, "Haru": 4},
-          "flag": "f4_debut_calme"
+          "t": "Marcher en tête avec la bande pour profiter de la soirée et détendre l'atmosphère",
+          "love": { "Haru": 4, "Rina": 3, "Akane": 2 },
+          "flag": ["route_pilier"],
+          "chemin": true
         },
         {
-          "t": "« Tu as mis une tenue différente de d'habitude, ça te va super bien. »",
-          "love": {"Rina": 5, "Shiori": 4, "Midori": 5, "Akane": 4, "Haru": 3},
-          "flag": "f4_debut_compliment"
+          "t": "Fermer la marche volontairement pour repérer si quelqu'un nous file dans l'ombre",
+          "love": { "Akane": 2 },
+          "flag": ["espion_colline_repere", "route_double"],
+          "chemin": true
+        },
+        {
+          "t": "T'écarter légèrement sur le sentier parallèle pour observer la colline en silence",
+          "love": { "Shiori": 2 },
+          "flag": ["route_solitaire"],
+          "chemin": true
         }
       ]
     },
-    {"n": "Rina", "e": "honteux", "t": "M-Merci ! J'ai hésité pendant une heure devant mon armoire ce soir !", "si": "f4_rina&f4_debut_compliment"},
-    {"n": "Rina", "e": "honteux", "t": "Moi aussi, {pseudo}... J'y ai pensé toute la journée en cours.", "si": "f4_rina&!f4_debut_compliment"},
-    {"n": "Shiori", "e": "honteux", "t": "...Tu l'as remarqué ? Merci, {pseudo}.", "si": "f4_shiori&f4_debut_compliment"},
-    {"n": "Shiori", "e": "content", "t": "Oui... C'est agréable de ne plus courir après le temps.", "si": "f4_shiori&!f4_debut_compliment"},
-    {"n": "Midori", "e": "honteux", "t": "Héhé, j'ai fait un effort spécial pour mon invité d'honneur !", "si": "f4_midori&f4_debut_compliment"},
-    {"n": "Midori", "e": "content", "t": "Exactement ! Mode détente activé à cent pour cent !", "si": "f4_midori&!f4_debut_compliment"},
-    {"n": "Akane", "e": "honteux", "t": "...Ce n'est pas l'uniforme du lycée, c'est tout. Mais merci, {pseudo}.", "si": "f4_akane&f4_debut_compliment"},
-    {"n": "Akane", "e": "neutre", "t": "J'avais besoin d'une soirée sans planning. Merci d'être venu.", "si": "f4_akane&!f4_debut_compliment"},
-    {"n": "Haru", "e": "content", "t": "Haha, merci l'ami ! Allez, en route vers le sommet !", "si": "f4_haru"},
 
     {
-      "t": "20h20. Le chemin passe sous une longue voûte de cerisiers illuminés.",
       "lieu": "colline_tunnel_arbres",
-      "h": "20:20"
+      "h": "20:35",
+      "t": "20h35. Le chemin s'enfonce sous une longue voûte de cerisiers dont les branches entrelacées filtrent la lumière lunaire."
     },
-    {"t": "Des lanternes suspendues diffusent une lueur dorée à travers les branches fleuries."},
-    {"n": "Rina", "e": "surprise", "t": "C'est féerique... On dirait que les arbres nous ouvrent un passage secret !", "si": "f4_rina"},
-    {"n": "Shiori", "e": "content", "t": "Le contraste entre le rose des fleurs et le bleu du ciel est saisissant...", "si": "f4_shiori"},
-    {"n": "Midori", "e": "content", "t": "Si j'avais mon objectif, je prendrais cent photos rien qu'ici !", "si": "f4_midori"},
-    {"n": "Akane", "e": "content", "t": "C'est rare de voir la colline aussi bien mise en valeur.", "si": "f4_akane"},
-    {"n": "Haru", "e": "content", "t": "Regarde la lune qui perce juste au bout de l'allée !", "si": "f4_haru"},
-
+    { "n": "Midori", "e": "content", "t": "Cette allée sous la lune est digne d'un film ! Attendez que je règle la sensibilité de nuit !" },
     {
-      "t": "Une rafale douce fait tourbillonner des dizaines de pétales autour de vous.",
+      "si": "espion_colline_repere",
+      "t": "En jetant un regard derrière un tronc massif, tu aperçois brièvement le reflet d'un écran de téléphone dans les fourrés en contrebas."
+    },
+    {
+      "si": "espion_colline_repere",
+      "n": "{pseudo}",
+      "t": "Tu as repéré l'ombre qui vous suit depuis la sortie du parc. Que fais-tu ?",
       "choix": [
         {
-          "t": "Retirer délicatement un pétale posé sur sa joue",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 2},
-          "flag": "f4_petale_joue"
+          "t": "Attirer l'ombre sur une fausse piste en changeant discrètement d'itinéraire",
+          "love": { "Akane": 3, "Haru": 2 },
+          "flag": ["fausse_piste_colline", "route_double"]
         },
         {
-          "t": "« On dirait que toute la colline célèbre notre sortie. »",
-          "love": {"Rina": 4, "Shiori": 3, "Midori": 4, "Akane": 3, "Haru": 3},
-          "flag": "f4_petale_mot"
-        },
-        {
-          "t": "Marcher à son pas en silence pour savourer l'instant",
-          "love": {"Rina": 3, "Shiori": 5, "Midori": 3, "Akane": 4, "Haru": 4},
-          "flag": "f4_petale_silence"
+          "t": "La laisser te prendre en photo de loin pour savoir exactement qui tire les ficelles demain",
+          "love": { "Midori": 3 },
+          "flag": ["photo_colline_prise", "piege_tendu_ch4", "route_chaos"],
+          "chemin": true
         }
       ]
     },
-    {"n": "Rina", "e": "honteux", "t": "Elle reste figée une seconde, les joues aussi roses que les fleurs.", "si": "f4_rina&f4_petale_joue"},
-    {"n": "Shiori", "e": "honteux", "t": "Son regard croise le tien de tout près avant qu'elle ne baisse les yeux.", "si": "f4_shiori&f4_petale_joue"},
-    {"n": "Midori", "e": "honteux", "t": "« Attention {pseudo}, à ce rythme c'est moi qui vais rougir ! »", "si": "f4_midori&f4_petale_joue"},
-    {"n": "Akane", "e": "honteux", "t": "Elle retient son souffle un instant. « ...Merci, {pseudo}. »", "si": "f4_akane&f4_petale_joue"},
-    {"n": "Haru", "e": "content", "t": "« Haha, bien vu ! C'est vrai qu'il en pleut partout ! »", "si": "f4_haru&f4_petale_joue"},
-    {"t": "Vous poursuivez votre ascension côte à côte sous la pluie parfumée.", "si": "!f4_petale_joue"},
 
     {
-      "t": "20h40. À la sortie des cerisiers, un panneau indique : « Sentier principal en travaux ».",
-      "lieu": "colline_sentier_foret",
-      "h": "20:40"
-    },
-    {"t": "Une petite passerelle en bois bifurque vers un sentier forestier bordé de lucioles."},
-    {"n": "Akane", "e": "neutre", "t": "Un détour par le vieux chemin des bois. Ça rallonge de quinze minutes.", "si": "f4_akane"},
-    {"n": "Shiori", "e": "neutre", "t": "Il fait sombre sous les arbres... mais les lucioles éclairent le ruisseau.", "si": "f4_shiori"},
-    {"n": "Rina", "e": "surprise", "t": "Oh, un passage secret dans la forêt ! On tente l'aventure, {pseudo} ?", "si": "f4_rina"},
-    {"n": "Midori", "e": "content", "t": "Ça fait un peu film fantastique ! Tu ouvres la marche, {pseudo} ?", "si": "f4_midori"},
-    {"n": "Haru", "e": "content", "t": "Parfait, un peu d'exploration avant d'arriver en haut !", "si": "f4_haru"},
-
-    {
-      "t": "Les planches du petit pont sont humides avec la rosée du soir.",
-      "choix": [
-        {
-          "t": "Lui tendre la main pour traverser le ruisseau ensemble",
-          "love": {"Rina": 4, "Shiori": 5, "Midori": 4, "Akane": 4, "Haru": 2},
-          "flag": ["f4_detour", "f4_main_bois"]
-        },
-        {
-          "t": "Passer devant pour vérifier que le passage est sûr",
-          "love": {"Rina": 3, "Shiori": 4, "Midori": 3, "Akane": 5, "Haru": 4},
-          "flag": ["f4_detour", "f4_eclaireur"]
-        },
-        {
-          "t": "S'arrêter au milieu du pont pour observer les lucioles",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 5, "Akane": 3, "Haru": 3},
-          "flag": ["f4_detour", "f4_lucioles"]
-        }
-      ]
-    },
-    {"n": "Rina", "e": "honteux", "t": "Elle glisse sa main dans la tienne et garde tes doigts serrés même après le pont.", "si": "f4_rina&f4_main_bois"},
-    {"n": "Shiori", "e": "honteux", "t": "« Merci... J'avais un peu peur de glisser dans le noir. »", "si": "f4_shiori&f4_main_bois"},
-    {"n": "Midori", "e": "honteux", "t": "« Quelle galanterie ! Je note ça pour mon prochain scénario ! »", "si": "f4_midori&f4_main_bois"},
-    {"n": "Akane", "e": "honteux", "t": "Elle saisit ta main avec hésitation, puis sourit doucement.", "si": "f4_akane&f4_main_bois"},
-    {"n": "Haru", "e": "content", "t": "« Bien joué, on dirait un décor de jeu d'aventure ! »", "si": "f4_haru"},
-
-    {
-      "t": "21h00. Le sentier forestier débouche sur la cour paisible d'un sanctuaire ancien.",
-      "lieu": "colline_temple_sanctuaire",
-      "h": "21:00"
-    },
-    {"t": "Des lanternes en papier encadrent un torii de pierre sous le regard de la pleine lune."},
-    {"t": "C'est le premier moment où vous vous arrêtez vraiment pour parler à cœur ouvert."},
-
-    {"n": "Rina", "e": "neutre", "t": "Tu sais, {pseudo}... Au lycée, tout le monde me voit toujours pleine d'énergie.", "si": "f4_rina"},
-    {"n": "Rina", "e": "neutre", "t": "Mais parfois, j'ai peur que les gens ne m'aiment que quand je fais le spectacle.", "si": "f4_rina"},
-    {
-      "t": "Rina baisse les yeux vers les lanternes du sanctuaire.",
-      "choix": [
-        {
-          "t": "« C'est quand tu es toi-même, sans masque, que je te préfère. »",
-          "love": {"Rina": 5},
-          "flag": ["f4_confiance", "f4_rina_coeur"]
-        },
-        {
-          "t": "« Ton énergie est vraie, mais tu as aussi le droit de te reposer. »",
-          "love": {"Rina": 4},
-          "flag": ["f4_confiance", "f4_rina_repos"]
-        }
-      ],
-      "si": "f4_rina"
-    },
-    {"n": "Rina", "e": "honteux", "t": "Tu es le seul à me dire ça... Merci d'être là, {pseudo}.", "si": "f4_rina&f4_rina_coeur"},
-    {"n": "Rina", "e": "content", "t": "Avec toi, je n'ai plus besoin de jouer un rôle.", "si": "f4_rina&f4_rina_repos"},
-
-    {"n": "Shiori", "e": "neutre", "t": "Avant lundi, je pensais que rester seule était le seul moyen de ne pas souffrir.", "si": "f4_shiori"},
-    {"n": "Shiori", "e": "neutre", "t": "Mais depuis que tu es arrivé... j'ai peur de me réveiller et que tout s'arrête.", "si": "f4_shiori"},
-    {
-      "t": "Shiori serre son carnet contre sa poitrine, vulnérable.",
-      "choix": [
-        {
-          "t": "« Ce n'est pas un rêve, Shiori. Je ne vais nulle part. »",
-          "love": {"Shiori": 5},
-          "flag": ["f4_confiance", "f4_shiori_coeur"]
-        },
-        {
-          "t": "« Tu mérites d'être entourée et heureuse, plus que quiconque. »",
-          "love": {"Shiori": 4},
-          "flag": ["f4_confiance", "f4_shiori_doux"]
-        }
-      ],
-      "si": "f4_shiori"
-    },
-    {"n": "Shiori", "e": "honteux", "t": "...Alors je veux bien essayer de faire confiance. À toi.", "si": "f4_shiori&f4_shiori_coeur"},
-    {"n": "Shiori", "e": "content", "t": "Merci, {pseudo}... Ces mots me réchauffent le cœur.", "si": "f4_shiori&f4_shiori_doux"},
-
-    {"n": "Midori", "e": "neutre", "t": "Tu sais pourquoi j'ai laissé ma caméra à la maison ce soir ?", "si": "f4_midori"},
-    {"n": "Midori", "e": "neutre", "t": "Parce que je me cache toujours derrière l'objectif pour éviter d'être vraiment vue.", "si": "f4_midori"},
-    {
-      "t": "Midori te regarde sans son sourire habituel de réalisatrice.",
-      "choix": [
-        {
-          "t": "« Ce soir, c'est toi que je veux voir, pas tes vidéos. »",
-          "love": {"Midori": 5},
-          "flag": ["f4_confiance", "f4_midori_coeur"]
-        },
-        {
-          "t": "« Tu n'as rien à cacher, Midori. Tu es géniale telle que tu es. »",
-          "love": {"Midori": 4},
-          "flag": ["f4_confiance", "f4_midori_vrai"]
-        }
-      ],
-      "si": "f4_midori"
-    },
-    {"n": "Midori", "e": "honteux", "t": "Tu vas vraiment me faire pleurer d'émotion ce soir, {pseudo}...", "si": "f4_midori&f4_midori_coeur"},
-    {"n": "Midori", "e": "content", "t": "C'est fou comme tu arrives à lire en moi.", "si": "f4_midori&f4_midori_vrai"},
-
-    {"n": "Akane", "e": "neutre", "t": "Tout le monde attend toujours que je sois irréprochable, organisée, forte.", "si": "f4_akane"},
-    {"n": "Akane", "e": "neutre", "t": "Parfois, j'ai juste envie de tout poser et de ne plus avoir à tout porter.", "si": "f4_akane"},
-    {
-      "t": "Akane soupire doucement devant le pavillon éclairé.",
-      "choix": [
-        {
-          "t": "« Avec moi, tu n'as pas besoin d'être la déléguée parfaite. »",
-          "love": {"Akane": 5},
-          "flag": ["f4_confiance", "f4_akane_coeur"]
-        },
-        {
-          "t": "« Laisse-moi porter une partie du poids à ta place. »",
-          "love": {"Akane": 4},
-          "flag": ["f4_confiance", "f4_akane_soutien"]
-        }
-      ],
-      "si": "f4_akane"
-    },
-    {"n": "Akane", "e": "honteux", "t": "...C'est la première fois qu'on me dit ça. Merci, {pseudo}.", "si": "f4_akane&f4_akane_coeur"},
-    {"n": "Akane", "e": "content", "t": "Je crois que je commence enfin à accepter qu'on m'aide.", "si": "f4_akane&f4_akane_soutien"},
-
-    {"n": "Haru", "e": "neutre", "t": "Tu sais, {pseudo}, j'essaie toujours de garder le sourire pour souder le groupe.", "si": "f4_haru"},
-    {"n": "Haru", "e": "neutre", "t": "Mais depuis que tu es là, j'ai enfin quelqu'un sur qui m'appuyer vraiment.", "si": "f4_haru"},
-    {
-      "t": "Haru regarde les lanternes du sanctuaire avec sincérité.",
-      "choix": [
-        {
-          "t": "« On se serrera toujours les coudes, quoi qu'il arrive. »",
-          "love": {"Haru": 5},
-          "flag": ["f4_confiance", "f4_haru_coeur"]
-        },
-        {
-          "t": "« Tu es le cœur de cette bande, mais je veille sur toi aussi. »",
-          "love": {"Haru": 4},
-          "flag": ["f4_confiance", "f4_haru_frere"]
-        }
-      ],
-      "si": "f4_haru"
-    },
-    {"n": "Haru", "e": "content", "t": "C'est dit, {pseudo} ! Rien ne pourra nous arrêter !", "si": "f4_haru&f4_haru_coeur"},
-    {"n": "Haru", "e": "content", "t": "Merci, mon pote. Ça vaut tout l'or du monde.", "si": "f4_haru&f4_haru_frere"},
-
-    {
-      "t": "21h30. Vous atteignez le grand belvédère en bois surplombant toute la vallée.",
       "lieu": "colline_belvedere",
-      "h": "21:30"
-    },
-    {"t": "En contrebas, les lumières de la ville dessinent des rivières d'or dans la nuit."},
-    {"n": "Rina", "e": "content", "t": "Regarde ! On voit même la grande roue du parc d'attraction au loin !", "si": "f4_rina"},
-    {"n": "Shiori", "e": "content", "t": "Tout paraît si petit et si paisible vu d'ici...", "si": "f4_shiori"},
-    {"n": "Midori", "e": "content", "t": "C'est le panorama le plus dingue que j'aie jamais vu !", "si": "f4_midori"},
-    {"n": "Akane", "e": "content", "t": "Le vent est frais ici, mais la vue efface toute la fatigue.", "si": "f4_akane"},
-    {"n": "Haru", "e": "content", "t": "On domine toute la ville, {pseudo} !", "si": "f4_haru"},
-
-    {
-      "t": "Vous vous accoudez côte à côte à la rambarde en bois.",
-      "choix": [
-        {
-          "t": "Lui poser ta veste sur les épaules pour couper le vent",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 4, "Akane": 4, "Haru": 2},
-          "flag": "f4_belv_veste"
-        },
-        {
-          "t": "Se rapprocher jusqu'à ce que vos épaules se touchent",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 5, "Akane": 4, "Haru": 3},
-          "flag": "f4_belv_epaule"
-        },
-        {
-          "t": "« On dirait que toute cette semaine nous a menés ici. »",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 5, "Haru": 4},
-          "flag": "f4_belv_destin"
+      "h": "20:50",
+      "t": "20h50. Vous atteignez le palier intermédiaire de la colline. Quatre sentiers rayonnent autour de la clairière avant la montée finale vers l'observatoire.",
+      "libre": {
+        "titre": "Ascension — Les Sentiers de la Colline",
+        "hint": "Explore au moins 3 lieux de la colline. L'ordre de visite révèle des scènes et des indices clés.",
+        "minVisites": 3,
+        "optionnel": false,
+        "scenes": {
+          "colline_temple_sanctuaire": [
+            {
+              "si": "!vu_c4_temple",
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "colline_temple_sanctuaire", "h": "20:55", "set": "vu_c4_temple", "n": "Shiori", "e": "surprise", "t": "Regarde le torii de pierre, {pseudo}... Quelqu'un a noué un ruban rouge tout neuf autour de la lanterne de gauche." },
+                { "n": "{pseudo}", "e": "neutre", "t": "Sous le ruban, une petite plaque de bois porte deux initiales gravées à la hâte : la même calligraphie que dans ton carnet d'archives." },
+                { "t": "Soudain, le vent tombe d'un coup. Entre les colonnes du sanctuaire, une silhouette translucide vêtue d'un ancien uniforme du lycée semble vous observer un instant... avant de s'évanouir dans la brume." },
+                {
+                  "si": "piste_yurei_3|omamori_rouge_trouve",
+                  "n": "Shiori",
+                  "e": "peur",
+                  "t": "Tu l'as vue aussi... « Yurei » ne cherche pas à nous chasser. Elle pointe du doigt le sentier vers l'observatoire !"
+                },
+                {
+                  "n": "{pseudo}",
+                  "t": "Face à cette apparition au sanctuaire, quelle est ta réaction ?",
+                  "choix": [
+                    {
+                      "t": "Relever l'inscription exacte et suivre la direction indiquée par la silhouette",
+                      "love": { "Shiori": 5, "Midori": 3 },
+                      "flag": ["yurei_sanctuaire_vu", "piste_yurei_4", "route_enqueteur"],
+                      "chemin": true
+                    },
+                    {
+                      "t": "Prendre la main de Shiori pour la rassurer et garder ce secret entre vous deux",
+                      "love": { "Shiori": 6 },
+                      "flag": ["yurei_sanctuaire_vu", "pacte_sanctuaire_shiori", "route_pilier"]
+                    },
+                    {
+                      "t": "Photographier discrètement le ruban et la stèle comme preuve pour la suite",
+                      "love": { "Midori": 4 },
+                      "flag": ["yurei_sanctuaire_vu", "preuve_sanctuaire", "route_double"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "colline_temple_sanctuaire", "n": "Shiori", "e": "neutre", "t": "Le silence autour du sanctuaire semble presque nous protéger." }
+              ]
+            }
+          ],
+          "colline_sentier_foret": [
+            {
+              "si": "!vu_c4_foret",
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "colline_sentier_foret", "h": "21:05", "set": "vu_c4_foret", "n": "Midori", "e": "surprise", "t": "Chut, {pseudo} ! Écoute les branches craquer juste en contrebas du sentier forestier !" },
+                { "n": "Akane", "e": "colere", "t": "Ce n'est pas un animal. Quelqu'un marche en parallèle de notre groupe sans lampe torche." },
+                {
+                  "n": "{pseudo}",
+                  "t": "Comment réagissez-vous sur le sentier sombre ?",
+                  "choix": [
+                    {
+                      "t": "Allumer ta lampe d'un coup vers les fourrés pour débusquer l'intrus",
+                      "love": { "Akane": 4, "Midori": 4, "Haru": 2 },
+                      "flag": ["espion_colline_repere", "route_enqueteur"]
+                    },
+                    {
+                      "t": "Rassembler tout le groupe sur le chemin principal pour ne laisser personne isolé",
+                      "love": { "Haru": 4, "Rina": 3, "Akane": 3 },
+                      "flag": ["route_pilier"]
+                    },
+                    {
+                      "t": "Faire semblant de ne rien remarquer pour tendre un piège psychologique",
+                      "love": { "Midori": 2 },
+                      "flag": ["route_double", "photo_colline_prise"]
+                    }
+                  ]
+                },
+                { "n": "Midori", "e": "neutre", "si": "espion_colline_repere", "t": "Une silhouette avec un long manteau a détalé vers la route ! Ça confirme qu'on est surveillés !" }
+              ]
+            },
+            {
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "colline_sentier_foret", "n": "Midori", "e": "content", "t": "Les lucioles commencent à sortir entre les fougères !" }
+              ]
+            }
+          ],
+          "colline_tunnel_arbres": [
+            {
+              "si": "!vu_c4_tunnel",
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "colline_tunnel_arbres", "h": "21:15", "set": "vu_c4_tunnel", "n": "Rina", "e": "content", "t": "Regarde les pétales qui tourbillonnent sous la lune, {pseudo} ! C'est encore plus beau que pendant le festival !" },
+                { "n": "Haru", "e": "content", "t": "On dirait une scène de cinéma ! Profitez-en avant que la semaine de cours ne reprenne !" },
+                {
+                  "n": "{pseudo}",
+                  "t": "Tu profites de ce répit sous les cerisiers pour :",
+                  "choix": [
+                    {
+                      "t": "Faire rire toute la bande et immortaliser le moment ensemble",
+                      "love": { "Rina": 4, "Haru": 4, "Midori": 3 },
+                      "flag": ["souvenir_cerisiers", "route_pilier"]
+                    },
+                    {
+                      "t": "Parler à cœur ouvert avec la personne dont tu es le plus proche",
+                      "love": { "Rina": 3, "Shiori": 3, "Midori": 3, "Akane": 3, "Haru": 3 },
+                      "flag": ["confidence_cerisiers"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "colline_tunnel_arbres", "n": "Rina", "e": "content", "t": "J'aimerais que cette nuit ne s'arrête jamais !" }
+              ]
+            }
+          ],
+          "colline_belvedere": [
+            {
+              "si": "!vu_c4_belvedere",
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "colline_belvedere", "h": "21:25", "set": "vu_c4_belvedere", "n": "Akane", "e": "neutre", "t": "De ce belvédère, on voit toute la baie et les lumières du lycée tout en bas." },
+                { "n": "Akane", "e": "triste", "t": "Tu sais {pseudo}... depuis l'incident d'il y a deux ans, j'ai toujours eu peur que notre classe éclate à la première crise." },
+                {
+                  "n": "{pseudo}",
+                  "t": "Que lui réponds-tu face aux lumières de la ville ?",
+                  "choix": [
+                    {
+                      "t": "« Tant que je suis là, personne ne laissera la bande se diviser. »",
+                      "love": { "Akane": 5, "Haru": 2 },
+                      "flag": ["promesse_akane_colline", "route_pilier"]
+                    },
+                    {
+                      "t": "« Si quelqu'un essaie de nous manipuler demain, on sera prêts. »",
+                      "love": { "Akane": 4, "Midori": 2 },
+                      "flag": ["preparation_crise_ch4", "route_enqueteur"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "colline_belvedere", "n": "Akane", "e": "content", "t": "L'air est pur ici. La coupole de l'observatoire est juste au-dessus." }
+              ]
+            }
+          ]
         }
-      ]
+      }
     },
-    {"n": "Rina", "e": "honteux", "t": "Elle se blottit dans ta veste avec un sourire timide. « Merci, {pseudo}... »", "si": "f4_rina&f4_belv_veste"},
-    {"n": "Shiori", "e": "honteux", "t": "Elle remonte le col contre son menton, touchée. « Elle est toute chaude... »", "si": "f4_shiori&f4_belv_veste"},
-    {"n": "Midori", "e": "honteux", "t": "« Trop classe ! Maintenant j'ai plus aucune excuse pour redescendre ! »", "si": "f4_midori&f4_belv_veste"},
-    {"n": "Akane", "e": "honteux", "t": "Elle ne proteste même pas et s'appuie un peu plus près de toi.", "si": "f4_akane&f4_belv_veste"},
-    {"n": "Haru", "e": "content", "t": "« Merci, mais garde-la, j'ai pas froid du tout ! »", "si": "f4_haru&f4_belv_veste"},
-    {"t": "Vous restez un long moment à contempler l'horizon scintillant.", "si": "!f4_belv_veste"},
 
     {
-      "t": "22h00. Un petit sentier discret mène à un banc isolé sous un cerisier pleureur.",
-      "lieu": "colline_banc_secret",
-      "h": "22:00"
-    },
-    {"t": "Une lanterne solitaire éclaire doucement les pétales tombés sur le bois."},
-    {"n": "Rina", "e": "content", "t": "Un banc caché rien que pour nous ! On fait une pause ici ?", "si": "f4_rina"},
-    {"n": "Shiori", "e": "content", "t": "C'est comme une bulle hors du monde...", "si": "f4_shiori"},
-    {"n": "Midori", "e": "content", "t": "On dirait l'endroit parfait pour une scène secrète !", "si": "f4_midori"},
-    {"n": "Akane", "e": "neutre", "t": "Asseyons-nous cinq minutes avant la dernière montée.", "si": "f4_akane"},
-    {"n": "Haru", "e": "content", "t": "Le spot rêvé pour souffler un coup !", "si": "f4_haru"},
-
-    {
-      "t": "Assis tout près l'un de l'autre, les souvenirs de la semaine remontent.",
-      "choix": [
-        {
-          "t": "Rappeler votre moment complice de lundi au lycée",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 4},
-          "flag": "f4_souvenir_ch1"
-        },
-        {
-          "t": "Rappeler le festival et les feux d'artifice",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 4},
-          "flag": "f4_souvenir_ch2"
-        },
-        {
-          "t": "Rappeler le tour en Grande Roue au parc d'attraction",
-          "love": {"Rina": 5, "Shiori": 4, "Midori": 5, "Akane": 4, "Haru": 4},
-          "flag": "f4_souvenir_ch3"
-        }
-      ]
-    },
-    {"n": "Rina", "e": "honteux", "t": "« Sur le banc lundi... tu as su me rassurer en deux mots. Je ne l'oublierai jamais. »", "si": "f4_rina&f4_souvenir_ch1&secret_banc"},
-    {"n": "Rina", "e": "content", "t": "« Et regarder la lune avec toi ce soir est encore plus fort ! »", "si": "f4_rina&!(f4_souvenir_ch1&secret_banc)"},
-    {"n": "Shiori", "e": "honteux", "t": "« Mon carnet... Tu as été le premier à lire mes mots sans me juger. »", "si": "f4_shiori&f4_souvenir_ch1&carnet_lu"},
-    {"n": "Shiori", "e": "content", "t": "« Chaque moment passé avec toi est devenu précieux, {pseudo}. »", "si": "f4_shiori&!(f4_souvenir_ch1&carnet_lu)"},
-    {"n": "Midori", "e": "content", "t": "« Depuis lundi, c'est toi la vraie star de toutes mes journées ! »", "si": "f4_midori"},
-    {"n": "Akane", "e": "honteux", "t": "« Tu m'as prouvé dès le début que je pouvais me reposer sur toi. »", "si": "f4_akane"},
-    {"n": "Haru", "e": "content", "t": "« On a vécu plus de trucs en cinq jours que d'autres en un an ! »", "si": "f4_haru"},
-
-    {
-      "t": "22h30. Vous atteignez la grande clairière au sommet de la crête.",
-      "lieu": "colline_prairie",
-      "h": "22:30"
-    },
-    {"t": "La pleine lune règne au milieu du ciel, inondant les fleurs sauvages d'argent."},
-    {"n": "Rina", "e": "surprise", "t": "On dirait qu'on marche sur un nuage de lumière...", "si": "f4_rina"},
-    {"n": "Shiori", "e": "content", "t": "C'est d'une beauté irréelle...", "si": "f4_shiori"},
-    {"n": "Midori", "e": "surprise", "t": "Wouah... Même au cinéma, on ne voit pas un décor pareil !", "si": "f4_midori"},
-    {"n": "Akane", "e": "content", "t": "C'est magnifique. Ça valait largement toute la montée.", "si": "f4_akane"},
-    {"n": "Haru", "e": "content", "t": "Regarde cette lune ! On a l'impression de pouvoir la décrocher !", "si": "f4_haru"},
-
-    {
-      "t": "Vous marchez lentement côte à côte au milieu des lucioles.",
-      "choix": [
-        {
-          "t": "Prendre doucement sa main et entrelacer vos doigts",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 2},
-          "flag": "f4_main"
-        },
-        {
-          "t": "S'arrêter face à la lune et se tourner vers elle / lui",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 4},
-          "flag": "f4_face_lune"
-        }
-      ]
-    },
-    {"n": "Rina", "e": "honteux", "t": "Elle serre ta main contre elle, le sourire radieux sous l'éclat lunaire.", "si": "f4_rina&f4_main"},
-    {"n": "Shiori", "e": "honteux", "t": "Ses doigts tremblent légèrement avant de se refermer doucement sur les tiens.", "si": "f4_shiori&f4_main"},
-    {"n": "Midori", "e": "honteux", "t": "Elle serre ta main avec tendresse, les joues empourprées.", "si": "f4_midori&f4_main"},
-    {"n": "Akane", "e": "honteux", "t": "Elle baisse les yeux en rougissant, mais entrelace fermement ses doigts aux tiens.", "si": "f4_akane&f4_main"},
-    {"n": "Haru", "e": "content", "t": "Il te donne une grande tape complice dans la main.", "si": "f4_haru&f4_main"},
-
-    {
-      "t": "22h50. Juste au-dessus de la prairie se dresse la coupole blanche de l'observatoire.",
       "lieu": "colline_observatoire",
-      "h": "22:50"
+      "h": "21:45",
+      "t": "21h45. Vous atteignez enfin le sommet de la colline, devant la grande coupole blanche de l'observatoire."
     },
-    {"t": "Le télescope pointe vers les constellations tandis que la Voie lactée s'illumine."},
-    {"n": "Akane", "e": "content", "t": "L'observatoire est ouvert pour la pleine lune. Regarde la clarté du ciel.", "si": "f4_akane"},
-    {"n": "Shiori", "e": "content", "t": "Tant d'étoiles... On se sent tout petits et pourtant si vivants.", "si": "f4_shiori"},
-    {"n": "Rina", "e": "content", "t": "Viens voir dans la longue-vue, {pseudo} ! On voit les cratères de la lune !", "si": "f4_rina"},
-    {"n": "Midori", "e": "content", "t": "Regarde la Voie lactée juste au-dessus du dôme !", "si": "f4_midori"},
-    {"n": "Haru", "e": "content", "t": "Le point culminant de la soirée, {pseudo} !", "si": "f4_haru"},
-
+    { "n": "Haru", "e": "content", "t": "On y est ! La vue sur la pleine lune depuis la terrasse est incroyable !" },
+    { "n": "Midori", "e": "content", "t": "Allez, chacun se pose où il veut pour admirer les étoiles avant de redescendre !" },
     {
-      "t": "Vous vous penchez tour à tour vers l'oculaire du télescope.",
+      "n": "{pseudo}",
+      "t": "Vers qui te diriges-tu sur la terrasse baignée par la pleine lune ?",
       "choix": [
         {
-          "t": "« Même à travers le télescope, c'est toi que je regarde. »",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 2},
-          "flag": "f4_obs_aveu"
+          "t": "Rejoindre Rina près de la balustrade illuminée",
+          "love": { "Rina": 5 },
+          "flag": ["f4_rina"],
+          "chemin": true
         },
         {
-          "t": "« On reviendra observer les étoiles ensemble cet été. »",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 4},
-          "flag": "f4_obs_promesse"
+          "t": "Rejoindre Shiori près de la longue-vue ancienne",
+          "love": { "Shiori": 5 },
+          "flag": ["f4_shiori"],
+          "chemin": true
+        },
+        {
+          "t": "Rejoindre Midori qui contemple le ciel sans sa caméra",
+          "love": { "Midori": 5 },
+          "flag": ["f4_midori"],
+          "chemin": true
+        },
+        {
+          "t": "Rejoindre Akane à l'écart du groupe",
+          "love": { "Akane": 5 },
+          "flag": ["f4_akane"],
+          "chemin": true
+        },
+        {
+          "t": "Rejoindre Haru sur les marches de la coupole",
+          "love": { "Haru": 5 },
+          "flag": ["f4_haru"],
+          "chemin": true
         }
       ]
     },
-    {"n": "Rina", "e": "honteux", "t": "« T-Tu vas me faire perdre l'équilibre, {pseudo}... »", "si": "f4_rina&f4_obs_aveu"},
-    {"n": "Shiori", "e": "honteux", "t": "« ...Arrête de me regarder comme ça, je ne sais plus quoi dire... »", "si": "f4_shiori&f4_obs_aveu"},
-    {"n": "Midori", "e": "honteux", "t": "« Coup critique en plein cœur... Tu es redoutable, {pseudo} ! »", "si": "f4_midori&f4_obs_aveu"},
-    {"n": "Akane", "e": "honteux", "t": "« ...Tu es incorrigible. Mais ne t'arrête pas. »", "si": "f4_akane&f4_obs_aveu"},
-    {"n": "Haru", "e": "content", "t": "« Haha, garde tes répliques pour les filles, {pseudo} ! »", "si": "f4_haru&f4_obs_aveu"},
-    {"t": "C'est une promesse scellée sous les étoiles.", "si": "f4_obs_promesse"},
 
+    { "si": "f4_rina", "lieu": "colline_etoiles", "t": "Sous la voûte étoilée, Rina se tourne vers toi, les joues légèrement rosies par l'air frais.", "set": ["cg4"] },
+    { "si": "f4_rina", "n": "Rina", "e": "honteux", "t": "Tu sais {pseudo}... avant ton arrivée, je faisais toujours semblant que tout allait bien. Avec toi, j'ai plus besoin de jouer un rôle." },
     {
-      "t": "23h15. Vous rejoignez le promontoire naturel au-dessus de l'observatoire.",
-      "lieu": "colline_etoiles",
-      "h": "23:15"
-    },
-    {"t": "Une pluie d'étoiles filantes traverse lentement la Voie lactée autour de la pleine lune."},
-    {"t": "Le silence est total. Il est temps de mettre des mots sur ce que vous ressentez."},
-
-    {"n": "Rina", "e": "honteux", "t": "{pseudo}... Mon cœur bat si fort depuis tout à l'heure. Dis-moi ce que je suis pour toi.", "si": "f4_rina"},
-    {
-      "t": "Rina te fixe avec toute la lumière des étoiles dans les yeux.",
+      "si": "f4_rina",
+      "n": "{pseudo}",
+      "t": "Comment réponds-tu à Rina sous la pleine lune ?",
       "choix": [
         {
-          "t": "« Je suis amoureux de toi, Rina. Je veux être avec toi. »",
-          "love": {"Rina": 5},
-          "flag": "f4_fin_couple"
+          "t": "« Parce que je tiens à toi plus qu'à n'importe qui ici, Rina. »",
+          "love": { "Rina": 7 },
+          "flag": ["f4_fin_couple", "photo_colline_prise"]
         },
         {
-          "t": "« Tu es la personne la plus importante à mes yeux, Rina. »",
-          "love": {"Rina": 3},
-          "flag": "f4_fin_proche"
+          "t": "« Gardons ça entre nous pour l'instant, mais je suis à toi. »",
+          "love": { "Rina": 6 },
+          "flag": ["f4_fin_secret", "photo_colline_prise"]
+        },
+        {
+          "t": "« Tu pourras toujours compter sur moi comme ton meilleur allié. »",
+          "love": { "Rina": 4 },
+          "flag": ["f4_fin_proche"]
         }
-      ],
-      "si": "f4_rina"
+      ]
     },
+    { "si": "f4_rina&(f4_fin_couple|f4_fin_secret)", "n": "Rina", "e": "content", "t": "Elle entrelace doucement ses doigts aux tiens face aux étoiles, rayonnante." },
 
-    {"n": "Shiori", "e": "honteux", "t": "{pseudo}... Tu as ouvert la porte de mon monde. Est-ce que tu veux y rester ?", "si": "f4_shiori"},
+    { "si": "f4_shiori", "lieu": "colline_etoiles", "t": "Près du promontoire, la lumière argentée fait briller les yeux de Shiori.", "set": ["cg4"] },
+    { "si": "f4_shiori", "n": "Shiori", "e": "honteux", "t": "J'ai toujours préféré les histoires dans les livres à la vraie vie... jusqu'à ce que tu franchisses la porte de la bibliothèque, {pseudo}." },
     {
-      "t": "Shiori retient son souffle sous la clarté argentée de la lune.",
+      "si": "f4_shiori",
+      "n": "{pseudo}",
+      "t": "Comment réponds-tu à Shiori sous les étoiles ?",
       "choix": [
         {
-          "t": "« Je t'aime, Shiori. Je veux écrire toute la suite avec toi. »",
-          "love": {"Shiori": 5},
-          "flag": "f4_fin_couple"
+          "t": "« Notre histoire à nous ne fait que commencer, Shiori. »",
+          "love": { "Shiori": 7 },
+          "flag": ["f4_fin_couple", "photo_colline_prise"]
         },
         {
-          "t": "« Je serai toujours là à tes côtés, Shiori. »",
-          "love": {"Shiori": 3},
-          "flag": "f4_fin_proche"
+          "t": "« Faisons-en notre secret à tous les deux, loin des rumeurs. »",
+          "love": { "Shiori": 6 },
+          "flag": ["f4_fin_secret", "photo_colline_prise"]
+        },
+        {
+          "t": "« Je serai toujours là pour protéger ta paix et nos recherches. »",
+          "love": { "Shiori": 4 },
+          "flag": ["f4_fin_proche"]
         }
-      ],
-      "si": "f4_shiori"
+      ]
     },
+    { "si": "f4_shiori&(f4_fin_couple|f4_fin_secret)", "n": "Shiori", "e": "content", "t": "Elle pose doucement sa tête contre ton épaule dans le calme de la nuit." },
 
-    {"n": "Midori", "e": "honteux", "t": "{pseudo}... Ce soir, je ne veux plus être derrière la caméra. Je veux être avec toi. Et toi ?", "si": "f4_midori"},
+    { "si": "f4_midori", "lieu": "colline_etoiles", "t": "Sur le promontoire, Midori regarde l'horizon avec un sourire paisible.", "set": ["cg4"] },
+    { "si": "f4_midori", "n": "Midori", "e": "honteux", "t": "D'habitude je cherche toujours le meilleur angle... mais là, je veux juste rester dans le cadre avec toi, {pseudo}." },
     {
-      "t": "Midori sourit timidement, les mains posées sur les tiennes.",
+      "si": "f4_midori",
+      "n": "{pseudo}",
+      "t": "Comment réponds-tu à Midori ?",
       "choix": [
         {
-          "t": "« Je t'aime, Midori. C'est notre histoire qui commence ce soir. »",
-          "love": {"Midori": 5},
-          "flag": "f4_fin_couple"
+          "t": "« Alors ne bouge plus : c'est exactement là que je veux être, avec toi. »",
+          "love": { "Midori": 7 },
+          "flag": ["f4_fin_couple", "photo_colline_prise"]
         },
         {
-          "t": "« Tu es ma partenaire idéale, aujourd'hui et pour longtemps. »",
-          "love": {"Midori": 3},
-          "flag": "f4_fin_proche"
+          "t": "« Hors caméra et loin des regards, on est encore mieux tous les deux. »",
+          "love": { "Midori": 6 },
+          "flag": ["f4_fin_secret", "photo_colline_prise"]
+        },
+        {
+          "t": "« Meilleur duo de réalisateurs du lycée, quoi qu'il arrive. »",
+          "love": { "Midori": 4 },
+          "flag": ["f4_fin_proche"]
         }
-      ],
-      "si": "f4_midori"
+      ]
     },
+    { "si": "f4_midori&(f4_fin_couple|f4_fin_secret)", "n": "Midori", "e": "content", "t": "Elle rit doucement et serre ta main contre la rambarde." },
 
-    {"n": "Akane", "e": "honteux", "t": "{pseudo}... Tu es le seul imprévu que je ne veux plus jamais corriger. Qu'en dis-tu ?", "si": "f4_akane"},
+    { "si": "f4_akane", "lieu": "colline_etoiles", "t": "À l'écart de la coupole, Akane contemple la pleine lune avec une douceur rare.", "set": ["cg4"] },
+    { "si": "f4_akane", "n": "Akane", "e": "honteux", "t": "Je passe mon temps à tout contrôler par peur de perdre ceux qui comptent... Mais avec toi, {pseudo}, je n'ai plus peur de lâcher prise." },
     {
-      "t": "Akane te regarde droit dans les yeux, sans aucune barrière.",
+      "si": "f4_akane",
+      "n": "{pseudo}",
+      "t": "Comment réponds-tu à Akane ?",
       "choix": [
         {
-          "t": "« Je t'aime, Akane. Laisse-moi être celui qui veille sur toi. »",
-          "love": {"Akane": 5},
-          "flag": "f4_fin_couple"
+          "t": "« Tu n'as plus rien à craindre, Akane. Je suis à tes côtés pour de bon. »",
+          "love": { "Akane": 7 },
+          "flag": ["f4_fin_couple", "photo_colline_prise"]
         },
         {
-          "t": "« Notre lien est unique, Akane. On avancera ensemble. »",
-          "love": {"Akane": 3},
-          "flag": "f4_fin_proche"
+          "t": "« Gardons ça pour nous pour éviter les commérages au conseil. »",
+          "love": { "Akane": 6 },
+          "flag": ["f4_fin_secret", "photo_colline_prise"]
+        },
+        {
+          "t": "« Tu as toute ma confiance et mon soutien, quoi qu'il arrive demain. »",
+          "love": { "Akane": 4 },
+          "flag": ["f4_fin_proche"]
         }
-      ],
-      "si": "f4_akane"
+      ]
     },
+    { "si": "f4_akane&(f4_fin_couple|f4_fin_secret)", "n": "Akane", "e": "content", "t": "Elle ferme les yeux un instant et rapproche sa main de la tienne." },
 
-    {"n": "Haru", "e": "content", "t": "{pseudo}... On a traversé toute cette semaine côte à côte. Meilleurs amis pour de bon ?", "si": "f4_haru"},
+    { "si": "f4_haru", "lieu": "colline_etoiles", "t": "Sur les marches de l'observatoire, Haru te tend une canette chaude sous les étoiles.", "set": ["cg4"] },
+    { "si": "f4_haru", "n": "Haru", "e": "honteux", "t": "Je joue toujours le gars cool qui dédramatise tout... mais la vérité, {pseudo}, c'est que tu es devenu la personne la plus importante pour moi." },
     {
-      "t": "Haru te tend le poing sous le ciel étoilé avec un sourire franc.",
+      "si": "f4_haru",
+      "n": "{pseudo}",
+      "t": "Comment réponds-tu à Haru ?",
       "choix": [
         {
-          "t": "« Meilleurs amis pour toujours, Haru. Rien ne nous séparera ! »",
-          "love": {"Haru": 5},
-          "flag": "f4_fin_couple"
+          "t": "« C'est réciproque, Haru. Je veux vivre la suite avec toi. »",
+          "love": { "Haru": 7 },
+          "flag": ["f4_fin_couple", "photo_colline_prise"]
         },
         {
-          "t": "« Toujours partant pour la suite avec toi, Haru ! »",
-          "love": {"Haru": 3},
-          "flag": "f4_fin_proche"
+          "t": "« Pas besoin d'en faire tout un plat devant les autres, on sait ce qu'on ressent. »",
+          "love": { "Haru": 6 },
+          "flag": ["f4_fin_secret", "photo_colline_prise"]
+        },
+        {
+          "t": "« Frères d'armes jusqu'au bout, quoi qu'il nous tombe dessus. »",
+          "love": { "Haru": 4 },
+          "flag": ["f4_fin_proche"]
         }
-      ],
-      "si": "f4_haru"
+      ]
     },
-
-    {"t": "Sous la pluie d'étoiles filantes, Rina se blottit contre toi avec un sourire rayonnant.", "set": ["cg4"], "si": "f4_rina&Rina>=80&f4_fin_couple"},
-    {"n": "Rina", "e": "honteux", "t": "Moi aussi je t'aime, {pseudo} ! C'est la plus belle nuit de ma vie !", "si": "f4_rina&Rina>=80&f4_fin_couple"},
-
-    {"t": "Sous la pleine lune, Shiori pose doucement sa tête sur ton épaule, apaisée et heureuse.", "set": ["cg4"], "si": "f4_shiori&Shiori>=80&f4_fin_couple"},
-    {"n": "Shiori", "e": "honteux", "t": "Je t'aime, {pseudo}... Merci d'avoir illuminé mon monde.", "si": "f4_shiori&Shiori>=80&f4_fin_couple"},
-
-    {"t": "Baignée par la clarté des étoiles, Midori te serre dans ses bras avec émotion.", "set": ["cg4"], "si": "f4_midori&Midori>=80&f4_fin_couple"},
-    {"n": "Midori", "e": "honteux", "t": "Je t'aime, {pseudo}... Et cette scène-là, je ne l'oublierai jamais.", "si": "f4_midori&Midori>=80&f4_fin_couple"},
-
-    {"t": "Sous la voûte étoilée, Akane entrelace ses doigts aux tiens et te sourit tendrement.", "set": ["cg4"], "si": "f4_akane&Akane>=80&f4_fin_couple"},
-    {"n": "Akane", "e": "honteux", "t": "Moi aussi je t'aime, {pseudo}. Désormais, nous avançons ensemble.", "si": "f4_akane&Akane>=80&f4_fin_couple"},
-
-    {"t": "Sous la pleine lune, Haru lève les yeux vers les constellations à tes côtés.", "set": ["cg4"], "si": "f4_haru&Haru>=80&f4_fin_couple"},
-    {"n": "Haru", "e": "content", "t": "À la vie à la mort, {pseudo} ! La suite s'annonce légendaire !", "si": "f4_haru&Haru>=80&f4_fin_couple"},
-
-    {"t": "Les étoiles scintillent au-dessus de vous dans un silence complice et chaleureux.", "si": "!cg4"},
-    {"n": "{pseudo}", "t": "J'ai l'impression que quelque chose d'important vient de naître ce soir.", "si": "!cg4"},
+    { "si": "f4_haru&(f4_fin_couple|f4_fin_secret)", "n": "Haru", "e": "content", "t": "Son regard brille d'une émotion sincère tandis qu'il te sourit." },
 
     {
-      "t": "23h45. Vous redescendez tranquillement le sentier éclairé par les lanternes.",
-      "lieu": "colline_entree",
-      "h": "23:45"
+      "lieu": "colline_observatoire",
+      "h": "22:20",
+      "m": "tension",
+      "t": "22h20. Tandis que le groupe se rassemble pour entamer la descente, un déclic métallique résonne dans les fourrés bordant l'observatoire."
     },
-    {"n": "Rina", "e": "content", "t": "Lundi matin au lycée, tout va être différent maintenant, {pseudo} !", "si": "f4_rina"},
-    {"n": "Shiori", "e": "content", "t": "À lundi, {pseudo}... J'ai déjà hâte de te revoir.", "si": "f4_shiori"},
-    {"n": "Midori", "e": "content", "t": "Prépare-toi, {pseudo}, le prochain chapitre de notre histoire commence lundi !", "si": "f4_midori"},
-    {"n": "Akane", "e": "content", "t": "Repose-toi bien ce week-end, {pseudo}. Lundi, nous avons beaucoup à partager.", "si": "f4_akane"},
-    {"n": "Haru", "e": "content", "t": "Bon week-end, {pseudo} ! Lundi, on retrouve toute la bande !", "si": "f4_haru"},
-    {"t": "Fin du Chapitre 4 — À suivre dans le Chapitre 5...", "clear": ["cg4"]}
+    {
+      "si": "!fausse_piste_colline",
+      "t": "Un objectif zoom se rétracte derrière un pin. Quelqu'un vient d'immortaliser votre soirée sur la colline avant de disparaître dans l'ombre.",
+      "set": "photo_colline_prise"
+    },
+    {
+      "si": "fausse_piste_colline",
+      "t": "Grâce à ton changement d'itinéraire plus tôt, l'espion embusqué n'a capturé qu'une photo floue et prise de trop loin — mais il a tout de même de quoi alimenter les rumeurs demain.",
+      "set": "photo_colline_floue"
+    },
+    {
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "La pleine lune s'efface derrière les nuages. Demain matin, les nouveaux élèves de Tokyo font leur entrée — et la bataille pour la vérité va commencer."
+    },
+    { "t": "Fin du Chapitre 4 — À suivre dans le Chapitre 5...", "clear": ["cg4"] }
   ]
 }
