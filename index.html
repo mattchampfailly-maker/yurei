@@ -177,25 +177,31 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #pseudo-cancel { background: rgba(220, 212, 242, .9); color: #4b3a99; border: 2px solid #9b7fe0; }
 #pseudo-ok { background: #9b7fe0; color: #fff; border: 2px solid #7b5ec9; }
 
-/* ---------- Carte interactive ---------- */
+/* ---------- Carte interactive (visible uniquement en créneau libre) ---------- */
 #btn-map {
   left: 4cqw;
-  width: 14cqw;
-  height: 14cqw;
+  width: 15cqw;
+  height: 15cqw;
   padding: 0;
   background: transparent;
   border: 0;
   z-index: 6;
+  display: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .55));
-  transition: transform .15s;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .6));
+  animation: pulseMap 1.8s ease-in-out infinite;
 }
-#btn-map:active { transform: scale(.93); }
+#btn-map.visible { display: block; }
+#btn-map:active { transform: scale(.92); }
 #btn-map img {
   width: 100%; height: 100%;
   object-fit: contain;
   pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+@keyframes pulseMap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
 }
 
 #scene.map-open #bulle,
@@ -215,7 +221,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   inset: 0; z-index: 11;
   display: none; flex-direction: column; justify-content: space-between; align-items: center;
   padding: 3cqw;
-  background: rgba(14, 10, 26, .92);
+  background: rgba(14, 10, 26, .93);
 }
 #map.on { display: flex; }
 
@@ -229,7 +235,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   border-radius: 99px;
   background: rgba(244, 238, 255, .95);
   color: #2d1f5e;
-  font-size: 3.5cqw;
+  font-size: 3.4cqw;
   font-weight: bold;
   text-align: center;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -240,7 +246,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   border: .5cqw solid #9b7fe0;
   background: rgba(238, 232, 255, .96);
   color: var(--texte);
-  font-size: 3.3cqw;
+  font-size: 3.2cqw;
   font-weight: bold;
   cursor: pointer;
 }
@@ -272,6 +278,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   cursor: pointer; z-index: 3;
   -webkit-tap-highlight-color: transparent;
 }
+.map-pin.visite { opacity: .6; }
 .map-pin-visual {
   position: relative;
   width: 16cqw; height: 16cqw;
@@ -299,7 +306,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   background: rgba(244, 238, 255, .96);
   border: .45cqw solid #7b5ec9;
   color: #2d1f5e;
-  font-size: 2.8cqw; font-weight: bold;
+  font-size: 2.7cqw; font-weight: bold;
   white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0,0,0,.45);
 }
@@ -313,8 +320,8 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   width: 100%;
   padding: 1.4cqw 2.8cqw;
   border-radius: 99px;
-  background: rgba(28, 20, 48, .9);
-  border: .4cqw solid rgba(185, 160, 245, .5);
+  background: rgba(28, 20, 48, .92);
+  border: .4cqw solid rgba(185, 160, 245, .55);
   color: #efe8ff;
   font-size: 3cqw;
   text-align: center;
@@ -474,7 +481,7 @@ const ILL_SEUIL = 60;
 const ILL_AMITIE = "Haru";
 function illustrationChap(n) {
   const top = topLove(), nom = top && LOVE[top] >= ILL_SEUIL ? top : ILL_AMITIE;
-  return nom ? "illustrations/ch" + n + "_" + nom.toLowerCase() + ".webp" : null;
+  return nom ? "illustration/ch" + n + "_" + nom.toLowerCase() + ".webp" : null;
 }
 let apresVue = null;
 function finChapitre(cb) {
@@ -492,9 +499,20 @@ function finChapitre(cb) {
 
 // ---------- Musique ----------
 const audio = new Audio(MUSIQUE);
-audio.loop = true; audio.volume = 0.5; audio.preload = "metadata";
+audio.loop = true; audio.volume = 0.5; audio.preload = "auto";
 let sonOn = lire(CLE_SON, true);
 function lancerMusique() { if (sonOn) audio.play().catch(() => {}); }
+function prechargerAudio() {
+  if (audio.readyState >= 3) return Promise.resolve();
+  return new Promise(res => {
+    let fini = false;
+    const done = () => { if (!fini) { fini = true; res(); } };
+    audio.addEventListener("canplaythrough", done, { once: true });
+    audio.addEventListener("error", done, { once: true });
+    try { audio.load(); } catch (e) { done(); }
+    setTimeout(done, 2000);
+  });
+}
 function majSon() {
   const s = SON[sonOn ? "on" : "off"], [bx, by, bw, bh] = s.corps, g = G.son, im = $("#son-img");
   im.src = srcImg(urlOv(s.f));
@@ -504,11 +522,12 @@ function majSon() {
 
 let chap = 1, i = 0, lignes = [], choix = null, selSet = null, timerMsg, token = 0, occupe = false, snap = null;
 let LOVE = {}, FLAGS = {}, ETAT = {}, FOCUS = null;
+let LIBRE = null, SUB_SCENE = null;
 const bag = {}, dernier = {};
 
 function reset() {
   LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30, "Haru": 30 };
-  FLAGS = {}; FOCUS = null;
+  FLAGS = {}; FOCUS = null; LIBRE = null; SUB_SCENE = null;
   ETAT = { lieu: "classroom", h: "08:00" };
 }
 reset();
@@ -556,13 +575,15 @@ function img(url) {
   return cache[base];
 }
 
+const lieuLigne = l => l ? (l.lieu || l.place || l.bg || l.fond || null) : null;
 const normLieu = l => String(l || "classroom").trim().toLowerCase()
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "_");
 const urlLieu = l => BASE + normLieu(l) + ".webp";
 const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
 const urlOv = f => BASE + "overlay/" + f.replace(/\.\w+$/, "") + ".webp";
 const urlMap = u => u.startsWith(BASE) ? u : BASE + u;
-const urlSelfie = n => urlOv(n.toLowerCase() + "_selfie");
+const aSelfie = nom => Boolean(nom && PERSOS[nom] && PERSOS[nom].selfie);
+const urlSelfie = n => urlOv("selfie_" + n.toLowerCase());
 
 function sprite(nom, emo) {
   const p = PERSOS[nom];
@@ -577,11 +598,34 @@ function sprite(nom, emo) {
   return BASE + "characters/" + p.dossier + "/" + p.pre + (p.pad ? String(n).padStart(2, "0") : n) + ".webp";
 }
 
+function preparerSprites(liste) {
+  if (!Array.isArray(liste)) return;
+  liste.forEach(l => {
+    if (l.e && !l._src) l._src = sprite(l.n, l.e);
+    if (l.libre && l.libre.scenes) {
+      Object.values(l.libre.scenes).forEach(sc => {
+        if (Array.isArray(sc)) preparerSprites(sc);
+        else if (sc && Array.isArray(sc.lignes)) preparerSprites(sc.lignes);
+      });
+    }
+  });
+}
+
+function fluxActif() {
+  return SUB_SCENE ? SUB_SCENE.lignes : lignes;
+}
+function indexActif() {
+  return SUB_SCENE ? SUB_SCENE.i : i;
+}
+
 function avant() {
+  const arr = fluxActif();
+  const idx = indexActif();
   let lCourant = ETAT.lieu, spritesPrecharges = 0;
-  for (let k = i + 1; k < Math.min(lignes.length, i + 8); k++) {
-    const l = lignes[k];
-    if (l.lieu) lCourant = l.lieu;
+  for (let k = idx + 1; k < Math.min(arr.length, idx + 8); k++) {
+    const l = arr[k];
+    const lz = lieuLigne(l);
+    if (lz) lCourant = lz;
     const uLieu = urlLieu(lCourant);
     if (!cache[sansExt(uLieu)]) img(uLieu);
     if (l._src && !cache[sansExt(l._src)] && spritesPrecharges < 2) {
@@ -612,12 +656,20 @@ function delta(nom, v) {
   d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
 }
 
-function appliquerEffetsLigne(l) {
-  if (l._fait === i) return;
-  l._fait = i;
+function majBtnMap() {
+  const btn = $("#btn-map");
+  if (!btn) return;
+  const visible = Boolean(LIBRE && !SUB_SCENE && !lignes[i]?.choix);
+  btn.classList.toggle("visible", visible);
+}
+
+function appliquerEffetsLigne(l, idx) {
+  if (l._fait === idx) return;
+  l._fait = idx;
   if (l.clear) [].concat(l.clear).forEach(f => { delete FLAGS[f]; });
   if (l.set) [].concat(l.set).forEach(f => { FLAGS[f] = true; });
-  if (l.lieu === "stand_haru" || l.lieu === "stand_boisson") FLAGS.boisson_haru = true;
+  const lz = lieuLigne(l);
+  if (lz === "stand_haru" || lz === "stand_boisson") FLAGS.boisson_haru = true;
   if (l.love) {
     const top = topLove();
     for (const cle in l.love) {
@@ -635,14 +687,40 @@ function appliquerEffetsLigne(l) {
 }
 
 async function afficher() {
-  const tk = ++token, l = lignes[i];
+  const tk = ++token;
+  const arr = fluxActif();
+  const idx = indexActif();
+  const l = arr[idx];
+  if (!l) { occupe = false; return; }
   occupe = true;
+
   if (l.va) {
-    const cible = lignes.findIndex(x => x.id === l.va);
-    if (cible !== -1) { i = cible; return afficher(); }
+    const cible = arr.findIndex(x => x.id === l.va);
+    if (cible !== -1) {
+      if (SUB_SCENE) SUB_SCENE.i = cible; else i = cible;
+      return afficher();
+    }
   }
-  appliquerEffetsLigne(l);
-  if (l.lieu) ETAT.lieu = l.lieu;
+
+  // Entrée dans un créneau d'exploration libre
+  if (l.libre && !SUB_SCENE) {
+    if (!LIBRE || LIBRE.ligneIndex !== i) {
+      LIBRE = {
+        ligneIndex: i,
+        restant: l.libre.visites || 2,
+        visites: [],
+        titre: l.libre.titre || null,
+        hint: l.libre.hint || null,
+        persos: l.libre.persos || {},
+        scenes: l.libre.scenes || {},
+        vides: l.libre.vides || {}
+      };
+    }
+  }
+
+  appliquerEffetsLigne(l, idx);
+  const lz = lieuLigne(l);
+  if (lz) ETAT.lieu = lz;
   if (l.h) ETAT.h = l.h;
   const ub = urlLieu(ETAT.lieu);
 
@@ -686,9 +764,15 @@ async function afficher() {
     });
     ch.style.display = "flex";
   } else ch.style.display = "none";
+
   majLove();
+  majBtnMap();
   occupe = false;
   avant();
+
+  if (l.libre && !SUB_SCENE && l.libre.auto !== false) {
+    ouvrirMap();
+  }
 }
 
 // ---------- Déroulement ----------
@@ -724,7 +808,35 @@ function texteLigne(l) {
   for (let j = NIV.indexOf(niveau(l.n)); j >= 0; j--) if (l.t[NIV[j]]) return l.t[NIV[j]];
   return Object.values(l.t)[0];
 }
+
+function terminerSubScene() {
+  SUB_SCENE = null;
+  if (LIBRE && LIBRE.restant <= 0) {
+    LIBRE = null;
+    majBtnMap();
+    suivant();
+  } else {
+    majBtnMap();
+    afficher();
+    sauver();
+    ouvrirMap();
+  }
+}
+
 function suivant() {
+  if (SUB_SCENE) {
+    let k = SUB_SCENE.i + 1;
+    while (k < SUB_SCENE.lignes.length && !condOk(SUB_SCENE.lignes[k].si)) k++;
+    if (k >= SUB_SCENE.lignes.length) {
+      terminerSubScene();
+    } else {
+      SUB_SCENE.i = k;
+      afficher();
+      sauver();
+    }
+    return;
+  }
+
   let k = i + 1;
   while (k < lignes.length && !condOk(lignes[k].si)) k++;
   if (k >= lignes.length) finChapitre(() => demarrerChap(chap + 1));
@@ -735,14 +847,53 @@ function charger(n, cb) {
   if (CH[n]) return cb(true);
   fetch("chapters/ch" + n + ".json")
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { d.lignes.forEach(l => { if (l.e) l._src = sprite(l.n, l.e); }); CH[n] = d.lignes; cb(true); })
+    .then(d => { preparerSprites(d.lignes); CH[n] = d.lignes; cb(true); })
     .catch(() => cb(false));
 }
 
-async function prechargerChapitre(listeLignes) {
-  const urls = new Set([urlLieu(ETAT.lieu), ...FICHIERS_OV.map(urlOv)]);
-  listeLignes.forEach(l => { if (l.lieu) urls.add(urlLieu(l.lieu)); });
-  await Promise.all([...urls].map(img));
+async function prechargerChapitre(n, listeLignes) {
+  const carte = CARTES[n] || CARTES[1];
+  const urls = new Set([
+    urlLieu(ETAT.lieu),
+    ...FICHIERS_OV.map(urlOv),
+    urlOv(PANNEAU.f),
+    ...LP_PERSOS.map(urlSelfie),
+    urlMap(carte.image)
+  ]);
+
+  const ajouterLignes = arr => {
+    if (!Array.isArray(arr)) return;
+    arr.forEach(l => {
+      const lz = lieuLigne(l);
+      if (lz) urls.add(urlLieu(lz));
+      if (l.libre && l.libre.scenes) {
+        Object.entries(l.libre.scenes).forEach(([zid, sc]) => {
+          urls.add(urlLieu(zid));
+          const sub = Array.isArray(sc) ? sc : sc?.lignes;
+          ajouterLignes(sub);
+        });
+      }
+    });
+  };
+  ajouterLignes(listeLignes);
+  Object.keys(carte.pins || {}).forEach(zid => urls.add(urlLieu(zid)));
+
+  await Promise.all([
+    ...[...urls].map(img),
+    prechargerAudio()
+  ]);
+}
+
+function resetFlagsLignes(arr) {
+  if (!Array.isArray(arr)) return;
+  arr.forEach(l => {
+    delete l._fait;
+    if (l.libre && l.libre.scenes) {
+      Object.values(l.libre.scenes).forEach(sc => {
+        resetFlagsLignes(Array.isArray(sc) ? sc : sc?.lignes);
+      });
+    }
+  });
 }
 
 function demarrerChap(n, ligne = 0, tp = false) {
@@ -753,13 +904,14 @@ function demarrerChap(n, ligne = 0, tp = false) {
       lignes = [{ t: "Suite à venir." }]; i = 0; afficher(); return;
     }
     chap = n; lignes = CH[n]; i = ligne;
-    lignes.forEach(l => { delete l._fait; });
+    LIBRE = null; SUB_SCENE = null;
+    resetFlagsLignes(lignes);
     const pr = progression();
     if (ligne === 0) snap = { love: { ...LOVE }, flags: { ...FLAGS }, etat: { ...ETAT }, focus: FOCUS };
     else if (pr.snaps[n]) snap = pr.snaps[n];
     if (!tp) { pr.max = Math.max(pr.max, n); if (ligne === 0) pr.snaps[n] = snap; ecrire(CLE_PROG, pr); }
 
-    await prechargerChapitre(lignes);
+    await prechargerChapitre(n, lignes);
     $("#loader").classList.remove("on");
     $("#menu").style.display = "none";
     $("#jeu").classList.add("on");
@@ -769,7 +921,13 @@ function demarrerChap(n, ligne = 0, tp = false) {
 
 function avancer() {
   lancerMusique();
-  if (occupe || lignes[i].choix) return;
+  if (occupe) return;
+  const l = fluxActif()[indexActif()];
+  if (!l || l.choix) return;
+  if (l.libre && !SUB_SCENE && LIBRE) {
+    ouvrirMap();
+    return;
+  }
   if (!PA.depenser()) { msg("Plus de PA, attends un peu"); return; }
   suivant();
 }
@@ -799,7 +957,12 @@ function choisir(o) {
 }
 
 function sauver() {
-  try { localStorage.setItem(CLE, JSON.stringify({ chap, i, pa: PA.exporter(), love: LOVE, flags: FLAGS, etat: ETAT, focus: FOCUS })); } catch (e) {}
+  try {
+    localStorage.setItem(CLE, JSON.stringify({
+      chap, i, pa: PA.exporter(), love: LOVE, flags: FLAGS, etat: ETAT, focus: FOCUS,
+      libre: LIBRE, subScene: SUB_SCENE
+    }));
+  } catch (e) {}
 }
 function nouvellePartie() {
   reset();
@@ -838,7 +1001,7 @@ $("#pseudobox").addEventListener("submit", e => {
     ecrire(CLE_PSEUDO, PSEUDO);
     msg("Pseudo enregistré : " + PSEUDO);
     if ($("#sub").classList.contains("on") && $("#subtitre").textContent === "PLUS") ouvrirSub("plus");
-    if ($("#jeu").classList.contains("on") && lignes[i]) afficher();
+    if ($("#jeu").classList.contains("on") && fluxActif()[indexActif()]) afficher();
   }
   fermerPseudo();
 });
@@ -1015,7 +1178,7 @@ function monter() {
   const mapBtn = $("#btn-map");
   if (mapBtn) {
     const bulleTopCqw = hb + b.nom[1] * k;
-    mapBtn.style.top = cq(Math.max(12, bulleTopCqw - 15.5));
+    mapBtn.style.top = cq(Math.max(12, bulleTopCqw - 16.5));
   }
   const p = OV.pa, kp = 100 / p.w, hp = pcy / RATIO - (p.pilule[1] + p.pilule[3] / 2) * kp;
   $("#pabar").src = srcImg(urlOv(p.f));
@@ -1069,13 +1232,9 @@ function majLP() {
   });
 }
 async function ouvrirLove() {
-  const urls = [urlOv(PANNEAU.f), urlOv("heart"), ...LP_PERSOS.map(urlSelfie)];
-  const lent = setTimeout(() => msg("Chargement..."), 400);
-  await Promise.all(urls.map(img));
-  clearTimeout(lent);
-  $("#lp-img").src = srcImg(urls[0]);
+  $("#lp-img").src = srcImg(urlOv(PANNEAU.f));
   LP_LIGNES.forEach(R => {
-    R.im.src = srcImg(urlSelfie(R.nom));
+    if (aSelfie(R.nom)) R.im.src = srcImg(urlSelfie(R.nom));
     R.hc.src = srcImg(urlOv("heart"));
   });
   $("#lp").classList.add("on");
@@ -1095,19 +1254,18 @@ $("#btn-son").addEventListener("click", e => {
   majSon();
 });
 
-// ---------- Carte interactive ----------
-function parlerSurZone(zoneId, pin) {
-  if (pin && pin.perso) return pin.perso;
-  const idx = lignes.findIndex((l, k) => k >= i && l.lieu === zoneId && l.n && l.n !== "{pseudo}");
-  if (idx !== -1) return lignes[idx].n;
-  const idxAny = lignes.findIndex(l => l.lieu === zoneId && l.n && l.n !== "{pseudo}");
-  return idxAny !== -1 ? lignes[idxAny].n : null;
-}
-
-function cibleLignePourLieu(zoneId) {
-  const after = lignes.findIndex((l, k) => k > i && l.lieu === zoneId);
-  if (after !== -1) return after;
-  return lignes.findIndex(l => l.lieu === zoneId);
+// ---------- Carte interactive (Exploration libre) ----------
+function persoSurZone(zoneId, pin) {
+  if (!LIBRE) return pin && pin.perso ? pin.perso : null;
+  if (LIBRE.persos && LIBRE.persos[zoneId]) return LIBRE.persos[zoneId];
+  const sc = LIBRE.scenes && LIBRE.scenes[zoneId];
+  if (sc && !Array.isArray(sc) && sc.perso) return sc.perso;
+  const arr = Array.isArray(sc) ? sc : sc?.lignes;
+  if (Array.isArray(arr)) {
+    const hit = arr.find(l => l.n && l.n !== "{pseudo}");
+    if (hit) return hit.n;
+  }
+  return pin && pin.perso ? pin.perso : null;
 }
 
 function fermerMap() {
@@ -1116,62 +1274,71 @@ function fermerMap() {
 }
 
 async function allerLieu(zoneId, pin) {
-  if (occupe) return;
-  if (zoneId === ETAT.lieu) {
-    msg("Tu es déjà ici");
+  if (occupe || !LIBRE) return;
+  if (LIBRE.visites.includes(zoneId)) {
+    msg("Tu as déjà exploré ce lieu");
     return;
   }
   if (!PA.depenser()) {
     msg("Plus de PA, attends un peu");
     return;
   }
+
+  LIBRE.visites.push(zoneId);
+  LIBRE.restant--;
   fermerMap();
+
   if (pin && pin.boisson) {
     FLAGS.boisson_haru = true;
     msg("Haru te file une boisson fraîche !");
   }
+
   ETAT.lieu = zoneId;
-  const idx = cibleLignePourLieu(zoneId);
-  if (idx !== -1) {
-    i = idx;
-    await afficher();
+  const sc = LIBRE.scenes && LIBRE.scenes[zoneId];
+  const arr = Array.isArray(sc) ? sc : sc?.lignes;
+
+  if (Array.isArray(arr) && arr.length) {
+    SUB_SCENE = { lieu: zoneId, lignes: arr, i: 0 };
   } else {
-    const ub = urlLieu(zoneId);
-    await img(ub);
-    $("#bg").src = srcImg(ub);
+    const texteVide = (LIBRE.vides && LIBRE.vides[zoneId]) || "Il n'y a personne ici pour le moment.";
+    SUB_SCENE = {
+      lieu: zoneId,
+      lignes: [{ lieu: zoneId, t: texteVide }],
+      i: 0
+    };
   }
+
+  majBtnMap();
+  await afficher();
   sauver();
 }
 
 async function ouvrirMap() {
-  if (occupe || lignes[i]?.choix) return;
+  if (occupe || !LIBRE || SUB_SCENE) return;
   const carte = CARTES[chap] || CARTES[1];
   const mapUrl = urlMap(carte.image);
   const hereUrl = urlOv("here");
   const pinsEntries = Object.entries(carte.pins || {});
-  const talkers = pinsEntries.map(([zid, p]) => parlerSurZone(zid, p)).filter(Boolean);
-  const urls = [mapUrl, hereUrl, ...talkers.map(urlSelfie)];
 
-  const lent = setTimeout(() => msg("Chargement carte..."), 400);
-  await Promise.all(urls.map(img));
-  clearTimeout(lent);
-
-  $("#map-titre").textContent = carte.titre || ("Chapitre " + chap);
+  $("#map-titre").textContent = LIBRE.titre || carte.titre || ("Chapitre " + chap);
   $("#map-img").src = srcImg(mapUrl);
+
+  const rest = LIBRE.restant;
+  const infoVisites = rest + " visite" + (rest > 1 ? "s" : "") + " restante" + (rest > 1 ? "s" : "") + " (1 PA / lieu)";
   $("#map-hint").textContent = FLAGS.boisson_haru
-    ? "Tu as une boisson fraîche d'Haru : offre-la à une fille !"
-    : "Sélectionne un lieu pour te déplacer";
+    ? "Boisson d'Haru en poche (+3 LP) · " + infoVisites
+    : (LIBRE.hint ? LIBRE.hint + " · " + infoVisites : infoVisites);
 
   const cadre = $("#map-cadre");
   cadre.querySelectorAll(".map-pin").forEach(el => el.remove());
 
   pinsEntries.forEach(([zid, pin]) => {
-    const estIci = zid === ETAT.lieu;
-    const talker = estIci ? null : parlerSurZone(zid, pin);
+    const dejaVisite = LIBRE.visites.includes(zid);
+    const talker = dejaVisite ? null : persoSurZone(zid, pin);
 
     const bt = document.createElement("button");
     bt.type = "button";
-    bt.className = "map-pin" + (estIci ? " ici" : "");
+    bt.className = "map-pin" + (dejaVisite ? " visite" : "");
     bt.style.setProperty("--px", pin.x + "%");
     bt.style.setProperty("--py", pin.y + "%");
 
@@ -1185,7 +1352,7 @@ async function ouvrirMap() {
     hereIm.draggable = false;
     vis.appendChild(hereIm);
 
-    if (talker && PERSOS[talker]) {
+    if (talker && aSelfie(talker)) {
       const sIm = document.createElement("img");
       sIm.className = "map-pin-selfie";
       sIm.src = srcImg(urlSelfie(talker));
@@ -1197,7 +1364,9 @@ async function ouvrirMap() {
 
     const badge = document.createElement("span");
     badge.className = "map-pin-badge";
-    badge.textContent = estIci ? (pin.label + " (Ici)") : (talker ? pin.label + " · " + talker : pin.label);
+    badge.textContent = dejaVisite
+      ? (pin.label + " (Visité)")
+      : (talker ? pin.label + " · " + talker : pin.label);
 
     bt.appendChild(vis);
     bt.appendChild(badge);
@@ -1207,6 +1376,7 @@ async function ouvrirMap() {
     });
     cadre.appendChild(bt);
   });
+
   $("#scene").classList.add("map-open");
   $("#map").classList.add("on");
 }
