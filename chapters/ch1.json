@@ -2,7 +2,7 @@
   "lignes": [
     {
       "t": "Lundi, 8h00. Terminale, en plein milieu d'année. Mes parents ont déménagé.",
-      "lieu": "portail",
+      "lieu": "lycee_portail_soir",
       "h": "08:00",
       "m": "cours",
       "clear": [
@@ -145,7 +145,7 @@
 
     {
       "t": "En classe, le silence se fait quand tu entres. Le prof te fait signe d'avancer.",
-      "lieu": "classroom",
+      "lieu": "lycee_salle_classe",
       "h": "08:10"
     },
     {"n": "Prof", "t": "Nous accueillons un nouvel élève. Présentation en deux phrases, s'il vous plaît."},
@@ -375,7 +375,7 @@
 
     {
       "t": "10h00. La récréation commence. Tu peux te déplacer librement sur la carte du campus.",
-      "lieu": "couloir",
+      "lieu": "lycee_couloir",
       "h": "10:00",
       "libre": {
         "titre": "Récréation — 10h00",
@@ -383,13 +383,13 @@
         "optionnel": true,
         "minVisites": 1,
         "scenes": {
-          "cdi": [
+          "lycee_bibliotheque": [
             {
               "si": "!info_cdi_1",
               "perso": "Shiori",
               "lignes": [
-                {"lieu": "cdi", "n": "Shiori", "e": "neutre", "t": "...Tu es déjà là, {pseudo} ? C'est calme ici."},
-                {"lieu": "cdi", "t": "Sur la table à côté d'elle, un vieux registre d'archives est entrouvert à une page arrachée."},
+                {"lieu": "lycee_bibliotheque", "n": "Shiori", "e": "neutre", "t": "...Tu es déjà là, {pseudo} ? C'est calme ici."},
+                {"lieu": "lycee_bibliotheque", "t": "Sur la table à côté d'elle, un vieux registre d'archives est entrouvert à une page arrachée."},
                 {
                   "n": "Shiori",
                   "e": "surprise",
@@ -421,7 +421,7 @@
               "si": "info_cdi_1&sac_shiori_trouve&!rendu_sac_shiori",
               "perso": "Shiori",
               "lignes": [
-                {"lieu": "cdi", "t": "Tu lui tends le sac noir retrouvé sur le campus."},
+                {"lieu": "lycee_bibliotheque", "t": "Tu lui tends le sac noir retrouvé sur le campus."},
                 {"n": "Shiori", "e": "surprise", "t": "...Tu l'as vraiment retrouvé. Merci, {pseudo}.", "love": {"Shiori": 4}, "flag": "rendu_sac_shiori"},
                 {"n": "Shiori", "e": "neutre", "t": "À l'intérieur, il y avait un vieux marque-page avec une date. Garde ça pour toi."}
               ]
@@ -430,16 +430,16 @@
               "si": "info_cdi_1",
               "perso": "Shiori",
               "lignes": [
-                {"lieu": "cdi", "n": "Shiori", "e": "neutre", "t": "Toujours là, {pseudo} ? Le silence tient bon."}
+                {"lieu": "lycee_bibliotheque", "n": "Shiori", "e": "neutre", "t": "Toujours là, {pseudo} ? Le silence tient bon."}
               ]
             }
           ],
-          "cour": [
+          "lycee_cour_matin": [
             {
               "si": "!info_cour_1",
               "perso": "Midori",
               "lignes": [
-                {"lieu": "cour", "n": "Midori", "e": "content", "t": "Je filme « La mémoire du lycée ». Tu participes ?"},
+                {"lieu": "lycee_cour_matin", "n": "Midori", "e": "content", "t": "Je filme « La mémoire du lycée ». Tu participes ?"},
                 {
                   "t": "Rina est adossée aux gradins et regarde Akane de travers.",
                   "choix": [
@@ -467,16 +467,16 @@
               "si": "info_cour_1",
               "perso": "Rina",
               "lignes": [
-                {"lieu": "cour", "n": "Rina", "e": "content", "t": "Tu reviens déjà dans la cour, {pseudo} ?"}
+                {"lieu": "lycee_cour_matin", "n": "Rina", "e": "content", "t": "Tu reviens déjà dans la cour, {pseudo} ?"}
               ]
             }
           ],
-          "toit": [
+          "lycee_toit_soir": [
             {
               "si": "!info_toit_1",
               "perso": "Akane",
               "lignes": [
-                {"lieu": "toit", "n": "Akane", "e": "neutre", "t": "Le toit n'est pas un lieu de passage, {pseudo}."},
+                {"lieu": "lycee_toit_soir", "n": "Akane", "e": "neutre", "t": "Le toit n'est pas un lieu de passage, {pseudo}."},
                 {
                   "t": "Elle aligne ses dossiers du festival au millimètre.",
                   "choix": [
@@ -504,16 +504,16 @@
               "si": "info_toit_1",
               "perso": "Akane",
               "lignes": [
-                {"lieu": "toit", "n": "Akane", "e": "neutre", "t": "Ne traîne pas trop ici, la sonnerie approche."}
+                {"lieu": "lycee_toit_soir", "n": "Akane", "e": "neutre", "t": "Ne traîne pas trop ici, la sonnerie approche."}
               ]
             }
           ],
-          "self": [
+          "lycee_cafeteria": [
             {
               "si": "!info_self_1",
               "perso": "Haru",
               "lignes": [
-                {"lieu": "self", "n": "Haru", "e": "content", "t": "Tiens, {pseudo}, tu fais le tour du propriétaire ?"},
+                {"lieu": "lycee_cafeteria", "n": "Haru", "e": "content", "t": "Tiens, {pseudo}, tu fais le tour du propriétaire ?"},
                 {"n": "Haru", "e": "neutre", "t": "Entre Rina et Akane, l'ambiance chauffe déjà pour samedi.", "love": {"Haru": 2}, "flag": "info_self_1"}
               ]
             },
@@ -521,37 +521,37 @@
               "si": "info_self_1",
               "perso": "Haru",
               "lignes": [
-                {"lieu": "self", "n": "Haru", "e": "content", "t": "Tu as besoin d'un coup de main ?"}
+                {"lieu": "lycee_cafeteria", "n": "Haru", "e": "content", "t": "Tu as besoin d'un coup de main ?"}
               ]
             }
           ],
-          "portail": [
+          "lycee_portail_soir": [
             {
               "si": "!info_portail_1",
               "lignes": [
-                {"lieu": "portail", "t": "Le portail grince doucement. Une silhouette immobile observe la façade depuis le trottoir d'en face."},
-                {"lieu": "portail", "t": "Quand tu clignes des yeux, il n'y a plus personne — juste une craie blanche tracée sur le bitume.", "flag": ["info_portail_1", "piste_yurei_1"]}
+                {"lieu": "lycee_portail_soir", "t": "Le portail grince doucement. Une silhouette immobile observe la façade depuis le trottoir d'en face."},
+                {"lieu": "lycee_portail_soir", "t": "Quand tu clignes des yeux, il n'y a plus personne — juste une craie blanche tracée sur le bitume.", "flag": ["info_portail_1", "piste_yurei_1"]}
               ]
             },
             {
               "si": "info_portail_1",
               "lignes": [
-                {"lieu": "portail", "t": "La trace de craie s'est à moitié effacée sous les pas des élèves."}
+                {"lieu": "lycee_portail_soir", "t": "La trace de craie s'est à moitié effacée sous les pas des élèves."}
               ]
             }
           ],
-          "classroom": [
+          "lycee_salle_classe": [
             {
               "si": "!info_classe_1",
               "lignes": [
-                {"lieu": "classroom", "t": "La salle est presque vide. Quelqu'un a gribouillé un prénom barré sur le coin du tableau."},
-                {"lieu": "classroom", "t": "Sous la craie, une petite date est écrite à l'envers.", "flag": ["info_classe_1", "piste_yurei_1"]}
+                {"lieu": "lycee_salle_classe", "t": "La salle est presque vide. Quelqu'un a gribouillé un prénom barré sur le coin du tableau."},
+                {"lieu": "lycee_salle_classe", "t": "Sous la craie, une petite date est écrite à l'envers.", "flag": ["info_classe_1", "piste_yurei_1"]}
               ]
             },
             {
               "si": "info_classe_1",
               "lignes": [
-                {"lieu": "classroom", "t": "Les bureaux attendent la prochaine sonnerie."}
+                {"lieu": "lycee_salle_classe", "t": "Les bureaux attendent la prochaine sonnerie."}
               ]
             }
           ]
@@ -560,8 +560,8 @@
     },
 
     {
-      "t": "12h00. Midi. Plateau à la main, tu arrives au self.",
-      "lieu": "self",
+      "t": "12h00. Midi. Plateau à la main, tu arrives à la cafétéria.",
+      "lieu": "lycee_cafeteria",
       "h": "12:00"
     },
     {
@@ -626,19 +626,19 @@
 
     {
       "t": "14h00. Une longue pause de l'après-midi s'ouvre sur la carte.",
-      "lieu": "couloir",
+      "lieu": "lycee_couloir",
       "h": "14:00",
       "libre": {
         "titre": "Après-midi — 14h00",
         "hint": "Parle aux uns et aux autres et croise ce que tu sais pour débloquer la suite.",
         "fin": "tournant_aprem",
         "scenes": {
-          "cdi": [
+          "lycee_bibliotheque": [
             {
               "si": "!parle_shiori_2",
               "perso": "Shiori",
               "lignes": [
-                {"lieu": "cdi", "t": "Au CDI, Shiori est dans un fauteuil, un roman sur les genoux."},
+                {"lieu": "lycee_bibliotheque", "t": "À la bibliothèque, Shiori est dans un fauteuil, un roman sur les genoux."},
                 {"n": "Shiori", "e": "neutre", "t": "Ils sont bruyants, {pseudo}. Mais gentils. C'est fatigant."},
                 {
                   "t": "Que lui réponds-tu ?",
@@ -671,16 +671,16 @@
               "si": "parle_shiori_2",
               "perso": "Shiori",
               "lignes": [
-                {"lieu": "cdi", "n": "Shiori", "e": "neutre", "t": "...Tu es encore là, {pseudo}."}
+                {"lieu": "lycee_bibliotheque", "n": "Shiori", "e": "neutre", "t": "...Tu es encore là, {pseudo}."}
               ]
             }
           ],
-          "cour": [
+          "lycee_cour_matin": [
             {
               "si": "info_shiori_crise&!parle_rina_2",
               "perso": "Rina",
               "lignes": [
-                {"lieu": "cour", "t": "Dans la cour, Rina répète sur un banc, l'air plus fragile que d'habitude."},
+                {"lieu": "lycee_cour_matin", "t": "Dans la cour, Rina répète sur un banc, l'air plus fragile que d'habitude."},
                 {"n": "Rina", "e": "neutre", "t": "Tout le monde croit que je n'ai jamais le trac. C'est faux."},
                 {
                   "t": "Que lui dis-tu ?",
@@ -709,7 +709,7 @@
               "si": "!parle_rina_2",
               "perso": "Rina",
               "lignes": [
-                {"lieu": "cour", "t": "Dans la cour, Rina répète un monologue sur un banc."},
+                {"lieu": "lycee_cour_matin", "t": "Dans la cour, Rina répète un monologue sur un banc."},
                 {"n": "Rina", "e": "content", "t": "Tu arrives pile pour ma scène, {pseudo} !"},
                 {
                   "t": "Comment réagis-tu ?",
@@ -732,16 +732,16 @@
               "si": "parle_rina_2",
               "perso": "Rina",
               "lignes": [
-                {"lieu": "cour", "n": "Rina", "e": "content", "t": "Toujours partant pour un peu de spectacle, {pseudo} ?"}
+                {"lieu": "lycee_cour_matin", "n": "Rina", "e": "content", "t": "Toujours partant pour un peu de spectacle, {pseudo} ?"}
               ]
             }
           ],
-          "toit": [
+          "lycee_toit_soir": [
             {
               "si": "info_shiori_crise&!parle_akane_2",
               "perso": "Akane",
               "lignes": [
-                {"lieu": "toit", "t": "Sur le toit, Akane a étalé ses fiches près d'un thermos."},
+                {"lieu": "lycee_toit_soir", "t": "Sur le toit, Akane a étalé ses fiches près d'un thermos."},
                 {"n": "Akane", "e": "neutre", "t": "Tu sais pourquoi j'insiste autant ? On n'a qu'une session pour le bac."},
                 {
                   "t": "Que lui réponds-tu ?",
@@ -764,7 +764,7 @@
               "si": "!parle_akane_2",
               "perso": "Akane",
               "lignes": [
-                {"lieu": "toit", "n": "Akane", "e": "neutre", "t": "Résume-moi cette fiche en deux phrases."},
+                {"lieu": "lycee_toit_soir", "n": "Akane", "e": "neutre", "t": "Résume-moi cette fiche en deux phrases."},
                 {
                   "t": "Comment réponds-tu ?",
                   "choix": [
@@ -786,16 +786,16 @@
               "si": "parle_akane_2",
               "perso": "Akane",
               "lignes": [
-                {"lieu": "toit", "n": "Akane", "e": "neutre", "t": "Les dossiers sont prêts. Ne perds pas de temps."}
+                {"lieu": "lycee_toit_soir", "n": "Akane", "e": "neutre", "t": "Les dossiers sont prêts. Ne perds pas de temps."}
               ]
             }
           ],
-          "self": [
+          "lycee_cafeteria": [
             {
               "si": "!parle_haru_2",
               "perso": "Haru",
               "lignes": [
-                {"lieu": "self", "t": "Au self désert, Haru range les chaises et essuie une table."},
+                {"lieu": "lycee_cafeteria", "t": "À la cafétéria déserte, Haru range les chaises et essuie une table."},
                 {"n": "Haru", "e": "neutre", "t": "Les autres ont leurs habitudes. Moi, je fais la colle."},
                 {
                   "t": "Que lui dis-tu ?",
@@ -818,30 +818,30 @@
               "si": "parle_haru_2",
               "perso": "Haru",
               "lignes": [
-                {"lieu": "self", "n": "Haru", "e": "content", "t": "Merci d'être passé, {pseudo}."}
+                {"lieu": "lycee_cafeteria", "n": "Haru", "e": "content", "t": "Merci d'être passé, {pseudo}."}
               ]
             }
           ],
-          "portail": [
+          "lycee_portail_soir": [
             {
               "si": "piste_yurei_1&!piste_yurei_2",
               "lignes": [
-                {"lieu": "portail", "t": "Près du grille-pain/portail, un mot glissé sous une pierre attire ton regard : « Ne monte pas seule après 18h. »"},
-                {"lieu": "portail", "t": "Le papier est jauni, mais l'encre est fraîche.", "flag": ["piste_yurei_2", "tournant_aprem"]}
+                {"lieu": "lycee_portail_soir", "t": "Près du portail, un mot glissé sous une pierre attire ton regard : « Ne monte pas seule après 18h. »"},
+                {"lieu": "lycee_portail_soir", "t": "Le papier est jauni, mais l'encre est fraîche.", "flag": ["piste_yurei_2", "tournant_aprem"]}
               ]
             },
             {
               "lignes": [
-                {"lieu": "portail", "t": "Le vent fait claquer les feuilles mortes contre le portail."}
+                {"lieu": "lycee_portail_soir", "t": "Le vent fait claquer les feuilles mortes contre le portail."}
               ]
             }
           ],
-          "classroom": [
+          "lycee_salle_classe": [
             {
               "si": "!parle_midori_2",
               "perso": "Midori",
               "lignes": [
-                {"lieu": "classroom", "t": "Midori vérifie ses rushs au fond de la salle."},
+                {"lieu": "lycee_salle_classe", "t": "Midori vérifie ses rushs au fond de la salle."},
                 {"n": "Midori", "e": "content", "t": "Hé {pseudo} ! J'ai capté des trucs bizarres dans le couloir ce matin."},
                 {
                   "t": "Que fais-tu ?",
@@ -864,7 +864,7 @@
               "si": "parle_midori_2",
               "perso": "Midori",
               "lignes": [
-                {"lieu": "classroom", "n": "Midori", "e": "content", "t": "Je garde l'œil ouvert, promis !"}
+                {"lieu": "lycee_salle_classe", "n": "Midori", "e": "content", "t": "Je garde l'œil ouvert, promis !"}
               ]
             }
           ]
@@ -874,7 +874,7 @@
 
     {
       "t": "16h00. Dernier cours de la journée.",
-      "lieu": "classroom",
+      "lieu": "lycee_salle_classe",
       "h": "16:00"
     },
     {"n": "Prof", "t": "Le festival du lycée aura lieu samedi. Soyez prêts."},
