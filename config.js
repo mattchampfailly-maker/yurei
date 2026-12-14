@@ -149,13 +149,13 @@ const QUETES = {
 };
 
 const PERSOS = {
-  "Haru":   { dossier: "Haru",   pre: "hugo_",  pad: true,  selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Midori": { dossier: "Midori", pre: "maeva_", pad: true,  selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Shiori": { dossier: "Shiori", pre: "ines-",  pad: false, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Akane":  { dossier: "Akane",  pre: "jade_",  pad: true,  selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Rina":   { dossier: "Rina",   pre: "lea-",   pad: false, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Ren":    { dossier: "Ren",    pre: "ren_",   pad: true,  selfie: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
-  "Yuna":   { dossier: "Yuna",   pre: "yuna_",  pad: true,  selfie: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12], psycho:[17] } }
+  "Haru":   { dossier: "Haru",   pre: "haru_",   pad: true, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Midori": { dossier: "Midori", pre: "midori_", pad: true, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Shiori": { dossier: "Shiori", pre: "shiori_", pad: true, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Akane":  { dossier: "Akane",  pre: "akane_",  pad: true, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Rina":   { dossier: "Rina",   pre: "rina_",   pad: true, selfie: true,  e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Ren":    { dossier: "Ren",    pre: "ren_",    pad: true, selfie: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12] } },
+  "Yuna":   { dossier: "Yuna",   pre: "yuna_",   pad: true, selfie: false, e: { content:[2,4,10,16], neutre:[1,5], colere:[7,9,14], peur:[8], honteux:[6,13,15], surprise:[3], triste:[11,12], psycho:[17] } }
 };
 
 const CH_TITRES = [
