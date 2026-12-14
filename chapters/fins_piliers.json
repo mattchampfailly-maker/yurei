@@ -1,1 +1,314 @@
-"kx"
+{
+  "route": "pilier",
+  "titre": "Dénouement — Pilier du Groupe",
+  "lignes": [
+    {
+      "t": "Mercredi, 19h45. Sur la terrasse de l'observatoire, personne n'a cédé à la panique ni à la division. Le groupe se tient côte à côte face au ciel étoilé.",
+      "lieu": "observatoire_coucher_soleil",
+      "h": "19:45",
+      "m": "nuit",
+      "set": ["cg7"]
+    },
+    { "n": "{pseudo}", "e": "content", "t": "Depuis le premier jour, quelqu'un a voulu tester si notre classe éclaterait à la première rumeur. Ce soir, vous avez tous prouvé le contraire." },
+    { "n": "Haru", "e": "content", "t": "C'est surtout grâce à toi, {pseudo} ! À chaque fois que ça chauffait, c'est toi qui nous as remis les pieds sur terre." },
+    { "n": "Rina", "e": "content", "t": "Sans toi, j'aurais sûrement craqué après le festival ou le post du forum... Tu es vraiment le cœur de notre bande." },
+    { "n": "Akane", "e": "content", "t": "J'avais l'habitude de tout porter seule par méfiance. Tu m'as appris qu'une équipe soudée est infiniment plus forte qu'un règlement." },
+    { "n": "Shiori", "e": "content", "t": "...Même moi qui restais toujours en retrait dans mon coin, je me suis sentie à ma place avec vous." },
+    { "n": "Midori", "e": "content", "t": "Et les meilleures images de cette semaine, ce ne sont pas les scoops : c'est nous tous ensemble !" },
+    { "n": "Yuna", "e": "triste", "t": "Yuna observe votre groupe serré autour de toi, l'air sincèrement bouleversée." },
+    { "n": "Yuna", "e": "neutre", "t": "Il y a deux ans, si Aoi avait eu ne serait-ce qu'un seul ami comme toi dans sa classe... elle n'aurait jamais eu à quitter ce lycée." },
+    { "n": "Ren", "e": "content", "t": "On voulait tester votre solidarité, {pseudo}. Résultat, c'est vous qui nous avez donné une leçon." },
+    {
+      "n": "{pseudo}",
+      "t": "Sous les premières étoiles de la nuit, quel message adresses-tu à toute la bande ?",
+      "choix": [
+        {
+          "t": "« Peu importe ce qui arrivera demain, personne dans cette classe ne marchera plus jamais seul. »",
+          "love": { "Haru": 3, "Rina": 3, "Akane": 3, "Shiori": 3, "Midori": 3 }
+        },
+        {
+          "t": "« Cette victoire appartient à chacun de vous : c'est vous qui avez choisi de rester unis. »",
+          "love": { "Yuna": 3, "Ren": 3, "Haru": 2 }
+        }
+      ]
+    },
+    {
+      "lieu": "colline_tunnel_arbres",
+      "h": "20:20",
+      "t": "20h20. Vous redescendez tous ensemble sous la voûte des cerisiers dans un concert de rires et de discussions animées."
+    },
+    { "t": "L'ambiance tendue des derniers jours s'est évaporée, remplacée par la chaleur d'une amitié forgée dans l'épreuve." },
+    { "n": "Rina", "e": "content", "t": "On dirait qu'on revient d'une sortie scolaire géante ! J'ai même plus envie que la soirée s'arrête !" },
+    { "n": "Haru", "e": "content", "t": "Doucement, demain y'a cours à 08h00 ! Mais avouez que personne n'oubliera cette semaine." },
+    {
+      "lieu": "lycee_cour_matin",
+      "h": "08:05",
+      "m": "matin",
+      "t": "Jeudi, 08h05. Dès l'ouverture des grilles, la cohésion de la classe 2-B force le respect de tout l'établissement."
+    },
+    { "t": "Fini les chuchotements malveillants : voir tout le groupe arriver soudé et souriant a coupé court à toutes les rumeurs." },
+    { "n": "Akane", "e": "content", "t": "Le conseil des élèves a officialisé la clôture de l'incident et réhabilité le dossier d'Aoi sans la moindre opposition." },
+    { "n": "Midori", "e": "content", "t": "Et j'ai affiché notre photo de groupe prise au parc sur le panneau de la classe !" },
+    { "n": "Yuna", "e": "content", "t": "Merci de nous avoir montré ce qu'est une vraie classe soudée, {pseudo}." },
+    {
+      "n": "{pseudo}",
+      "t": "Alors que la sonnerie résonne dans la cour ensoleillée, vers où se dirige ton cœur ?",
+      "choix": [
+        {
+          "t": "Vers la personne avec qui tu as tissé un lien unique pendant cette aventure",
+          "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 }
+        },
+        {
+          "t": "Vers tout ce groupe incroyable qui est devenu ta seconde famille",
+          "love": { "Haru": 2, "Rina": 2, "Akane": 2, "Yuna": 2, "Ren": 2 }
+        }
+      ]
+    },
+    { "t": "Le calme revenu au lycée ouvre la voie à la scène finale qui conclut ton parcours..." },
+
+    { "si": "fin_14", "lieu": "arcade_lumieres_soir", "h": "18:45", "m": "soir", "t": "Jeudi soir, 18h45. Les néons colorés de la galerie marchande illuminent les rires de toute la bande réunie pour fêter la fin des rumeurs." },
+    { "si": "fin_14", "t": "Tu as réussi le pari impossible : garder tout le groupe uni tout en assumant publiquement ton histoire d'amour au grand jour." },
+    { "si": "fin_14", "n": "Haru", "e": "content", "t": "Avouez qu'ils forment le couple le plus évident de toute la 2-B ! Tout le monde l'avait vu venir depuis la Grande Roue !" },
+    { "si": "fin_14&f4_rina", "n": "Rina", "e": "honteux", "t": "Hé, arrête de nous charrier, Haru ! ...Même si j'avoue que je suis trop heureuse de ne plus avoir à le cacher, {pseudo}." },
+    { "si": "fin_14&f4_rina", "n": "Rina", "e": "content", "t": "Toute la bande nous soutient, et toi tu es juste là à côté de moi. J'ai l'impression de rêver éveillée !" },
+    { "si": "fin_14&f4_shiori", "n": "Shiori", "e": "honteux", "t": "D'habitude je fuis la foule des arcades... mais entourée de nos amis et avec ta main dans la mienne, je n'ai plus peur de rien, {pseudo}." },
+    { "si": "fin_14&f4_shiori", "n": "Shiori", "e": "content", "t": "Merci d'avoir protégé tout le monde tout en me faisant une place au premier rang de ta vie." },
+    { "si": "fin_14&f4_midori", "n": "Midori", "e": "content", "t": "La bande réunie, zéro drama, et le meilleur coéquipier de ma vie officiellement à mon bras : c'est le scénario parfait, {pseudo} !" },
+    { "si": "fin_14&f4_midori", "n": "Midori", "e": "honteux", "t": "Et cette fois, pas besoin de montage : tout est vrai du début à la fin." },
+    { "si": "fin_14&f4_akane", "n": "Akane", "e": "honteux", "t": "Voir toute la classe applaudir notre couple après cette semaine folle... je n'aurais jamais cru vivre ça un jour, {pseudo}." },
+    { "si": "fin_14&f4_akane", "n": "Akane", "e": "content", "t": "Tu as sauvé notre groupe et tu m'as appris à aimer sans retenue." },
+    { "si": "fin_14&f4_haru", "n": "Haru", "e": "content", "t": "On a gardé la bande intacte et en plus j'ai gagné la meilleure personne du lycée ! Que demander de plus, {pseudo} ?" },
+    { "si": "fin_14&!f4_rina&!f4_shiori&!f4_midori&!f4_akane&!f4_haru", "n": "Rina", "e": "content", "t": "Toute la classe célèbre votre victoire et votre bonheur au grand jour, {pseudo} !" },
+    {
+      "si": "fin_14",
+      "n": "{pseudo}",
+      "t": "Au milieu des lumières joyeuses de la galerie, tu te penches vers elle/lui :",
+      "choix": [
+        { "t": "« Avec eux comme amis et toi à mes côtés, rien ne pourra jamais nous arrêter. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } },
+        { "t": "« Merci d'avoir cru en moi depuis le premier jour. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } }
+      ]
+    },
+    { "si": "fin_14", "t": "Les éclats de rire de vos amis résonnent sous les néons tandis que vos doigts s'entrelacent." },
+    { "si": "fin_14", "t": "【FIN 14 / 65 — La Bande & L'Amour au Grand Jour】\nTu as été le roc qui a soudé toute la classe tout en assumant ton amour devant tous. Votre bonheur rayonne au cœur du groupe.", "clear": ["cg7"] },
+
+    { "si": "fin_15", "lieu": "colline_banc_secret", "h": "20:30", "m": "nuit", "t": "Jeudi soir, 20h30. Après avoir passé toute l'après-midi à veiller sur la bonne entente de la bande, vous vous éclipsez vers le banc caché sous les cerisiers." },
+    { "si": "fin_15", "t": "Pour tous vos camarades, vous êtes les deux piliers exemplaires de la classe 2-B — mais dès que le soir tombe, ce refuge secret n'appartient qu'à vous deux." },
+    { "si": "fin_15", "n": "{pseudo}", "e": "neutre", "t": "Les pétales nocturnes flottent doucement autour du vieux banc en bois, loin du vacarme de la ville." },
+    { "si": "fin_15&f4_rina", "n": "Rina", "e": "honteux", "t": "J'adore notre double vie, {pseudo}... Le jour on soude tout le groupe, et le soir j'ai toute ton attention rien que pour moi." },
+    { "si": "fin_15&f4_shiori", "n": "Shiori", "e": "honteux", "t": "Aider les autres le jour demande beaucoup d'énergie... Ici, dans notre refuge secret, je peux enfin me reposer contre toi." },
+    { "si": "fin_15&f4_midori", "n": "Midori", "e": "honteux", "t": "Haru et les autres n'y voient que du feu ! Notre romance secrète est la meilleure récompense après avoir sauvé la classe." },
+    { "si": "fin_15&f4_akane", "n": "Akane", "e": "honteux", "t": "Au lycée je reste la déléguée irréprochable à tes côtés... mais sur ce banc, je suis juste une fille amoureuse de toi." },
+    { "si": "fin_15&f4_haru", "n": "Haru", "e": "honteux", "t": "Tout le monde nous prend pour les meilleurs potes du monde, alors qu'on partage ce refuge secret tous les soirs." },
+    { "si": "fin_15&!f4_rina&!f4_shiori&!f4_midori&!f4_akane&!f4_haru", "n": "Shiori", "e": "honteux", "t": "Le groupe est sauvé, et notre secret reste intact sous les cerisiers, {pseudo}." },
+    {
+      "si": "fin_15",
+      "n": "{pseudo}",
+      "t": "Assis côte à côte sous la lune argentée, tu murmures :",
+      "choix": [
+        { "t": "« Le jour j'aide tout le monde, mais mes soirées n'appartiennent qu'à toi. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } },
+        { "t": "« Ce banc restera notre sanctuaire quoi qu'il arrive au lycée. »", "love": { "Rina": 2, "Shiori": 2, "Midori": 2, "Akane": 2, "Haru": 2 } }
+      ]
+    },
+    { "si": "fin_15", "t": "Dans le parfum doux des fleurs de cerisier, vous savourez ce calme complice à l'abri des regards." },
+    { "si": "fin_15", "t": "【FIN 15 / 65 — Le Refuge Sous les Cerisiers】\nPilier fédérateur le jour et amoureux discret la nuit, tu as su protéger l'harmonie du groupe tout en préservant ton jardin secret.", "clear": ["cg7"] },
+
+    { "si": "fin_16", "lieu": "cour_festival_3", "h": "19:30", "m": "nuit", "t": "Jeudi soir, 19h30. Avec l'accord exceptionnel de la direction, vous avez rallumé quelques lanternes dans la cour calme du lycée pour fêter la paix retrouvée." },
+    { "si": "fin_16", "t": "Tu n'as privilégié aucune romance particulière : ton cœur bat tout entier pour cette amitié indestructible qui unit désormais la classe 2-B." },
+    { "si": "fin_16", "n": "Haru", "e": "content", "t": "Pas de jaloux, pas de clans, juste une bande soudée comme jamais ! Avouez que c'est la meilleure fin possible !" },
+    { "si": "fin_16", "n": "Rina", "e": "content", "t": "On se fait une promesse : même après le diplôme, on reviendra tous sous ces cerisiers chaque printemps !" },
+    { "si": "fin_16", "n": "Akane", "e": "content", "t": "Je note la date dans mon agenda dès maintenant. Et personne n'aura le droit d'être en retard." },
+    { "si": "fin_16", "n": "Shiori", "e": "content", "t": "J'écrirai notre histoire pour qu'on ne l'oublie jamais, même dans dix ans." },
+    { "si": "fin_16", "n": "Midori", "e": "content", "t": "Souriez tout le monde ! Photo souvenir officielle sous les lanternes !" },
+    {
+      "si": "fin_16",
+      "n": "{pseudo}",
+      "t": "Au centre du cercle de tes amis sous les lanternes dorées, tu lèves la main :",
+      "choix": [
+        { "t": "« À la 2-B ! Quoi que la vie nous réserve, on restera toujours une famille ! »", "love": { "Haru": 2, "Rina": 2, "Akane": 2, "Shiori": 2, "Midori": 2 } },
+        { "t": "« Merci d'avoir fait de cette rentrée la plus belle aventure de ma vie ! »", "love": { "Haru": 2, "Rina": 2, "Akane": 2, "Shiori": 2, "Midori": 2 } }
+      ]
+    },
+    { "si": "fin_16", "t": "Le flash crépite sous les étoiles, figeant à jamais vos sourires réunis." },
+    { "si": "fin_16", "t": "【FIN 16 / 65 — Le Serment de la 2-B】\nSans romance exclusive, tu as bâti une fraternité indéfectible qui lie toute la classe pour les années à venir.", "clear": ["cg7"] },
+
+    { "si": "fin_17", "lieu": "lycee_cafeteria", "h": "12:40", "m": "midi", "t": "Jeudi, 12h40. À la cafétéria animée, tu t'assieds exactement au milieu de la grande table entre Rina et Akane." },
+    { "si": "fin_17", "t": "La fracture ouverte lundi entre le camp spontané de Rina et le camp rigoureux d'Akane laisse encore quelques étincelles — mais grâce à toi, le dialogue ne rompt jamais." },
+    { "si": "fin_17", "n": "Rina", "e": "neutre", "t": "Bon... je reconnais que ton planning a évité le pire cette semaine, Akane. Mais avoue que mes idées ont mis l'ambiance !" },
+    { "si": "fin_17", "n": "Akane", "e": "neutre", "t": "Disons que ton énergie a eu son utilité, Rina... tant que {pseudo} est là pour assurer la coordination." },
+    { "si": "fin_17", "n": "Haru", "e": "content", "t": "Haha ! Tant que {pseudo} tient la barre au milieu, ces deux-là finiront par redevenir meilleures amies avant la fin du mois !" },
+    { "si": "fin_17", "n": "Midori", "e": "content", "t": "Un pas de plus vers la paix totale à la cafétéria !" },
+    {
+      "si": "fin_17",
+      "n": "{pseudo}",
+      "t": "Tu poses ton plateau au centre avec un sourire rassurant :",
+      "choix": [
+        { "t": "« Vous êtes complémentaires toutes les deux : c'est ça qui fait la force de notre classe. »", "love": { "Rina": 3, "Akane": 3, "Haru": 2 } },
+        { "t": "« Tant que je suis assis entre vous deux, personne ne quitte la table fâché ! »", "love": { "Rina": 2, "Akane": 2, "Midori": 2 } }
+      ]
+    },
+    { "si": "fin_17", "t": "Rina et Akane échangent un regard mi-figue mi-raisin avant de esquisser chacune un sourire sincère." },
+    { "si": "fin_17", "t": "【FIN 17 / 65 — Le Pont Entre Deux Camps】\nMédiateur infatigable, tu empêches la classe d'éclater et maintiens chaque jour le lien fragile entre Rina et Akane.", "clear": ["cg7"] },
+
+    { "si": "fin_18", "lieu": "lycee_portail_soir", "h": "18:00", "m": "soir", "t": "Jeudi, 18h00. Devant le portail du lycée baigné par les teintes roses du crépuscule, toute la classe 2-B s'est rassemblée pour te saluer." },
+    { "si": "fin_18", "t": "Pour éviter toute sanction contre tes amis ou contre Yuna et Ren, tu as choisi d'endosser seul la responsabilité des incidents de la semaine devant le conseil de discipline." },
+    { "si": "fin_18", "n": "Haru", "e": "triste", "t": "{pseudo}... T'as vraiment tout pris sur tes épaules pour qu'aucun de nous n'ait de blâme sur son dossier..." },
+    { "si": "fin_18", "n": "Rina", "e": "triste", "t": "C'est que cinq jours de suspension, mais ça paraît déjà super long sans toi en cours !" },
+    { "si": "fin_18", "n": "Akane", "e": "content", "t": "Profite de ces quelques jours pour te reposer, {pseudo}. Dès mercredi prochain, toute la classe te prépare un accueil triomphal." },
+    { "si": "fin_18", "n": "Yuna", "e": "triste", "t": "Je n'oublierai jamais ce que tu as fait pour nous protéger alors que nous venions à peine d'arriver, {pseudo}." },
+    {
+      "si": "fin_18",
+      "n": "{pseudo}",
+      "t": "Devant la haie d'honneur spontanée de tes camarades, tu déclares :",
+      "choix": [
+        { "t": "« Un pilier sert à encaisser les chocs pour que la maison tienne debout. À mercredi ! »", "love": { "Haru": 3, "Rina": 3, "Akane": 3 } },
+        { "t": "« Prenez soin les uns des autres pendant ces quelques jours ! »", "love": { "Shiori": 2, "Midori": 2, "Yuna": 2 } }
+      ]
+    },
+    { "si": "fin_18", "t": "Tu franchis le portail sous les acclamations chaleureuses de toute ta classe, le cœur léger." },
+    { "si": "fin_18", "t": "【FIN 18 / 65 — Le Bouclier de la Classe】\nTu as sacrifié ta propre tranquillité pour épargner toute sanction à tes amis, devenant la légende vivante de la 2-B.", "clear": ["cg7"] },
+
+    { "si": "fin_19", "lieu": "cafe_centre_ville", "h": "18:15", "m": "soir", "t": "Jeudi, 18h15. La grande table du café pastel a été poussée pour accueillir sept personnes dans une ambiance joyeuse et détendue." },
+    { "si": "fin_19", "t": "Grâce à ton pardon sincère sur la terrasse de l'observatoire, Yuna et Ren ont définitivement laissé derrière eux leur rancœur de Tokyo." },
+    { "si": "fin_19", "n": "Yuna", "e": "content", "t": "Je pensais trouver des ennemis à punir en arrivant ici... et vous m'avez offert une vraie bande d'amis. Merci, {pseudo}." },
+    { "si": "fin_19", "n": "Ren", "e": "content", "t": "Franchement, l'ambiance de la 2-B n'a rien à voir avec Tokyo. On se sent déjà chez nous." },
+    { "si": "fin_19", "n": "Haru", "e": "content", "t": "Et hop, le club des cinq passe officiellement à sept ! Plus on est de fous, plus on rit !" },
+    { "si": "fin_19", "n": "Shiori", "e": "content", "t": "Aoi serait tellement heureuse de vous voir tous réunis autour de cette table." },
+    {
+      "si": "fin_19",
+      "n": "{pseudo}",
+      "t": "Tu lèves ton verre au centre du groupe agrandi :",
+      "choix": [
+        { "t": "« À notre bande de sept ! Plus rien ne pourra nous diviser maintenant ! »", "love": { "Yuna": 3, "Ren": 3, "Haru": 2, "Rina": 2 } },
+        { "t": "« Bienvenue dans la famille de la 2-B, Yuna et Ren ! »", "love": { "Yuna": 3, "Ren": 3, "Akane": 2, "Shiori": 2 } }
+      ]
+    },
+    { "si": "fin_19", "t": "Les verres tintent à l'unisson tandis que le soleil couchant dore les vitres du café." },
+    { "si": "fin_19", "t": "【FIN 19 / 65 — Sept autour de la Table】\nPar ton ouverture d'esprit et ton pardon, tu as intégré Yuna et Ren au cœur du groupe, agrandissant votre cercle à jamais.", "clear": ["cg7"] },
+
+    { "si": "fin_20", "lieu": "rumeurs", "h": "17:40", "m": "soir", "t": "Jeudi, 17h40. Sur le palier calme du deuxième étage, tu retrouves discrètement Yuna près de la rambarde verte après la fin des cours." },
+    { "si": "fin_20", "t": "Tu as choisi de sceller un pacte discret avec elle : non pas par ambition personnelle, mais pour filtrer dans l'ombre toute rumeur toxique avant qu'elle n'atteigne tes amis." },
+    { "si": "fin_20", "n": "Yuna", "e": "content", "t": "Un protecteur qui n'hésite pas à surveiller les coulisses pour garder ses amis en paix... Tu es fascinant, {pseudo}." },
+    { "si": "fin_20", "n": "Yuna", "e": "neutre", "t": "Compte sur mon réseau : dès qu'un bruit suspect circulera sur le forum ou dans les couloirs, tu seras le premier prévenu." },
+    { "si": "fin_20", "n": "Ren", "e": "content", "t": "Avec toi à la lumière et ma sœur dans l'ombre, personne ne touchera plus jamais à la 2-B." },
+    {
+      "si": "fin_20",
+      "n": "{pseudo}",
+      "t": "Tu serres la main de Yuna dans la lumière dorée du palier :",
+      "choix": [
+        { "t": "« Tant que mes amis peuvent rire sans crainte en bas, j'assume ce rôle dans l'ombre. »", "love": { "Yuna": 3, "Ren": 2 } },
+        { "t": "« Ensemble, on veillera à ce que l'histoire d'Aoi ne se répète plus jamais. »", "love": { "Yuna": 3, "Shiori": 2 } }
+      ]
+    },
+    { "si": "fin_20", "t": "Vous redescendez tranquillement les marches vers la cour où vos amis vous attendent, sereins." },
+    { "si": "fin_20", "t": "【FIN 20 / 65 — Le Pacte Protecteur】\nTu as noué une alliance secrète avec Yuna pour veiller en silence sur le bonheur et l'insouciance de tes amis.", "clear": ["cg7"] },
+        { "si": "fin_21", "lieu": "lycee_gymnase", "h": "16:50", "m": "aprem", "t": "Jeudi, 16h50. Le parquet du gymnase résonne des encouragements de toute la classe 2-B massée le long des gradins." },
+    { "si": "fin_21", "t": "Ta rivalité tendue avec Ren s'est transformée en un défi sportif loyal, à visage découvert, sous le regard enthousiaste de tous vos amis." },
+    { "si": "fin_21", "n": "Ren", "e": "content", "t": "Score à égalité, {pseudo} ! Plus de coups bas, plus de secrets : le prochain panier décide qui porte les sacs de la classe demain !" },
+    { "si": "fin_21", "n": "Haru", "e": "content", "t": "Allez {pseudo} ! Montre-lui comment on joue chez nous !" },
+    { "si": "fin_21", "n": "Rina", "e": "content", "t": "Peu importe qui gagne, vous êtes incroyables tous les deux !" },
+    { "si": "fin_21", "n": "Yuna", "e": "content", "t": "Je n'avais pas vu mon frère rire avec autant d'insouciance depuis des années... Merci, {pseudo}." },
+    {
+      "si": "fin_21",
+      "n": "{pseudo}",
+      "t": "Balle en main face à Ren sous les projecteurs du gymnase, tu souris :",
+      "choix": [
+        { "t": "Tenter un tir décisif avec panache sous les acclamations de la bande", "love": { "Ren": 3, "Haru": 3, "Rina": 2 } },
+        { "t": "Proposer à Ren de jouer désormais dans la même équipe contre les terminales", "love": { "Ren": 4, "Yuna": 2, "Akane": 2 } }
+      ]
+    },
+    { "si": "fin_21", "t": "Le ballon file dans l'arceau dans un sifflement net, déclenchant une explosion de joie dans tout le gymnase." },
+    { "si": "fin_21", "t": "【FIN 21 / 65 — Match Retour avec Ren】\nTu as transformé votre duel psychologique en une fraternité sportive vibrante qui électrise toute la classe.", "clear": ["cg7"] },
+
+    { "si": "fin_22", "lieu": "lycee_salle_musique", "h": "17:15", "m": "soir", "t": "Jeudi, 17h15. Les rayons dorés de fin d'après-midi traversent les hautes fenêtres de la salle de musique où toute la classe s'est réunie en silence." },
+    { "si": "fin_22", "t": "Après la réhabilitation officielle d'Aoi, Shiori et Rina ont déchiffré la partition retrouvée près du ruban rouge." },
+    { "si": "fin_22", "n": "Shiori", "e": "content", "t": "Cette mélodie était dédiée à la classe 2-B, {pseudo}... Aoi l'avait composée juste avant que tout ne bascule il y a deux ans." },
+    { "si": "fin_22", "n": "Rina", "e": "content", "t": "On va la jouer ensemble pour elle — et pour notre groupe qui n'a jamais lâché prise !" },
+    { "si": "fin_22", "n": "Yuna", "e": "triste", "t": "Aux premières notes du piano et du chant de Rina, Yuna ferme les yeux, submergée par une émotion paisible." },
+    { "si": "fin_22", "n": "Akane", "e": "content", "t": "C'est le plus bel hommage que notre classe pouvait lui offrir." },
+    {
+      "si": "fin_22",
+      "n": "{pseudo}",
+      "t": "À la dernière note suspendue dans la salle dorée, tu murmures :",
+      "choix": [
+        { "t": "« Sa musique résonne enfin dans un lycée uni, exactement comme elle le rêvait. »", "love": { "Shiori": 3, "Rina": 3, "Yuna": 3 } },
+        { "t": "« Tant que nous resterons ensemble, aucune voix ne sera plus jamais étouffée ici. »", "love": { "Akane": 3, "Haru": 2, "Midori": 2 } }
+      ]
+    },
+    { "si": "fin_22", "t": "Un silence ému précède une salve d'applaudissements doux, tandis que le ruban rouge repose paisiblement sur le piano." },
+    { "si": "fin_22", "t": "【FIN 22 / 65 — La Mélodie d'Aoi】\nEn unissant toute la classe autour de la vérité, tu as offert à la musique d'Aoi l'écrin lumineux qu'elle attendait depuis deux ans.", "clear": ["cg7"] },
+
+    { "si": "fin_23", "lieu": "rumeurs", "h": "17:40", "m": "soir", "t": "Jeudi, 17h40. Sur le palier de l'escalier au deuxième étage, les élèves passent désormais avec un sourire complice devant la rambarde verte." },
+    { "si": "fin_23", "t": "Plutôt que d'exposer les noms et les vieux dossiers à l'administration, tu as choisi avec la bande de transformer l'histoire de Yurei en légende bienveillante." },
+    { "si": "fin_23", "n": "Rina", "e": "content", "t": "Maintenant, tout le monde dit que si tu aides un camarade en difficulté dans le couloir, l'esprit bienveillant de Yurei te porte chance aux examens !" },
+    { "si": "fin_23", "n": "Midori", "e": "content", "t": "J'adore cette version ! Une légende urbaine 100 % positive qui soude tout l'établissement !" },
+    { "si": "fin_23", "n": "Yuna", "e": "content", "t": "Aoi aurait adoré cette idée, {pseudo}. Plutôt qu'un fantôme triste, elle devient l'ange gardien de votre lycée." },
+    {
+      "si": "fin_23",
+      "n": "{pseudo}",
+      "t": "Accoudé à la rambarde baignée de soleil couchant, tu souris :",
+      "choix": [
+        { "t": "« Les plus belles histoires sont celles qui rapprochent les gens au lieu de leur faire peur. »", "love": { "Rina": 3, "Yuna": 3, "Midori": 2 } },
+        { "t": "« Désormais, cette légende veillera sur chaque nouvelle génération de la 2-B. »", "love": { "Shiori": 3, "Haru": 2 } }
+      ]
+    },
+    { "si": "fin_23", "t": "La lumière dorée enveloppe le palier dans une atmosphère chaleureuse et sereine." },
+    { "si": "fin_23", "t": "【FIN 23 / 65 — Une Légende Bienveillante】\nTu as choisi le silence protecteur et transformé un vieux drame en un porte-bonheur qui soude tout le lycée.", "clear": ["cg7"] },
+
+    { "si": "fin_24", "lieu": "lycee_toit_soir", "h": "18:20", "m": "soir", "t": "Jeudi, 18h20. Tandis que la bande célèbre la paix retrouvée dans la cour en contrebas, tu montes un instant sur le toit baigné par le crépuscule." },
+    { "si": "fin_24", "t": "Tu as protégé tes amis au grand jour, mais tu sais que la vigilance reste nécessaire pour que jamais plus personne ne soit isolé dans ce lycée." },
+    { "si": "fin_24", "n": "Haru", "e": "content", "t": "Je me doutais que je te trouverais là-haut en train de veiller sur tout le monde, {pseudo} !" },
+    { "si": "fin_24", "n": "Akane", "e": "content", "t": "Tu nous as appris à compter les uns sur les autres, mais tu gardes toujours un œil sur l'horizon pour nous." },
+    { "si": "fin_24", "n": "Shiori", "e": "content", "t": "Ce ruban rouge que tu as accroché près de la grille est devenu le symbole de notre classe." },
+    {
+      "si": "fin_24",
+      "n": "{pseudo}",
+      "t": "Face au ciel violet et orange, tu poses la main sur la rambarde :",
+      "choix": [
+        { "t": "« Tant que je serai là, personne ne tombera jamais dans l'oubli. »", "love": { "Haru": 3, "Akane": 3, "Shiori": 2 } },
+        { "t": "« Redescendons les rejoindre : un pilier est encore meilleur au milieu de ses amis. »", "love": { "Rina": 3, "Midori": 2 } }
+      ]
+    },
+    { "si": "fin_24", "t": "La brise du soir fait danser doucement le ruban écarlate au-dessus de la cour animée." },
+    { "si": "fin_24", "t": "【FIN 24 / 65 — La Sentinelle du Toit】\nProtecteur infatigable de ton groupe, tu veilles silencieusement depuis les hauteurs pour que la paix demeure.", "clear": ["cg7"] },
+
+    { "si": "fin_25", "lieu": "parc_cerisiers_aprem", "h": "17:30", "m": "soir", "t": "Jeudi, 17h30. Sous les cerisiers en fleurs du parc municipal, Midori distribue à chacun les tirages papier des plus belles photos de la semaine." },
+    { "si": "fin_25", "t": "Entre le festival, la Grande Roue et la colline sous la pleine lune, chaque cliché respire la complicité de votre groupe." },
+    { "si": "fin_25", "n": "Midori", "e": "surprise", "t": "Attendez... regardez au dos de la photo de groupe que Yuna m'a rendue ce matin ! Il y a un petit mot écrit d'une main inconnue !" },
+    { "si": "fin_25", "n": "Shiori", "e": "content", "t": "C'est l'écriture d'Aoi... « Merci d'avoir gardé vivante l'amitié que j'avais rêvée pour cette classe. »" },
+    { "si": "fin_25", "n": "Rina", "e": "content", "t": "Oh... c'est trop émouvant ! Cette photo, je l'encadre au-dessus de mon bureau dès ce soir !" },
+    {
+      "si": "fin_25",
+      "n": "{pseudo}",
+      "t": "Tu contemples le tirage encore tiède sous la pluie de pétales roses :",
+      "choix": [
+        { "t": "« Cette photo résume tout : peu importe les tempêtes, on reste ensemble. »", "love": { "Midori": 3, "Rina": 3, "Haru": 2 } },
+        { "t": "« Merci, Aoi. Ta classe est entre de bonnes mains. »", "love": { "Shiori": 3, "Yuna": 2, "Ren": 2 } }
+      ]
+    },
+    { "si": "fin_25", "t": "Le vent fait tourbillonner les fleurs de cerisier autour de vos sourires réunis." },
+    { "si": "fin_25", "t": "【FIN 25 / 65 — Le Souvenir Retrouvé】\nAu cœur des souvenirs de votre semaine soudée, un dernier message d'Aoi vient bénir l'amitié indestructible de votre groupe.", "clear": ["cg7"] },
+
+    { "si": "fin_26", "lieu": "colline_prairie", "h": "22:00", "m": "nuit", "t": "Jeudi soir, 22h00. Sous l'éclat argenté de la pleine lune, toute la bande s'est retrouvée dans la clairière paisible de la colline." },
+    { "si": "fin_26", "t": "Ayant réuni l'intégralité des cinq indices du ruban rouge tout en gardant ton groupe parfaitement soudé, tu sens une douceur surnaturelle envelopper la prairie." },
+    { "si": "fin_26", "t": "Au centre des hautes herbes argentées, la silhouette lumineuse d'Aoi apparaît nettement devant vous tous, entourée d'une pluie de pétales scintillants." },
+    { "si": "fin_26", "n": "Aoi (Yurei)", "e": "content", "t": "« Vous n'avez laissé personne derrière vous... Ni vos amis, ni celles et ceux qui venaient de loin. »" },
+    { "si": "fin_26", "n": "Rina", "e": "surprise", "t": "Regardez... elle nous sourit à tous !" },
+    { "si": "fin_26", "n": "Yuna", "e": "triste", "t": "Aoi... Tu as enfin trouvé ceux que tu attendais..." },
+    { "si": "fin_26", "n": "Aoi (Yurei)", "e": "content", "t": "« Que votre lien demeure aussi pur et lumineux que cette nuit. Merci, {pseudo}. »" },
+    {
+      "si": "fin_26",
+      "n": "{pseudo}",
+      "t": "Tandis que la lumière argentée embrasse toute la clairière, tu réponds d'une voix calme :",
+      "choix": [
+        { "t": "« Merci d'avoir veillé sur nous, Aoi. Repose en paix maintenant. »", "love": { "Rina": 3, "Shiori": 3, "Haru": 3, "Akane": 3, "Midori": 3 } },
+        { "t": "« Notre amitié honorera ton vœu chaque jour, quoi qu'il arrive. »", "love": { "Yuna": 3, "Ren": 3, "Shiori": 3 } }
+      ]
+    },
+    { "si": "fin_26", "t": "L'apparition s'élève doucement dans la lumière de la lune et se fond dans le ciel étoilé, laissant dans vos cœurs une chaleur inoubliable." },
+    { "si": "fin_26", "t": "【FIN CACHÉE 26 / 65 — La Bénédiction de la Pleine Lune】\nTu as réuni tous les indices occultes tout en préservant l'unité parfaite du groupe, recevant la bénédiction finale d'Aoi sous la pleine lune.", "clear": ["cg7"] },
+
+    {
+      "t": "Fin du Dénouement — Route Pilier du Groupe. Relance une partie pour explorer les autres routes et débloquer les 65 fins !"
+    }
+  ]
+}
