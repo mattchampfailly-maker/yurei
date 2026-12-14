@@ -579,7 +579,7 @@ const bag = {}, dernier = {};
 function reset() {
   LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30, "Haru": 30 };
   FLAGS = {}; FOCUS = null; LIBRE = null; SUB_SCENE = null; QUETE_ACTIVE = null;
-  ETAT = { lieu: "classroom", h: "08:00" };
+  ETAT = { lieu: "lycee_salle_classe", h: "08:00" };
 }
 reset();
 
@@ -587,10 +587,14 @@ function msg(t) {
   $("#message").textContent = t;
   $("#message").classList.add("visible");
   clearTimeout(timerMsg);
-  timerMsg = setTimeout(() => $("#message").classList.remove("visible"), 2000);
+  timerMsg = setTimeout(() => $("#message").classList.remove("visible"), 2200);
 }
 
-function notifierCheminSiActif(flagsAjoutes, cheminForce) {
+function notifierCheminSiActif(flagsAjoutes, cheminForce, voieTexte) {
+  if (voieTexte) {
+    msg(formaterTexte(voieTexte));
+    return;
+  }
   const liste = [].concat(flagsAjoutes || []);
   const declenche = Boolean(cheminForce) || liste.some(f => Array.isArray(FLAGS_CHEMIN) && FLAGS_CHEMIN.includes(f));
   if (declenche) msg("Chemin choisi");
@@ -649,7 +653,7 @@ function img(url) {
 }
 
 const lieuLigne = l => l ? (l.lieu || l.place || l.bg || l.fond || null) : null;
-const normLieu = l => String(l || "classroom").trim().toLowerCase()
+const normLieu = l => String(l || "lycee_salle_classe").trim().toLowerCase()
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "_");
 const urlLieu = l => BASE + normLieu(l) + ".webp";
 const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
@@ -758,7 +762,7 @@ $("#objet-quete").addEventListener("click", e => {
     ajoutes.forEach(f => { FLAGS[f] = true; });
     if (q.clear) [].concat(q.clear).forEach(f => { delete FLAGS[f]; });
     if (q.love) appliquerLove(q.love);
-    notifierCheminSiActif(ajoutes, q.chemin);
+    notifierCheminSiActif(ajoutes, q.chemin, q.voie);
   }
   sauver();
 });
@@ -802,7 +806,7 @@ function appliquerEffetsLigne(l, idx) {
   const lz = lieuLigne(l);
   if (lz === "stand_haru" || lz === "stand_boisson") FLAGS.boisson_haru = true;
   if (l.love) appliquerLove(l.love);
-  notifierCheminSiActif(ajoutes, l.chemin);
+  notifierCheminSiActif(ajoutes, l.chemin, l.voie);
 }
 
 async function afficher() {
@@ -1080,7 +1084,7 @@ function appliquer(o) {
   ajoutes.forEach(f => { FLAGS[f] = true; });
   if (e.clear) [].concat(e.clear).forEach(f => { delete FLAGS[f]; });
   if (e.quete) demarrerQuete(e.quete);
-  notifierCheminSiActif(ajoutes, e.chemin);
+  notifierCheminSiActif(ajoutes, e.chemin, e.voie);
 }
 function choisir(o) {
   if (occupe || !condOk(o.si)) return;
@@ -1390,9 +1394,17 @@ $("#btn-son").addEventListener("click", e => {
 });
 
 // ---------- Carte interactive (Hub d'exploration dynamique) ----------
-function resoudreSceneLieu(zoneId) {
+function trouverCleScene(zoneId) {
   if (!LIBRE || !LIBRE.scenes) return null;
-  const val = LIBRE.scenes[zoneId];
+  if (LIBRE.scenes[zoneId]) return zoneId;
+  const cible = normLieu(zoneId);
+  return Object.keys(LIBRE.scenes).find(k => normLieu(k) === cible) || null;
+}
+
+function resoudreSceneLieu(zoneId) {
+  const cle = trouverCleScene(zoneId);
+  if (!cle) return null;
+  const val = LIBRE.scenes[cle];
   if (!val) return null;
 
   if (Array.isArray(val) && val.length && Array.isArray(val[0]?.lignes)) {
@@ -1400,11 +1412,13 @@ function resoudreSceneLieu(zoneId) {
       const variante = val[idx];
       if (!condOk(variante.si)) continue;
       if (variante.once && FLAGS[variante.once]) continue;
+      const vuKey = "vu_" + LIBRE.ligneIndex + "_" + cle + "_" + idx;
       return {
-        uid: "hub_" + LIBRE.ligneIndex + "_" + zoneId + "_" + idx,
+        uid: "hub_" + LIBRE.ligneIndex + "_" + cle + "_" + idx,
+        vuKey,
         perso: variante.perso || null,
         lignes: variante.lignes,
-        nouveau: Boolean(variante.si && !FLAGS["vu_" + LIBRE.ligneIndex + "_" + zoneId + "_" + idx])
+        nouveau: Boolean(variante.si && !FLAGS[vuKey])
       };
     }
     return null;
@@ -1413,10 +1427,11 @@ function resoudreSceneLieu(zoneId) {
   const arr = Array.isArray(val) ? val : val.lignes;
   if (!Array.isArray(arr) || !arr.length) return null;
   return {
-    uid: "hub_" + LIBRE.ligneIndex + "_" + zoneId,
+    uid: "hub_" + LIBRE.ligneIndex + "_" + cle,
+    vuKey: null,
     perso: (!Array.isArray(val) && val.perso) ? val.perso : null,
     lignes: arr,
-    nouveau: !LIBRE.visites.includes(zoneId)
+    nouveau: !LIBRE.visites.includes(zoneId) && !LIBRE.visites.includes(cle)
   };
 }
 
@@ -1426,7 +1441,7 @@ function persoSurZone(zoneId, pin) {
   if (sc && sc.perso) return sc.perso;
   if (LIBRE.persos && LIBRE.persos[zoneId]) return LIBRE.persos[zoneId];
   if (sc && Array.isArray(sc.lignes)) {
-    const hit = sc.lignes.find(l => l.n && l.n !== "{pseudo}");
+    const hit = sc.lignes.find(l => l.n && l.n !== "{pseudo}" && l.n !== "Prof");
     if (hit) return hit.n;
   }
   return pin && pin.perso ? pin.perso : null;
@@ -1453,9 +1468,10 @@ async function allerLieu(zoneId, pin) {
   const sc = resoudreSceneLieu(zoneId);
 
   if (sc && Array.isArray(sc.lignes) && sc.lignes.length) {
+    if (sc.vuKey) FLAGS[sc.vuKey] = true;
     SUB_SCENE = { uid: sc.uid, lieu: zoneId, lignes: sc.lignes, i: 0 };
   } else {
-    const texteVide = (LIBRE.vides && LIBRE.vides[zoneId]) || "Rien de nouveau ici pour le moment.";
+    const texteVide = (LIBRE.vides && LIBRE.vides[zoneId]) || "Rien de particulier ici pour le moment.";
     SUB_SCENE = {
       uid: "vide_" + LIBRE.ligneIndex + "_" + zoneId,
       lieu: zoneId,
@@ -1476,6 +1492,12 @@ async function ouvrirMap() {
   const hereUrl = urlOv("here");
   const pinsEntries = Object.entries(carte.pins || {});
 
+  await Promise.all([
+    img(mapUrl),
+    img(hereUrl),
+    ...pinsEntries.map(([zid]) => img(urlLieu(zid)))
+  ]);
+
   $("#map-titre").textContent = LIBRE.titre || carte.titre || ("Chapitre " + chap);
   $("#map-img").src = srcImg(mapUrl);
 
@@ -1495,7 +1517,7 @@ async function ouvrirMap() {
 
     const bt = document.createElement("button");
     bt.type = "button";
-    bt.className = "map-pin" + (estNouveau ? " nouveau" : "");
+    bt.className = "map-pin" + (estNouveau ? " nouveau" : "") + (normLieu(ETAT.lieu) === normLieu(zid) ? " ici" : "");
     bt.style.setProperty("--px", pin.x + "%");
     bt.style.setProperty("--py", pin.y + "%");
 
