@@ -257,7 +257,37 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #setbox img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sz { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); background: transparent; border: 0; border-radius: 99px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sz.choisi { outline: 3px solid #fff; background: rgba(255,255,255,.22); }
+function activerModeAdmin() {
+  ecrire(CLE_FINS, Object.keys(FINS_CATALOGUE));
 
+  const toutesIll = [];
+  for (let c = 1; c <= 7; c++) {
+    ["rina", "shiori", "midori", "akane", "haru"].forEach(p => {
+      toutesIll.push("illustration/ch" + c + "_" + p + ".webp");
+    });
+  }
+  ecrire(CLE_GAL, toutesIll);
+
+  const pr = progression();
+  pr.max = 7;
+  const loveMax = { Rina: 100, Shiori: 100, Midori: 100, Akane: 100, Haru: 100 };
+  for (let c = 1; c <= 7; c++) {
+    if (!pr.snaps[c]) {
+      pr.snaps[c] = {
+        love: { ...loveMax },
+        flags: {},
+        etat: { lieu: "lycee_salle_classe", h: "08:00" },
+        focus: "Rina"
+      };
+    } else {
+      pr.snaps[c].love = { ...loveMax };
+    }
+  }
+  ecrire(CLE_PROG, pr);
+
+  LOVE = { ...loveMax };
+  PA.importer({ pa: 999, dernierTick: Date.now() });
+}
 /* ---------- Modale Pseudo ---------- */
 #pseudo-modal {
   position: fixed; inset: 0; z-index: 22;
