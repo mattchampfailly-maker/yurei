@@ -1,440 +1,429 @@
 {
+  "chapitre": 3,
+  "titre": "Le Parc d'Attractions",
   "lignes": [
     {
-      "t": "Dimanche, 10h00. Le groupe se retrouve devant l'entrée du parc d'attractions.",
+      "t": "Dimanche, 10h00. Grand soleil devant les grilles monumentales du parc d'attractions.",
       "lieu": "parc_entree",
       "h": "10:00",
       "m": "parc",
       "clear": [
         "cg3",
-        "f_tour_frisson", "f_tour_hantee", "f_tour_jeux", "f_crepe_parc", "f_photo_groupe",
-        "f_choix_rina", "f_choix_akane", "f_choix_midori", "f_choix_shiori", "f_choix_haru",
-        "f_peur_ok", "f_peur_ko", "f_coeur_roue", "f_secret_souvenir",
-        "f_stand_parc_ok", "f_mouille"
+        "vu_p3_huit", "vu_p3_hantee", "vu_p3_allee",
+        "f3_duo_rina", "f3_duo_shiori", "f3_duo_midori", "f3_duo_akane", "f3_duo_haru",
+        "f3_roue_aveu", "f3_roue_pacte", "f3_roue_secret",
+        "indice_manoir_yurei", "photo_groupe_parc", "ombre_parc_soir"
       ]
     },
-    {"n": "Haru", "e": "content", "t": "Tout le monde est là ! C'est parti pour la journée de l'année, {pseudo} !"},
-    {"n": "Rina", "e": "content", "t": "Regardez ces montagnes russes ! Je veux commencer par ça !"},
-    {"n": "Akane", "e": "neutre", "t": "Un peu d'ordre. J'ai les pass et le plan du parc. Suivez-moi."},
-    {"n": "Midori", "e": "content", "t": "Objectif sorti, batterie pleine ! Préparez vos meilleures poses !"},
-    {"n": "Shiori", "e": "neutre", "t": "...C'est immense. Ne nous perdez pas dans la foule, s'il vous plaît."},
+    { "t": "Les musiques des manèges résonnent déjà derrière les arches colorées, et toute la bande est réunie près de la billetterie." },
+    { "n": "{pseudo}", "e": "neutre", "t": "Après l'intensité du festival hier, changer d'air en dehors du lycée fait un bien fou." },
+    { "n": "Rina", "e": "content", "love": { "Rina": 3 }, "t": "Youpi ! On a toute la journée devant nous ! Je veux faire les montagnes russes en premier !" },
+    { "n": "Akane", "e": "neutre", "love": { "Akane": 2 }, "t": "J'ai imprimé le plan du parc et les horaires des files d'attente. Si on suit mon itinéraire, on fait toutes les attractions majeures avant 16h00." },
     {
-      "t": "Akane distribue les pass d'entrée. Quelle est ta priorité en entrant ?",
-      "choix": [
-        {
-          "t": "Suivre Rina et Haru vers les attractions à sensations fortes",
-          "love": {"Rina": 3, "Haru": 2},
-          "flag": ["f31_frisson", "f_tour_frisson"]
-        },
-        {
-          "t": "Accompagner Shiori vers la zone thématique plus calme",
-          "love": {"Shiori": 3},
-          "flag": ["f31_calme", "f_tour_hantee"]
-        },
-        {
-          "t": "Aider Akane et Midori à planifier le parcours idéal",
-          "love": {"Akane": 3, "Midori": 2},
-          "flag": ["f31_orga", "f_tour_jeux"]
-        }
-      ]
-    },
-    {"n": "Rina", "e": "content", "t": "Enfin quelqu'un qui a le sens des priorités, {pseudo} !", "si": "f31_frisson"},
-    {"n": "Shiori", "e": "content", "t": "...Merci. Au moins, on ne courra pas partout dès l'entrée.", "si": "f31_calme"},
-    {"n": "Akane", "e": "content", "t": "Parfait. Avec un itinéraire optimisé, on fera tout sans attente.", "si": "f31_orga"},
-
-    {
-      "t": "11h00. Le groupe s'engage dans l'allée centrale vers le premier grand manège.",
-      "lieu": "parc_allee",
-      "h": "11:00"
-    },
-    {"n": "Rina", "e": "surprise", "t": "Regardez la hauteur de ce looping ! Qui ose monter avec moi ?"},
-    {
+      "si": "f_sauvetage_festival&!f_video_fuite",
       "n": "Haru",
-      "e": "neutre",
-      "t": "Le temps d'attente est raisonnable. {pseudo}, tu te lances ?",
-      "choix": [
-        {
-          "t": "« Au premier rang avec toi, Rina ! »",
-          "love": {"Rina": 4, "Haru": 2},
-          "flag": ["f32_premier_rang", "f_peur_ok"]
-        },
-        {
-          "t": "« Je préfère garder les sacs avec Shiori... »",
-          "love": {"Shiori": 3, "Akane": 2},
-          "flag": ["f32_garde_sacs", "f_peur_ko"]
-        },
-        {
-          "t": "« Haru, à nous deux ! On va voir qui crie le plus fort ! »",
-          "love": {"Haru": 4, "Rina": 2},
-          "flag": ["f32_defi_haru", "f_peur_ok"]
-        }
-      ]
-    },
-    {"n": "Rina", "e": "content", "t": "Yes ! On va toucher les nuages, {pseudo} !", "si": "f32_premier_rang", "lieu": "parc_grand_huit"},
-    {"n": "Shiori", "e": "content", "t": "Merci, {pseudo}... On est bien mieux assis sur ce banc.", "si": "f32_garde_sacs"},
-    {"n": "Haru", "e": "content", "t": "Tu as relevé le défi ! Attache bien ton harnais, {pseudo} !", "si": "f32_defi_haru", "lieu": "parc_grand_huit"},
-
-    {
-      "t": "Le train s'élève lentement, clac-clac-clac... Puis plonge à pic !",
-      "si": "f_peur_ok",
-      "lieu": "parc_grand_huit"
-    },
-    {"n": "Rina", "e": "content", "t": "Aaaaaah ! C'est géniaaaal !", "si": "f_peur_ok&f32_premier_rang"},
-    {"n": "Haru", "e": "content", "t": "Wahou ! Les loopings s'enchaînent à toute vitesse !", "si": "f_peur_ok&f32_defi_haru"},
-    {"t": "Le train ralentit enfin. Vous descendez, encore décoiffés et euphoriques.", "si": "f_peur_ok"},
-
-    {
-      "t": "Pendant ce temps, sur le banc, Shiori te tend un écouteur.",
-      "si": "f_peur_ko"
-    },
-    {"n": "Shiori", "e": "neutre", "t": "...C'est plus calme ici. Tu veux écouter un morceau, {pseudo} ?", "si": "f_peur_ko"},
-    {"t": "Vous écoutez une mélodie douce en regardant les wagons passer au loin.", "si": "f_peur_ko"},
-
-    {
-      "t": "12h30. Heure du déjeuner. Les stands de snacks embaument l'allée.",
-      "lieu": "parc_allee",
-      "h": "12:30"
-    },
-    {"n": "Midori", "e": "content", "t": "Brochettes, burgers, crêpes géantes ! J'ai faim !"},
-    {"n": "Akane", "e": "neutre", "t": "Chacun commande et on se retrouve aux tables ombragées."},
-    {
-      "t": "Tu t'installes à table. Que fais-tu ?",
-      "choix": [
-        {
-          "t": "Offrir la moitié de ta gaufre géante à Rina",
-          "love": {"Rina": 3, "Haru": 2},
-          "flag": ["f33a", "f_crepe_parc"]
-        },
-        {
-          "t": "Partager tes frites avec Akane et Midori",
-          "love": {"Akane": 3, "Midori": 2},
-          "flag": "f33b"
-        },
-        {
-          "t": "Discuter calmement d'un livre avec Shiori",
-          "love": {"Shiori": 4},
-          "flag": "f33c"
-        },
-        {
-          "t": "« Qui veut goûter ma brochette épicée ? »",
-          "love": {"Haru": 3, "Rina": 2},
-          "flag": "f33d"
-        }
-      ]
-    },
-    {"n": "Rina", "e": "content", "t": "Trop sympa ! Regarde, je te fais goûter mon churros !", "si": "f33a"},
-    {"n": "Akane", "e": "content", "t": "Merci, {pseudo}. J'avoue que je n'avais pas assez pris.", "si": "f33b"},
-    {"n": "Shiori", "e": "content", "t": "C'est agréable de parler sans devoir hausser la voix.", "si": "f33c"},
-    {"n": "Haru", "e": "content", "t": "Moi ! Ça réveille après toutes ces émotions !", "si": "f33d"},
-
-    {
-      "t": "13h30. En digérant, vous longez une rangée de stands de fête foraine.",
-      "lieu": "parc_allee",
-      "h": "13:30"
-    },
-    {"n": "Rina", "e": "content", "t": "Oh, une machine à pince et un chamboule-tout ! On tente notre chance ?"},
-    {"n": "Midori", "e": "content", "t": "Celui qui gagne une peluche a droit à une interview exclusive !"},
-    {
-      "t": "Quel stand choisis-tu pour tenter de remporter un souvenir ?",
-      "choix": [
-        {
-          "t": "Le chamboule-tout géant avec Rina et Haru",
-          "love": {"Rina": 3, "Haru": 3},
-          "flag": ["f33_jeu_a", "f_stand_parc_ok", "f_secret_souvenir"]
-        },
-        {
-          "t": "La machine à pince avec Shiori, devant un petit chat en peluche",
-          "love": {"Shiori": 4},
-          "flag": ["f33_jeu_b", "f_stand_parc_ok", "f_secret_souvenir"]
-        },
-        {
-          "t": "Le tir sur cibles mobiles avec Akane",
-          "love": {"Akane": 4, "Midori": 2},
-          "flag": ["f33_jeu_c", "f_stand_parc_ok", "f_secret_souvenir"]
-        },
-        {
-          "t": "Encourager tout le monde depuis le bord",
-          "love": {"Haru": 2, "Midori": 2},
-          "flag": "f33_jeu_d"
-        }
-      ]
-    },
-    {"n": "Rina", "e": "content", "t": "Strike total ! Tu as un bras en acier, {pseudo} !", "si": "f33_jeu_a"},
-    {"n": "Shiori", "e": "surprise", "t": "...Tu l'as eu du premier coup. Merci, {pseudo}.", "si": "f33_jeu_b"},
-    {"n": "Akane", "e": "content", "t": "Dix sur dix. Belle précision, {pseudo}.", "si": "f33_jeu_c"},
-    {"n": "Midori", "e": "content", "t": "Tu fais le meilleur supporter de l'équipe, {pseudo} !", "si": "f33_jeu_d"},
-
-    {
-      "t": "14h30. Midori repère un panneau mystérieux : la Maison Hantée.",
-      "lieu": "parc_maison_hantee",
-      "h": "14:30"
-    },
-    {"n": "Midori", "e": "content", "t": "Le Manoir des Esprits ! Celui-là est obligatoire pour ma vidéo !"},
-    {"n": "Shiori", "e": "neutre", "t": "...C'est vraiment nécessaire ? Les cris à l'intérieur ont l'air réels..."},
-    {"n": "Akane", "e": "neutre", "t": "C'est juste de la mise en scène, Shiori. Mais si tu as peur..."},
-    {
-      "t": "L'atmosphère est sombre et brumeuse devant la bâtisse gothique.",
-      "choix": [
-        {
-          "t": "Proposer à Shiori de lui tenir le bras si elle a peur",
-          "love": {"Shiori": 4, "Akane": 2},
-          "flag": "f34a"
-        },
-        {
-          "t": "Entrer en tête pour rassurer tout le monde",
-          "love": {"Akane": 3, "Haru": 2, "Rina": 2},
-          "flag": "f34b"
-        },
-        {
-          "t": "Sursauter exprès pour taquiner Rina et Midori",
-          "love": {"Midori": 3, "Rina": 3, "Shiori": -1},
-          "flag": "f34c"
-        }
-      ]
-    },
-    {"n": "Shiori", "e": "honteux", "t": "...Juste un peu, alors. Merci, {pseudo}.", "si": "f34a"},
-    {"n": "Akane", "e": "content", "t": "Bonne initiative. On avance groupés derrière {pseudo}.", "si": "f34b"},
-    {"n": "Midori", "e": "content", "t": "Hahaha ! Tu m'as fait bondir ! Bien joué, {pseudo} !", "si": "f34c"},
-
-    {
-      "t": "Un fantôme surgit d'un rideau dans un grincement sinistre !",
-      "lieu": "parc_maison_hantee"
-    },
-    {"n": "Rina", "e": "surprise", "t": "Kyaaa ! Il a failli me toucher !"},
-    {"n": "Shiori", "e": "honteux", "t": "...On est bientôt arrivés à la sortie, {pseudo} ?", "si": "f34a"},
-    {"n": "Akane", "e": "neutre", "t": "Capteurs de mouvement à infrarouge. Classique.", "si": "f34b"},
-    {"t": "Vous débouchez enfin à l'air libre sous la lumière de l'après-midi."},
-
-    {
-      "t": "15h30. Il fait chaud. Une attraction aquatique éclabousse toute l'allée.",
-      "lieu": "parc_allee",
-      "h": "15:30"
-    },
-    {"n": "Haru", "e": "content", "t": "Attention à la vague à l'arrivée des bûches !"},
-    {"t": "SPLASH ! Une gerbe d'eau s'abat sur la rambarde où vous êtes postés."},
-    {
-      "t": "Tout le monde est trempé et éclate de rire. Que fais-tu ?",
-      "choix": [
-        {
-          "t": "Protéger la caméra de Midori avec ta veste",
-          "love": {"Midori": 4, "Haru": 2},
-          "flag": ["f34_eau_a", "f_mouille"]
-        },
-        {
-          "t": "Tendre un mouchoir à Akane et Shiori",
-          "love": {"Akane": 3, "Shiori": 3},
-          "flag": "f34_eau_b"
-        },
-        {
-          "t": "Secouer tes cheveux mouillés près de Rina pour la taquiner",
-          "love": {"Rina": 4, "Midori": 2},
-          "flag": ["f34_eau_c", "f_mouille"]
-        }
-      ]
-    },
-    {"n": "Midori", "e": "surprise", "t": "Tu as sauvé mon objectif, {pseudo} ! Je te dois une glace !", "si": "f34_eau_a"},
-    {"n": "Akane", "e": "content", "t": "Tu as toujours tout sur toi ? Merci, {pseudo}.", "si": "f34_eau_b"},
-    {"n": "Rina", "e": "content", "t": "Hé ! Traître ! Attends que je t'attrape !", "si": "f34_eau_c"},
-
-    {
-      "t": "16h30. Le parc s'illumine doucement au soleil couchant.",
-      "lieu": "parc_allee",
-      "h": "16:30"
-    },
-    {"n": "Midori", "e": "content", "t": "C'est l'heure de la photo de groupe souvenir ! Tout le monde se serre !"},
-    {"t": "Midori règle le retardateur sur un muret. Vous vous rassemblez.", "set": ["f_photo_groupe"]},
-    {"n": "Haru", "e": "content", "t": "Attention, souriez ! Un, deux, trois..."},
-    {"t": "Clic ! Le souvenir de cette journée est immortalisé."},
-
-    {
-      "t": "17h30. La lumière devient dorée et les premières lanternes s'allument.",
-      "lieu": "parc_grande_roue",
-      "h": "17:30"
-    },
-    {"n": "Akane", "e": "neutre", "t": "Dernier tour avant la fermeture. Les cabines de la Grande Roue sont prêtes."},
-    {"n": "Haru", "e": "content", "t": "Elles sont limitées à deux personnes par nacelle. {pseudo}, tu montes avec qui ?"},
-    {
-      "t": "Qui invites-tu dans ta cabine de la Grande Roue ?",
-      "choix": [
-        {
-          "t": "Rina, excitée par la vue sur tout le parc",
-          "love": {"Rina": 4},
-          "flag": ["f35_rina", "f_choix_rina", "f_coeur_roue"]
-        },
-        {
-          "t": "Akane, pour voir le coucher de soleil au calme",
-          "love": {"Akane": 4},
-          "flag": ["f35_akane", "f_choix_akane", "f_coeur_roue"]
-        },
-        {
-          "t": "Midori, pour capturer les lumières d'en haut",
-          "love": {"Midori": 4},
-          "flag": ["f35_midori", "f_choix_midori", "f_coeur_roue"]
-        },
-        {
-          "t": "Shiori, pour un moment paisible et suspendu",
-          "love": {"Shiori": 4},
-          "flag": ["f35_shiori", "f_choix_shiori", "f_coeur_roue"]
-        },
-        {
-          "t": "Haru, pour débriefer cette journée incroyable",
-          "love": {"Haru": 4},
-          "flag": ["f35_haru", "f_choix_haru", "f_coeur_roue"]
-        }
-      ]
-    },
-
-    {
-      "t": "La cabine s'élève lentement au-dessus des cimes et des manèges.",
-      "lieu": "parc_grande_roue",
-      "h": "17:45"
-    },
-
-    {"n": "Rina", "e": "content", "t": "Regarde, {pseudo} ! On voit jusqu'au lycée d'ici !", "si": "f35_rina"},
-    {
-      "n": "Rina",
       "e": "content",
-      "t": "Cette semaine était folle... Je suis si contente d'être avec toi là-haut.",
-      "choix": [
-        {
-          "t": "« Moi aussi, Rina. Tu rends tout plus joyeux. »",
-          "love": {"Rina": 4},
-          "flag": "f36_rina_a"
-        },
-        {
-          "t": "« On remet ça quand tu veux. »",
-          "love": {"Rina": 3, "Haru": 2},
-          "flag": "f36_rina_b"
-        }
-      ],
-      "si": "f35_rina"
+      "love": { "Haru": 3 },
+      "t": "Franchement, on l'a bien méritée cette sortie ! Sans ton sang-froid hier pendant l'incident de la table, le festival aurait tourné au fiasco."
     },
-    {"n": "Rina", "e": "honteux", "t": "Arrête de dire des trucs comme ça, mon cœur bat trop vite...", "si": "f35_rina&f36_rina_a"},
-    {"n": "Rina", "e": "content", "t": "C'est noté ! Et la prochaine fois, c'est moi qui choisis le lieu !", "si": "f35_rina&f36_rina_b"},
-
-    {"n": "Akane", "e": "neutre", "t": "C'est impressionnant... On oublie presque qu'on est en ville.", "si": "f35_akane"},
     {
+      "si": "f_video_fuite",
       "n": "Akane",
-      "e": "neutre",
-      "t": "Merci d'avoir proposé, {pseudo}. Je ne m'accorde jamais de pause.",
-      "choix": [
-        {
-          "t": "« Tu mérites de souffler, Akane. Surtout avec moi. »",
-          "love": {"Akane": 4},
-          "flag": "f36_akane_a"
-        },
-        {
-          "t": "« C'est un honneur de te voir détendue. »",
-          "love": {"Akane": 3},
-          "flag": "f36_akane_b"
-        }
-      ],
-      "si": "f35_akane"
+      "e": "colere",
+      "t": "Profitons de cette journée pour souffler, même si la vidéo d'hier tourne encore sur tous les téléphones du lycée..."
     },
-    {"n": "Akane", "e": "honteux", "t": "...Ne t'habitue pas trop non plus. Mais... merci.", "si": "f35_akane&f36_akane_a"},
-    {"n": "Akane", "e": "content", "t": "Disons que tu as une bonne influence, {pseudo}.", "si": "f35_akane&f36_akane_b"},
-
-    {"n": "Midori", "e": "content", "t": "Regarde ces teintes dorées ! Le plan parfait pour clore le vlog !", "si": "f35_midori"},
     {
+      "si": "f_video_fuite",
       "n": "Midori",
-      "e": "content",
-      "t": "Mais tu sais... là, je filme pas. Je veux juste profiter avec toi.",
-      "choix": [
-        {
-          "t": "« C'est notre moment à nous alors ? »",
-          "love": {"Midori": 4},
-          "flag": "f36_midori_a"
-        },
-        {
-          "t": "« La vue est encore plus belle à deux. »",
-          "love": {"Midori": 3, "Rina": 2},
-          "flag": "f36_midori_b"
-        }
-      ],
-      "si": "f35_midori"
+      "e": "honteux",
+      "t": "Promis, aujourd'hui je ne filme que des souvenirs sympas ! Pas de fuite !"
     },
-    {"n": "Midori", "e": "honteux", "t": "Exactement... Garde-le en mémoire, {pseudo}.", "si": "f35_midori&f36_midori_a"},
-    {"n": "Midori", "e": "content", "t": "Tu parles déjà comme un personnage principal, {pseudo} !", "si": "f35_midori&f36_midori_b"},
-
-    {"n": "Shiori", "e": "content", "t": "On dirait que le monde entier s'est mis en pause ici.", "si": "f35_shiori"},
     {
-      "n": "Shiori",
+      "si": "ombre_coulisses_ch2",
+      "n": "{pseudo}",
       "e": "neutre",
-      "t": "Je n'aime pas la foule, {pseudo}... mais cette journée avec toi était douce.",
-      "choix": [
-        {
-          "t": "« Je veillerai toujours à ce que tu te sentes à l'aise. »",
-          "love": {"Shiori": 4},
-          "flag": "f36_shiori_a"
-        },
-        {
-          "t": "« On a trouvé notre bulle de calme. »",
-          "love": {"Shiori": 3, "Akane": 2},
-          "flag": "f36_shiori_b"
-        }
-      ],
-      "si": "f35_shiori"
+      "t": "Pourtant, impossible d'oublier la phrase entendue sur le palier hier : « Mardi, les masques tombent. »"
     },
-    {"n": "Shiori", "e": "honteux", "t": "...Tu es vraiment quelqu'un de rare, {pseudo}.", "si": "f35_shiori&f36_shiori_a"},
-    {"n": "Shiori", "e": "content", "t": "Oui. La meilleure place de tout le parc.", "si": "f35_shiori&f36_shiori_b"},
-
-    {"n": "Haru", "e": "content", "t": "Quelle vue ! Tout le parc brille sous nos pieds.", "si": "f35_haru"},
     {
       "n": "Haru",
       "e": "content",
-      "t": "Depuis ton arrivée, le groupe est encore plus soudé, {pseudo}.",
+      "t": "Allez, {pseudo}, c'est toi qui donnes le rythme ce matin ! On attaque par quoi ?",
       "choix": [
         {
-          "t": "« C'est toi le vrai pilier de la bande, Haru. »",
-          "love": {"Haru": 4},
-          "flag": "f36_haru_a"
+          "t": "Suivre le planning carré d'Akane pour éviter les files",
+          "love": { "Akane": 4, "Haru": 2 },
+          "flag": ["p3_depart_akane", "route_pilier"],
+          "chemin": true
         },
         {
-          "t": "« On forme une sacrée équipe tous les six. »",
-          "love": {"Haru": 3, "Rina": 2},
-          "flag": "f36_haru_b"
+          "t": "Foncer direct vers les sensations fortes avec Rina et Midori",
+          "love": { "Rina": 4, "Midori": 3 },
+          "flag": ["p3_depart_rina", "route_chaos"]
+        },
+        {
+          "t": "Proposer un tour tranquille dans l'allée centrale et le Manoir des Esprits",
+          "love": { "Shiori": 4, "Midori": 2 },
+          "flag": ["p3_depart_shiori", "route_enqueteur"],
+          "chemin": true
+        },
+        {
+          "t": "Laisser le groupe avancer devant pour observer les alentours du parc",
+          "love": { "Shiori": 2 },
+          "flag": ["p3_depart_solo", "route_solitaire"],
+          "chemin": true
         }
-      ],
-      "si": "f35_haru"
+      ]
     },
-    {"n": "Haru", "e": "honteux", "t": "Merci, {pseudo}. Ça me touche vraiment.", "si": "f35_haru&f36_haru_a"},
-    {"n": "Haru", "e": "content", "t": "Indivisible !", "si": "f35_haru&f36_haru_b"},
 
     {
-      "t": "18h15. La cabine touche terre. Le groupe se retrouve devant les grilles.",
-      "lieu": "parc_entree",
-      "h": "18:15"
+      "lieu": "parc_allee",
+      "h": "10:40",
+      "t": "10h40. Vous débouchez sur la grande allée centrale bordée de stands de glaces, de ballons et de mascottes."
     },
-    {"t": "Les guirlandes du parc s'allument dans le crépuscule bleu."},
+    { "n": "Midori", "e": "content", "t": "Photo officielle du groupe devant la fontaine avant qu'on se disperse ! Tout le monde se serre !" },
+    { "n": "Shiori", "e": "honteux", "t": "Je... je ne suis pas très douée pour poser devant un objectif..." },
+    { "n": "Rina", "e": "content", "t": "Allez Shiori, viens entre {pseudo} et moi ! Souriez !" },
+    {
+      "n": "{pseudo}",
+      "t": "Au moment où Midori déclenche le retardateur :",
+      "choix": [
+        {
+          "t": "Passer un bras amical autour de tes proches pour souder la photo",
+          "love": { "Rina": 3, "Shiori": 3, "Haru": 3 },
+          "flag": ["photo_groupe_parc", "route_pilier"]
+        },
+        {
+          "t": "Faire un signe complice à Midori juste au déclenchement",
+          "love": { "Midori": 4, "Rina": 2 },
+          "flag": ["photo_groupe_parc"]
+        },
+        {
+          "t": "Remarquer dans le reflet de la vitrine derrière vous quelqu'un qui observe le groupe",
+          "love": { "Akane": 2, "Shiori": 2 },
+          "flag": ["photo_groupe_parc", "ombre_parc_soir", "route_enqueteur"],
+          "chemin": true
+        }
+      ]
+    },
+    {
+      "si": "ombre_parc_soir",
+      "n": "{pseudo}",
+      "e": "surprise",
+      "t": "Juste derrière la haie de l'allée, une silhouette avec un carnet à la main s'éloigne dès que le flash crépite."
+    },
 
-    {"t": "Rina s'arrête sous l'arche illuminée et se tourne vers toi, les joues rosies.", "set": ["cg3"], "si": "top:Rina&Rina>=60"},
-    {"n": "Rina", "e": "content", "t": "Dis, {pseudo}... Vendredi soir, c'est la pleine lune.", "si": "top:Rina&Rina>=60"},
-    {"n": "{pseudo}", "t": "Tu as déjà une idée en tête ?", "si": "top:Rina&Rina>=60"},
-    {"n": "Rina", "e": "honteux", "t": "Je connais un endroit parfait pour observer les étoiles. Rien que nous deux.", "si": "top:Rina&Rina>=60"},
+    {
+      "lieu": "parc_allee",
+      "h": "11:15",
+      "t": "11h15. Le parc bat son plein. Vous décidez d'explorer les attractions principales avant la pause de midi.",
+      "libre": {
+        "titre": "Exploration — Le Parc d'Attractions",
+        "hint": "Visite les 3 zones du parc. L'ordre de visite débloque des réactions et indices différents.",
+        "minVisites": 3,
+        "optionnel": false,
+        "scenes": {
+          "parc_grand_huit": [
+            {
+              "si": "!vu_p3_huit",
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "parc_grand_huit", "h": "11:25", "set": "vu_p3_huit", "n": "Rina", "e": "content", "t": "Regardez la hauteur de cette première descente ! C'est dément !" },
+                { "n": "Shiori", "e": "peur", "t": "Je... je crois que je vais attendre près de la barrière avec les sacs..." },
+                { "n": "Akane", "e": "neutre", "t": "Statistiquement, c'est le manège le plus sûr du parc. Mais personne n'est obligé de monter." },
+                {
+                  "n": "{pseudo}",
+                  "t": "Comment gères-tu le tour de montagnes russes ?",
+                  "choix": [
+                    {
+                      "t": "Monter tout devant avec Rina et Midori en levant les bras",
+                      "love": { "Rina": 5, "Midori": 4, "Haru": 2 },
+                      "flag": ["huit_sensation"]
+                    },
+                    {
+                      "t": "Monter à côté d'Akane pour vérifier si elle garde son calme dans le looping",
+                      "love": { "Akane": 5, "Haru": 2 },
+                      "flag": ["huit_akane"]
+                    },
+                    {
+                      "t": "Rester en bas avec Shiori pour discuter au calme pendant le tour",
+                      "love": { "Shiori": 5 },
+                      "flag": ["huit_shiori", "route_pilier"]
+                    }
+                  ]
+                },
+                { "n": "Rina", "e": "content", "si": "huit_sensation", "t": "Le looping était incroyable ! Tu n'as même pas cligné des yeux, {pseudo} !" },
+                { "n": "Akane", "e": "honteux", "si": "huit_akane", "t": "Je... j'avais parfaitement maîtrisé ma respiration. Ne demande pas la photo souvenir à Midori." },
+                { "n": "Shiori", "e": "content", "si": "huit_shiori", "t": "Merci d'être resté avec moi, {pseudo}. Tout le monde file toujours sans regarder derrière." }
+              ]
+            },
+            {
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "parc_grand_huit", "n": "Rina", "e": "content", "t": "Les wagons filent à toute allure au-dessus de nos têtes !" }
+              ]
+            }
+          ],
+          "parc_maison_hantee": [
+            {
+              "si": "!vu_p3_hantee",
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "parc_maison_hantee", "h": "12:05", "set": "vu_p3_hantee", "n": "Midori", "e": "content", "t": "Le Manoir des Esprits ! Parfait pour tester notre courage après les rumeurs de Yurei au lycée !" },
+                { "n": "Rina", "e": "peur", "t": "Attendez... pourquoi il fait aussi sombre dès le couloir d'entrée ?!" },
+                { "t": "À l'intérieur du parcours, au milieu des lanternes bleutées et des miroirs déformants, tu remarques un détail qui ne fait pas partie du décor du parc." },
+                { "n": "{pseudo}", "e": "surprise", "t": "Posé sur le rebord d'une console en bois : un billet plié maintenu par un fil rouge, exactement comme celui du palier de l'escalier !" },
+                { "t": "Sur le papier est écrit à l'encre noire : « Ceux qui jouent avec les ombres du lycée finiront par les rencontrer. »" },
+                {
+                  "n": "{pseudo}",
+                  "t": "Que fais-tu de ce message trouvé dans le Manoir ?",
+                  "choix": [
+                    {
+                      "t": "Le montrer immédiatement à Shiori et Midori pour analyser l'écriture",
+                      "love": { "Shiori": 4, "Midori": 4 },
+                      "flag": ["indice_manoir_yurei", "piste_yurei_3", "route_enqueteur"],
+                      "chemin": true
+                    },
+                    {
+                      "t": "Le glisser discrètement dans ta poche sans alerter le reste du groupe",
+                      "love": { "Akane": 2 },
+                      "flag": ["indice_manoir_yurei", "billet_manoir_cache", "route_double"],
+                      "chemin": true
+                    },
+                    {
+                      "t": "Rassurer Rina et Akane en prétendant que c'est un accessoire du manège",
+                      "love": { "Rina": 4, "Akane": 3 },
+                      "flag": ["indice_manoir_yurei", "route_pilier"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "parc_maison_hantee", "n": "Shiori", "e": "neutre", "t": "Le Manoir paraît presque banal comparé aux couloirs de l'aile Est..." }
+              ]
+            }
+          ],
+          "parc_allee": [
+            {
+              "si": "!vu_p3_allee",
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "parc_allee", "h": "13:15", "set": "vu_p3_allee", "n": "Haru", "e": "content", "t": "Pause déjeuner et stand de tir aux peluches ! Qui veut tenter sa chance ?" },
+                { "n": "Haru", "e": "neutre", "t": "Au fait {pseudo}, demain matin deux nouveaux élèves transférés de Tokyo arrivent officiellement dans notre classe." },
+                { "n": "Akane", "e": "neutre", "t": "Oui, un frère et une sœur : Ren et Yuna. Le conseil des élèves m'a chargée de superviser leur accueil." },
+                {
+                  "si": "ombre_coulisses_ch2|portail_fait",
+                  "n": "{pseudo}",
+                  "e": "surprise",
+                  "t": "Ren et Yuna... La fille aperçue près du palier hier au festival portait justement un uniforme différent !"
+                },
+                {
+                  "n": "{pseudo}",
+                  "t": "Comment réagis-tu à cette nouvelle autour du déjeuner ?",
+                  "choix": [
+                    {
+                      "t": "Demander à Akane d'où ils viennent exactement et pourquoi ils arrivent en cours d'année",
+                      "love": { "Akane": 3, "Midori": 3 },
+                      "flag": ["info_transfert_tokyo", "route_enqueteur"]
+                    },
+                    {
+                      "t": "Dire qu'on leur fera le meilleur accueil possible dans la classe",
+                      "love": { "Haru": 4, "Rina": 3 },
+                      "flag": ["accueil_tokyo_ouvert", "route_pilier"]
+                    },
+                    {
+                      "t": "Garder tes soupçons pour toi et observer qui semble déjà les connaître",
+                      "love": { "Shiori": 2 },
+                      "flag": ["mefiance_tokyo", "route_double"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "parc_allee", "n": "Haru", "e": "content", "t": "Les glaces à la fraise de cette allée sont imbattables !" }
+              ]
+            }
+          ]
+        }
+      }
+    },
 
-    {"t": "Shiori s'arrête près de l'arche illuminée, son carnet serré contre elle.", "set": ["cg3"], "si": "top:Shiori&Shiori>=60"},
-    {"n": "Shiori", "e": "neutre", "t": "{pseudo}... Vendredi soir, il n'y aura pas de nuages.", "si": "top:Shiori&Shiori>=60"},
-    {"n": "{pseudo}", "t": "Tu surveilles la météo maintenant ?", "si": "top:Shiori&Shiori>=60"},
-    {"n": "Shiori", "e": "honteux", "t": "C'est la pleine lune. Si tu veux... on pourrait aller la regarder ensemble.", "si": "top:Shiori&Shiori>=60"},
+    {
+      "lieu": "parc_grande_roue",
+      "h": "16:30",
+      "m": "soir",
+      "t": "16h30. Le soleil commence à décliner sur l'horizon, teintant les cabines de la Grande Roue d'un éclat doré."
+    },
+    { "n": "Haru", "e": "content", "t": "Les nacelles n'ont que deux places ! On monte par binômes pour admirer la vue avant de rentrer !" },
+    { "n": "Midori", "e": "content", "t": "Allez {pseudo}, choisis ton binôme pour le tour de Grande Roue !" },
+    {
+      "n": "{pseudo}",
+      "t": "Avec qui montes-tu dans la nacelle de la Grande Roue ?",
+      "choix": [
+        {
+          "t": "Monter avec Rina, les yeux brillants devant la vue panoramique",
+          "love": { "Rina": 5 },
+          "flag": ["f3_duo_rina"],
+          "chemin": true
+        },
+        {
+          "t": "Monter avec Shiori, qui serre son carnet contre elle",
+          "love": { "Shiori": 5 },
+          "flag": ["f3_duo_shiori"],
+          "chemin": true
+        },
+        {
+          "t": "Monter avec Midori, qui prépare son objectif pour le coucher de soleil",
+          "love": { "Midori": 5 },
+          "flag": ["f3_duo_midori"],
+          "chemin": true
+        },
+        {
+          "t": "Monter avec Akane, qui laisse enfin tomber son planning",
+          "love": { "Akane": 5 },
+          "flag": ["f3_duo_akane"],
+          "chemin": true
+        },
+        {
+          "t": "Monter avec Haru, pour faire le point sur toute la bande",
+          "love": { "Haru": 5 },
+          "flag": ["f3_duo_haru"],
+          "chemin": true
+        }
+      ]
+    },
 
-    {"t": "Midori range sa caméra et te regarde avec un sourire doux sous les guirlandes.", "set": ["cg3"], "si": "top:Midori&Midori>=60"},
-    {"n": "Midori", "e": "content", "t": "Merci pour cette journée magique, {pseudo}.", "si": "top:Midori&Midori>=60"},
-    {"n": "{pseudo}", "t": "On dirait que tu prépares déjà la suite.", "si": "top:Midori&Midori>=60"},
-    {"n": "Midori", "e": "honteux", "t": "Vendredi soir, pleine lune sur la colline. Viens avec moi, sans caméra.", "si": "top:Midori&Midori>=60"},
+    { "si": "f3_duo_rina", "t": "La nacelle s'élève lentement au-dessus du parc illuminé.", "set": ["cg3"] },
+    { "si": "f3_duo_rina", "n": "Rina", "e": "content", "t": "Waouh... Regarde comme tout devient minuscule d'ici, {pseudo} !" },
+    { "si": "f3_duo_rina", "n": "Rina", "e": "honteux", "t": "Tu sais... depuis lundi, j'avais peur de ne pas être à la hauteur. Mais quand tu es là, j'ai l'impression que rien ne peut m'arrêter." },
+    {
+      "si": "f3_duo_rina",
+      "n": "{pseudo}",
+      "t": "Au sommet de la Grande Roue, que réponds-tu à Rina ?",
+      "choix": [
+        {
+          "t": "« Moi aussi, je veux rester à tes côtés quoi qu'il arrive. »",
+          "love": { "Rina": 6 },
+          "flag": ["f3_roue_aveu", "route_pilier"]
+        },
+        {
+          "t": "« On forme une sacrée équipe tous les deux, quoi que la semaine prochaine nous réserve. »",
+          "love": { "Rina": 4 },
+          "flag": ["f3_roue_pacte"]
+        }
+      ]
+    },
+    { "si": "f3_duo_rina&f3_roue_aveu", "n": "Rina", "e": "content", "t": "Elle pose doucement sa main près de la tienne face au soleil couchant, le sourire radieux." },
 
-    {"t": "Akane ajuste son écharpe sous les lumières du portail et croise ton regard.", "set": ["cg3"], "si": "top:Akane&Akane>=60"},
-    {"n": "Akane", "e": "neutre", "t": "Journée réussie à cent pour cent, {pseudo}.", "si": "top:Akane&Akane>=60"},
-    {"n": "{pseudo}", "t": "Même ton planning n'avait pas prévu ça.", "si": "top:Akane&Akane>=60"},
-    {"n": "Akane", "e": "honteux", "t": "Vendredi soir, il y a une pleine lune exceptionnelle. Retrouve-moi sur la colline.", "si": "top:Akane&Akane>=60"},
+    { "si": "f3_duo_shiori", "t": "Dans le silence feutré de la nacelle, la ville s'étend à perte de vue.", "set": ["cg3"] },
+    { "si": "f3_duo_shiori", "n": "Shiori", "e": "neutre", "t": "C'est étrange... D'ici, les rumeurs du lycée et les ombres de l'aile Est semblent si loin." },
+    { "si": "f3_duo_shiori", "n": "Shiori", "e": "honteux", "t": "Mais je sais que demain, tout va recommencer. Promets-moi que tu ne prendras pas de risques inutiles seul, {pseudo}." },
+    {
+      "si": "f3_duo_shiori",
+      "n": "{pseudo}",
+      "t": "Que réponds-tu à Shiori au sommet de la roue ?",
+      "choix": [
+        {
+          "t": "« Je te le promets. On affrontera chaque mystère ensemble. »",
+          "love": { "Shiori": 6 },
+          "flag": ["f3_roue_aveu", "route_enqueteur"]
+        },
+        {
+          "t": "« Tant que tu veilles sur mes arrières, je ne risque rien. »",
+          "love": { "Shiori": 4 },
+          "flag": ["f3_roue_pacte"]
+        }
+      ]
+    },
+    { "si": "f3_duo_shiori&f3_roue_aveu", "n": "Shiori", "e": "content", "t": "Ses joues rosissent légèrement tandis qu'elle hoche la tête avec une confiance nouvelle." },
 
-    {"t": "Haru pose une main amicale sur ton épaule devant le portail illuminé.", "set": ["cg3"], "si": "top:Haru&Haru>=60"},
-    {"n": "Haru", "e": "content", "t": "Quelle journée, {pseudo} ! On n'est pas près de l'oublier.", "si": "top:Haru&Haru>=60"},
-    {"n": "{pseudo}", "t": "C'était incroyable.", "si": "top:Haru&Haru>=60"},
-    {"n": "Haru", "e": "content", "t": "Vendredi soir, c'est la pleine lune. On se retrouve là-haut pour fêter ça ?", "si": "top:Haru&Haru>=60"},
+    { "si": "f3_duo_midori", "t": "La cabine atteint le point le plus haut juste au moment où l'horizon vire à l'or.", "set": ["cg3"] },
+    { "si": "f3_duo_midori", "n": "Midori", "e": "content", "t": "Incroyable... Même mon meilleur objectif ne rend pas justice à cette lumière." },
+    { "si": "f3_duo_midori", "n": "Midori", "e": "neutre", "t": "Dis {pseudo}... Peu importe les histoires de vidéo, de rumeurs ou de nouveaux élèves demain : tu restes mon partenaire n°1 ?" },
+    {
+      "si": "f3_duo_midori",
+      "n": "{pseudo}",
+      "t": "Que réponds-tu à Midori ?",
+      "choix": [
+        {
+          "t": "« Toujours. C'est avec toi que je veux écrire la suite de l'histoire. »",
+          "love": { "Midori": 6 },
+          "flag": ["f3_roue_aveu"]
+        },
+        {
+          "t": "« Coéquipiers jusqu'au bout, quoi qu'il arrive. »",
+          "love": { "Midori": 4 },
+          "flag": ["f3_roue_pacte"]
+        }
+      ]
+    },
+    { "si": "f3_duo_midori&f3_roue_aveu", "n": "Midori", "e": "honteux", "t": "Elle baisse son appareil et te sourit avec une sincérité désarmante." },
 
-    {"t": "Les lumières du parc scintillent derrière vous alors que vous rentrez.", "si": "!cg3"},
-    {"n": "Haru", "e": "content", "t": "Reposez-vous bien ! Vendredi soir, pleine lune sur la colline !", "si": "!cg3"},
+    { "si": "f3_duo_akane", "t": "La nacelle se balance doucement dans la brise du soir.", "set": ["cg3"] },
+    { "si": "f3_duo_akane", "n": "Akane", "e": "neutre", "t": "Pas de chrono, pas de registre, pas de règlement ici... Ça fait presque bizarre." },
+    { "si": "f3_duo_akane", "n": "Akane", "e": "honteux", "t": "Demain, avec l'arrivée de Ren et Yuna et les rumeurs qui circulent, la semaine va être compliquée. Je suis soulagée de pouvoir compter sur toi, {pseudo}." },
+    {
+      "si": "f3_duo_akane",
+      "n": "{pseudo}",
+      "t": "Que réponds-tu à Akane ?",
+      "choix": [
+        {
+          "t": "« Tu n'as plus à porter tout le lycée toute seule. Je suis là pour toi. »",
+          "love": { "Akane": 6 },
+          "flag": ["f3_roue_aveu", "route_pilier"]
+        },
+        {
+          "t": "« On gardera le contrôle ensemble, quoi qu'ils préparent. »",
+          "love": { "Akane": 4 },
+          "flag": ["f3_roue_pacte"]
+        }
+      ]
+    },
+    { "si": "f3_duo_akane&f3_roue_aveu", "n": "Akane", "e": "content", "t": "Elle détend enfin les épaules et t'adresse un regard plein de reconnaissance." },
 
-    {"clear": ["cg3"]}
+    { "si": "f3_duo_haru", "t": "Au sommet de la Grande Roue, la lumière dorée baigne toute la cabine.", "set": ["cg3"] },
+    { "si": "f3_duo_haru", "n": "Haru", "e": "content", "t": "Une semaine seulement que tu es arrivé, {pseudo}, et j'ai l'impression que tout le groupe tourne autour de toi." },
+    { "si": "f3_duo_haru", "n": "Haru", "e": "neutre", "t": "Quoi qu'il arrive avec les nouveaux demain ou cette histoire de Yurei, garde le cap, d'accord ?" },
+    {
+      "si": "f3_duo_haru",
+      "n": "{pseudo}",
+      "t": "Que réponds-tu à Haru ?",
+      "choix": [
+        {
+          "t": "« Tant qu'on est tous les deux dans le même camp, rien ne nous fera plier. »",
+          "love": { "Haru": 6 },
+          "flag": ["f3_roue_aveu", "route_pilier"]
+        },
+        {
+          "t": "« T'inquiète, j'ai déjà un coup d'avance sur la suite. »",
+          "love": { "Haru": 4 },
+          "flag": ["f3_roue_pacte", "route_double"]
+        }
+      ]
+    },
+    { "si": "f3_duo_haru&f3_roue_aveu", "n": "Haru", "e": "content", "t": "Il te frappe amicalement l'épaule avec un sourire complice." },
+
+    {
+      "lieu": "parc_entree",
+      "h": "18:15",
+      "m": "nuit",
+      "t": "18h15. Les guirlandes du parc s'allument tandis que vous regagnez la sortie."
+    },
+    { "n": "Haru", "e": "content", "t": "Hé ! Avant de se séparer, demain soir c'est la pleine lune. On monte tous à la colline de l'observatoire après les cours !" },
+    { "n": "Rina", "e": "content", "t": "Oh oui ! La vue sur les cerisiers de nuit est magique !" },
+    { "n": "{pseudo}", "e": "neutre", "t": "Tandis que tes amis discutent déjà du rendez-vous de demain, ton regard croise un reflet près des grilles de sortie." },
+    { "t": "Un flash discret crépite derrière un pilier. Quelqu'un vient de prendre votre groupe en photo avant de disparaître vers la gare." },
+    {
+      "si": "indice_manoir_yurei|ombre_coulisses_ch2",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "Le festival, le Manoir des Esprits, et maintenant cette photo à la sortie... Quelqu'un prépare déjà l'acte suivant."
+    },
+    { "t": "Fin du Chapitre 3 — À suivre dans le Chapitre 4...", "clear": ["cg3"] }
   ]
 }
