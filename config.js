@@ -18,30 +18,17 @@ const LIEUX = {
   lycee_salle_musique: { pill: [26.06, 4.6, 47.89, 3.09],  tab: [13.73, 77.25, 32.98, 3.09], panel: [6.69, 80.44, 86.62, 8.34], gear: [89.32, 5.96] }
 };
 
-// Dans CARTES[1] :
-// pins: {
-//   lycee_portail_soir: { x: 43, y: 86, label: "Portail" },
-//   lycee_cour_matin:   { x: 64, y: 71, label: "Cour" },
-//   lycee_salle_classe: { x: 46, y: 52, label: "Salle de classe" },
-//   lycee_bibliotheque: { x: 25, y: 31, label: "Bibliothèque" },
-//   lycee_cafeteria:    { x: 76, y: 33, label: "Cafétéria" },
-//   lycee_toit_soir:    { x: 61, y: 15, label: "Toit" }
-// }
-
-// Dans QUETES :
-// sac_shiori: { image: "objet_1", lieux: ["lycee_cour_matin", "lycee_cafeteria", "lycee_toit_soir", "lycee_salle_classe", "lycee_portail_soir"], flag: "sac_shiori_trouve", love: { Shiori: 5 }, chemin: true }
-
 const CARTES = {
   1: {
     image: "maps/ch1.webp",
     titre: "Campus du Lycée",
     pins: {
-      portail:   { x: 43, y: 86, label: "Portail" },
-      cour:      { x: 64, y: 71, label: "Cour" },
-      classroom: { x: 46, y: 52, label: "Salle de classe" },
-      cdi:       { x: 25, y: 31, label: "CDI" },
-      self:      { x: 76, y: 33, label: "Self" },
-      toit:      { x: 61, y: 15, label: "Toit" }
+      lycee_portail_soir: { x: 43, y: 86, label: "Portail" },
+      lycee_cour_matin:   { x: 64, y: 71, label: "Cour" },
+      lycee_salle_classe: { x: 46, y: 52, label: "Salle de classe" },
+      lycee_bibliotheque: { x: 25, y: 31, label: "Bibliothèque" },
+      lycee_cafeteria:    { x: 76, y: 33, label: "Cafétéria" },
+      lycee_toit_soir:    { x: 61, y: 15, label: "Toit" }
     }
   },
   2: {
@@ -82,30 +69,30 @@ const CARTES = {
     image: "maps/ch5.webp",
     titre: "Lycée — Rumeurs & Secrets",
     pins: {
-      cour:      { x: 78, y: 84, label: "Cour" },
-      couloir:   { x: 43, y: 70, label: "Casiers & Couloir", perso: "Yuna" },
-      cdi:       { x: 23, y: 47, label: "CDI" },
-      self:      { x: 78, y: 51, label: "Self" },
-      classroom: { x: 58, y: 31, label: "Salle de classe" },
-      toit:      { x: 34, y: 15, label: "Toit" }
+      lycee_cour_matin:   { x: 78, y: 84, label: "Cour" },
+      lycee_couloir:      { x: 43, y: 70, label: "Casiers & Couloir", perso: "Yuna" },
+      lycee_bibliotheque: { x: 23, y: 47, label: "Bibliothèque" },
+      lycee_cafeteria:    { x: 78, y: 51, label: "Cafétéria" },
+      lycee_salle_classe: { x: 58, y: 31, label: "Salle de classe" },
+      lycee_toit_soir:    { x: 34, y: 15, label: "Toit" }
     }
   },
   6: {
     image: "maps/ch6.webp",
     titre: "Quartier & Parc aux Cerisiers",
     pins: {
-      cour:          { x: 63, y: 16, label: "Cour du Lycée" },
-      coffee:        { x: 24, y: 39, label: "Café Pastel" },
-      salle_musique: { x: 79, y: 42, label: "Salle de Musique", perso: "Ren" },
-      parc_cerisier: { x: 46, y: 67, label: "Parc aux Cerisiers" },
-      rue_soir:      { x: 78, y: 88, label: "Rue Résidentielle" }
+      lycee_cour_matin:    { x: 63, y: 16, label: "Cour du Lycée" },
+      coffee:              { x: 24, y: 39, label: "Café Pastel" },
+      lycee_salle_musique: { x: 79, y: 42, label: "Salle de Musique", perso: "Ren" },
+      parc_cerisier:       { x: 46, y: 67, label: "Parc aux Cerisiers" },
+      rue_soir:            { x: 78, y: 88, label: "Rue Résidentielle" }
     }
   },
   7: {
     image: "maps/ch7.webp",
     titre: "Grand Final — Crépuscule",
     pins: {
-      cour:          { x: 25, y: 82, label: "Cour & Gymnase", perso: "Ren" },
+      lycee_gymnase: { x: 25, y: 82, label: "Cour & Gymnase", perso: "Ren" },
       pont_riviere:  { x: 56, y: 65, label: "Pont sur la Rivière" },
       quartier_soir: { x: 77, y: 52, label: "Rue Commerçante" },
       parc_lanterne: { x: 18, y: 35, label: "Belvédère aux Lanternes" },
@@ -118,9 +105,9 @@ const CARTES = {
 const FLAGS_CHEMIN = [
   "camp_rina", "camp_akane", "camp_uni",
   "piste_yurei_1", "piste_yurei_2", "piste_yurei_3",
-  "carnet_lu", "carnet_rendu", "carnet_laisse",
+  "carnet_lu", "carnet_rendu", "carnet_laisse", "carnet_midori",
   "film_acc", "film_ref", "secret_banc",
-  "sac_shiori_trouve", "fiches_akane_trouvees",
+  "sac_shiori_trouve", "sac_garde_midori", "fiches_akane_trouvees",
   "camera_midori_trouvee", "bento_haru_trouve",
   "cle_trouvee", "cassette_trouvee", "plan_trouve",
   "lettres_trouvees", "carnet_noir_trouve", "partition_trouvee",
@@ -130,20 +117,20 @@ const FLAGS_CHEMIN = [
 
 // Objets de quête flottants (image dans place/overlay/objet_N.webp)
 const QUETES = {
-  sac_shiori:     { image: "objet_1",  lieux: ["cour", "self", "toit", "classroom", "portail"], flag: "sac_shiori_trouve", love: { Shiori: 5 }, chemin: true },
-  fiches_akane:   { image: "objet_2",  lieux: ["cour", "self", "cdi", "classroom"], love: { Akane: 5 }, chemin: true },
+  sac_shiori:     { image: "objet_1",  lieux: ["lycee_cour_matin", "lycee_cafeteria", "lycee_toit_soir", "lycee_salle_classe", "lycee_portail_soir"], flag: "sac_shiori_trouve", love: { Shiori: 5 }, chemin: true },
+  fiches_akane:   { image: "objet_2",  lieux: ["lycee_cour_matin", "lycee_cafeteria", "lycee_bibliotheque", "lycee_salle_classe"], love: { Akane: 5 }, chemin: true },
   camera_midori:  { image: "objet_3",  lieux: ["stand_crepes", "stand_quiz", "stand_boisson", "coin_calme"], love: { Midori: 5 }, chemin: true },
-  bento_haru:     { image: "objet_4",  lieux: ["cour", "self", "classroom"], love: { Haru: 5 }, chemin: true },
-  cle_ancienne:   { image: "objet_5",  lieux: ["toit", "cdi", "couloir"], flag: ["cle_trouvee", "piste_yurei_1"], chemin: true },
-  cassette_audio: { image: "objet_6",  lieux: ["salle_musique", "cdi", "couloir"], flag: ["cassette_trouvee", "piste_yurei_2"], chemin: true },
+  bento_haru:     { image: "objet_4",  lieux: ["lycee_cour_matin", "lycee_cafeteria", "lycee_salle_classe"], love: { Haru: 5 }, chemin: true },
+  cle_ancienne:   { image: "objet_5",  lieux: ["lycee_toit_soir", "lycee_bibliotheque", "lycee_couloir"], flag: ["cle_trouvee", "piste_yurei_1"], chemin: true },
+  cassette_audio: { image: "objet_6",  lieux: ["lycee_salle_musique", "lycee_bibliotheque", "lycee_couloir"], flag: ["cassette_trouvee", "piste_yurei_2"], chemin: true },
   plan_festival:  { image: "objet_7",  lieux: ["stand_crepes", "stand_quiz", "stand_photo", "coin_calme"], flag: "plan_trouve", chemin: true },
-  lettres_ruban:  { image: "objet_8",  lieux: ["cdi", "classroom", "toit"], flag: ["lettres_trouvees", "piste_yurei_1"], chemin: true },
-  carnet_noir:    { image: "objet_9",  lieux: ["cdi", "toit", "couloir"], flag: ["carnet_noir_trouve", "piste_yurei_1"], chemin: true },
-  partition_ren:  { image: "objet_10", lieux: ["salle_musique", "parc_cerisier", "coffee"], flag: "partition_trouvee", chemin: true },
+  lettres_ruban:  { image: "objet_8",  lieux: ["lycee_bibliotheque", "lycee_salle_classe", "lycee_toit_soir"], flag: ["lettres_trouvees", "piste_yurei_1"], chemin: true },
+  carnet_noir:    { image: "objet_9",  lieux: ["lycee_bibliotheque", "lycee_toit_soir", "lycee_couloir"], flag: ["carnet_noir_trouve", "piste_yurei_1"], chemin: true },
+  partition_ren:  { image: "objet_10", lieux: ["lycee_salle_musique", "parc_cerisier", "coffee"], flag: "partition_trouvee", chemin: true },
   montre_gousset: { image: "objet_11", lieux: ["observatoire", "belvedere_vallee", "sanctuaire_torii"], flag: ["montre_trouvee", "piste_yurei_2"], chemin: true },
   omamori_rouge:  { image: "objet_12", lieux: ["sanctuaire_torii", "sentier_lanterne", "passerelle_bois"], flag: ["omamori_trouve", "piste_yurei_2"], chemin: true },
   lampe_torche:   { image: "objet_13", lieux: ["entree_parc", "maison_hantee", "sentier_lanterne"], flag: "lampe_trouvee", chemin: true },
-  badge_yuna:     { image: "objet_14", lieux: ["couloir", "cdi", "classroom"], flag: ["badge_yuna_trouve", "piste_yurei_2"], chemin: true },
+  badge_yuna:     { image: "objet_14", lieux: ["lycee_couloir", "lycee_bibliotheque", "lycee_salle_classe"], flag: ["badge_yuna_trouve", "piste_yurei_2"], chemin: true },
   polaroid_obs:   { image: "objet_15", lieux: ["observatoire", "banc_cerisier", "parc_lanterne"], flag: ["polaroid_trouve", "piste_yurei_3"], chemin: true },
   collier_lune:   { image: "objet_16", lieux: ["observatoire", "pont_riviere", "parc_lanterne"], flag: ["collier_trouve", "piste_yurei_3"], chemin: true }
 };
