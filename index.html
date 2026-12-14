@@ -1643,6 +1643,7 @@ function construireLP() {
   const el = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
   poser($("#lp-img"), 0, 0, P.w, P.h);
   const T = P.cercle.d / SELFIE.d;
+  const HEART_SCALE = 1.45;
   LP_PERSOS.forEach((nom, r) => {
     const dy = r * P.pas;
     const im = el("img", "lp-selfie"); im.alt = ""; im.draggable = false;
@@ -1653,7 +1654,10 @@ function construireLP() {
     const f = poser(el("div", "lp-fill"), P.jauge[0], P.jauge[1] + dy + 1, P.jauge[2] - 1, P.jauge[3] - 2);
     const hc = el("img", "lp-heart"); hc.alt = ""; hc.draggable = false;
     hc.src = srcImg(urlOv("heart"));
-    poser(hc, P.coeur[0], P.coeur[1] + dy, P.coeur[2], P.coeur[3]);
+    const hw = P.coeur[2] * HEART_SCALE, hh = P.coeur[3] * HEART_SCALE;
+    const hx = P.coeur[0] - (hw - P.coeur[2]) / 2;
+    const hy = P.coeur[1] + dy - (hh - P.coeur[3]) / 2;
+    poser(hc, hx, hy, hw, hh);
     const sc = poser(el("div", "lp-score"), P.score[0], P.score[1] + dy, P.score[2], P.score[3]);
     LP_LIGNES.push({ nom, im, f, hc, sc, max: (P.jauge[2] - 1) * k, fs: P.score[3] * 0.55 * k });
   });
