@@ -320,12 +320,13 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 }
 .map-pin-selfie {
   position: absolute;
-  width: 9.2cqw; height: 9.2cqw;
-  top: 1.6cqw;
+  width: 9.6cqw; height: 9.6cqw;
+  top: 2.2cqw;
   border-radius: 50%;
   object-fit: cover;
   border: .55cqw solid #fff;
   background: #2d1f5e;
+  z-index: 2;
   pointer-events: none;
 }
 .map-pin-badge {
@@ -1495,7 +1496,13 @@ async function ouvrirMap() {
   await Promise.all([
     img(mapUrl),
     img(hereUrl),
-    ...pinsEntries.map(([zid]) => img(urlLieu(zid)))
+    ...pinsEntries.map(([zid, pin]) => {
+      const talker = persoSurZone(zid, pin);
+      return Promise.all([
+        img(urlLieu(zid)),
+        talker && aSelfie(talker) ? img(urlSelfie(talker)) : Promise.resolve()
+      ]);
+    })
   ]);
 
   $("#map-titre").textContent = LIBRE.titre || carte.titre || ("Chapitre " + chap);
