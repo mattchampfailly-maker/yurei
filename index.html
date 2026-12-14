@@ -1531,19 +1531,23 @@ function fermerPseudo() {
 $("#pseudobox").addEventListener("submit", e => {
   e.preventDefault();
   const val = $("#pseudo-input").value.trim();
+  fermerPseudo();
   if (val) {
     PSEUDO = val;
     ecrire(CLE_PSEUDO, PSEUDO);
     if (val.toLowerCase() === "admin") {
-      activerModeAdmin();
-      msg("Mode ADMIN activé : chapitres, fins et galerie débloqués !");
+      try {
+        activerModeAdmin();
+        msg("Mode ADMIN activé !");
+      } catch (err) {
+        alert("Erreur admin : " + err.message);
+      }
     } else {
       msg("Pseudo enregistré : " + PSEUDO);
     }
     if ($("#sub").classList.contains("on") && $("#subtitre").textContent === "PLUS") ouvrirSub("plus");
     if ($("#jeu").classList.contains("on") && fluxActif()[indexActif()]) afficher();
   }
-  fermerPseudo();
 });
 $("#pseudo-cancel").addEventListener("click", fermerPseudo);
 
