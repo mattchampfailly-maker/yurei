@@ -99,6 +99,16 @@ const CONFIG = {
         honteux: "persos/ren_honteux.webp",
         colere: "persos/ren_colere.webp"
       }
+    },
+    "Aoi (Yurei)": {
+      nom: "Aoi (Yurei)",
+      couleur: "#e879f9",
+      role: "L'esprit du palier de l'escalier Est",
+      sprites: {
+        neutre: "persos/shiori_neutre.webp",
+        content: "persos/shiori_content.webp",
+        triste: "persos/shiori_triste.webp"
+      }
     }
   },
 
@@ -192,11 +202,108 @@ const CONFIG = {
   },
 
   routes: {
-    route_enqueteur: { nom: "Détective de l'Ombre", desc: "Tu traques chaque indice sur Yurei et les secrets du lycée." },
-    route_pilier: { nom: "Pilier du Groupe", desc: "Tu soudes la bande et privilégies la confiance et les liens." },
-    route_double: { nom: "Agent Double", desc: "Tu gardes tes cartes cachées et joues sur plusieurs tableaux." },
-    route_solitaire: { nom: "Loup Solitaire", desc: "Tu observes dans l'ombre, en décalage avec le reste du groupe." },
-    route_chaos: { nom: "Meneur de Crise", desc: "Tu navigues au cœur des scandales et des retournements." }
+    route_enqueteur: {
+      nom: "Détective de l'Ombre",
+      desc: "Tu traques chaque indice sur Yurei et les secrets du lycée.",
+      fichierFins: "chapters/fins_enqueteur.json",
+      fins: ["fin_01","fin_02","fin_03","fin_04","fin_05","fin_06","fin_07","fin_08","fin_09","fin_10","fin_11","fin_12","fin_13"]
+    },
+    route_pilier: {
+      nom: "Pilier du Groupe",
+      desc: "Tu soudes la bande et privilégies la confiance et les liens.",
+      fichierFins: "chapters/fins_pilier.json",
+      fins: ["fin_14","fin_15","fin_16","fin_17","fin_18","fin_19","fin_20","fin_21","fin_22","fin_23","fin_24","fin_25","fin_26"]
+    },
+    route_double: {
+      nom: "Agent Double",
+      desc: "Tu gardes tes cartes cachées et joues sur plusieurs tableaux.",
+      fichierFins: "chapters/fins_double.json",
+      fins: ["fin_27","fin_28","fin_29","fin_30","fin_31","fin_32","fin_33","fin_34","fin_35","fin_36","fin_37","fin_38","fin_39"]
+    },
+    route_solitaire: {
+      nom: "Loup Solitaire",
+      desc: "Tu observes dans l'ombre, en décalage avec le reste du groupe.",
+      fichierFins: "chapters/fins_solitaire.json",
+      fins: ["fin_40","fin_41","fin_42","fin_43","fin_44","fin_45","fin_46","fin_47","fin_48","fin_49","fin_50","fin_51","fin_52"]
+    },
+    route_chaos: {
+      nom: "Meneur de Crise",
+      desc: "Tu navigues au cœur des scandales et des retournements.",
+      fichierFins: "chapters/fins_chaos.json",
+      fins: ["fin_53","fin_54","fin_55","fin_56","fin_57","fin_58","fin_59","fin_60","fin_61","fin_62","fin_63","fin_64","fin_65"]
+    }
+  },
+
+  fins: {
+    fin_01: { num: 1, route: "route_enqueteur", titre: "L'Enquêteur & Le Cœur Ouvert", secret: false },
+    fin_02: { num: 2, route: "route_enqueteur", titre: "Le Secret des Étoiles", secret: false },
+    fin_03: { num: 3, route: "route_enqueteur", titre: "Les Archivistes de la 2-B", secret: false },
+    fin_04: { num: 4, route: "route_enqueteur", titre: "La Vérité Divisée", secret: false },
+    fin_05: { num: 5, route: "route_enqueteur", titre: "L'Innocent Sacrifié", secret: false },
+    fin_06: { num: 6, route: "route_enqueteur", titre: "L'Alliance Tokyo-2B", secret: false },
+    fin_07: { num: 7, route: "route_enqueteur", titre: "Le Maître des Dossiers", secret: false },
+    fin_08: { num: 8, route: "route_enqueteur", titre: "Le Duel des Stratèges", secret: false },
+    fin_09: { num: 9, route: "route_enqueteur", titre: "La Réhabilitation d'Aoi", secret: false },
+    fin_10: { num: 10, route: "route_enqueteur", titre: "Le Gardien du Silence", secret: false },
+    fin_11: { num: 11, route: "route_enqueteur", titre: "L'Héritier du Ruban Rouge", secret: false },
+    fin_12: { num: 12, route: "route_enqueteur", titre: "Le Dernier Indice", secret: false },
+    fin_13: { num: 13, route: "route_enqueteur", titre: "L'Écho de Yurei", secret: true },
+
+    fin_14: { num: 14, route: "route_pilier", titre: "La Bande & L'Amour au Grand Jour", secret: false },
+    fin_15: { num: 15, route: "route_pilier", titre: "Le Refuge Sous les Cerisiers", secret: false },
+    fin_16: { num: 16, route: "route_pilier", titre: "Le Serment de la 2-B", secret: false },
+    fin_17: { num: 17, route: "route_pilier", titre: "Le Pont Entre Deux Camps", secret: false },
+    fin_18: { num: 18, route: "route_pilier", titre: "Le Bouclier de la Classe", secret: false },
+    fin_19: { num: 19, route: "route_pilier", titre: "Sept autour de la Table", secret: false },
+    fin_20: { num: 20, route: "route_pilier", titre: "Le Pacte Protecteur", secret: false },
+    fin_21: { num: 21, route: "route_pilier", titre: "Match Retour avec Ren", secret: false },
+    fin_22: { num: 22, route: "route_pilier", titre: "La Mélodie d'Aoi", secret: false },
+    fin_23: { num: 23, route: "route_pilier", titre: "Une Légende Bienveillante", secret: false },
+    fin_24: { num: 24, route: "route_pilier", titre: "La Sentinelle du Toit", secret: false },
+    fin_25: { num: 25, route: "route_pilier", titre: "Le Souvenir Retrouvé", secret: false },
+    fin_26: { num: 26, route: "route_pilier", titre: "La Bénédiction de la Pleine Lune", secret: true },
+
+    fin_27: { num: 27, route: "route_double", titre: "L'Amour au-dessus de l'Échiquier", secret: false },
+    fin_28: { num: 28, route: "route_double", titre: "Complices dans l'Ombre", secret: false },
+    fin_29: { num: 29, route: "route_double", titre: "Le Pacte des Conspirateurs", secret: false },
+    fin_30: { num: 30, route: "route_double", titre: "L'Arbitre des Deux Clans", secret: false },
+    fin_31: { num: 31, route: "route_double", titre: "Le Faux Coupable", secret: false },
+    fin_32: { num: 32, route: "route_double", titre: "La Trêve de Tokyo", secret: false },
+    fin_33: { num: 33, route: "route_double", titre: "Les Rois de l'Échiquier", secret: false },
+    fin_34: { num: 34, route: "route_double", titre: "Guerre Froide avec Ren", secret: false },
+    fin_35: { num: 35, route: "route_double", titre: "La Vérité Monnayée", secret: false },
+    fin_36: { num: 36, route: "route_double", titre: "L'Ombre Qui Chuchote", secret: false },
+    fin_37: { num: 37, route: "route_double", titre: "Le Masque de Yurei", secret: false },
+    fin_38: { num: 38, route: "route_double", titre: "Le Double Fond", secret: false },
+    fin_39: { num: 39, route: "route_double", titre: "Le Pacte avec le Fantôme", secret: true },
+
+    fin_40: { num: 40, route: "route_solitaire", titre: "Seul Contre Tous, Sauf Toi", secret: false },
+    fin_41: { num: 41, route: "route_solitaire", titre: "Le Sanctuaire Caché", secret: false },
+    fin_42: { num: 42, route: "route_solitaire", titre: "Libre Comme le Vent", secret: false },
+    fin_43: { num: 43, route: "route_solitaire", titre: "L'Observateur Neutre", secret: false },
+    fin_44: { num: 44, route: "route_solitaire", titre: "Le Départ Silencieux", secret: false },
+    fin_45: { num: 45, route: "route_solitaire", titre: "La Paix Sans Chaînes", secret: false },
+    fin_46: { num: 46, route: "route_solitaire", titre: "L'Accord de Non-Ingérence", secret: false },
+    fin_47: { num: 47, route: "route_solitaire", titre: "Respect Entre Solitaires", secret: false },
+    fin_48: { num: 48, route: "route_solitaire", titre: "La Justice Sans Gloire", secret: false },
+    fin_49: { num: 49, route: "route_solitaire", titre: "Le Passant Silencieux", secret: false },
+    fin_50: { num: 50, route: "route_solitaire", titre: "Le Veilleur Solitaire", secret: false },
+    fin_51: { num: 51, route: "route_solitaire", titre: "La Paix Retrouvée", secret: false },
+    fin_52: { num: 52, route: "route_solitaire", titre: "Dialogue sous les Étoiles", secret: true },
+
+    fin_53: { num: 53, route: "route_chaos", titre: "Le Chaos & La Passion", secret: false },
+    fin_54: { num: 54, route: "route_chaos", titre: "Complices du Scandale", secret: false },
+    fin_55: { num: 55, route: "route_chaos", titre: "Les Rois de la Fête", secret: false },
+    fin_56: { num: 56, route: "route_chaos", titre: "La Cour en Ébullition", secret: false },
+    fin_57: { num: 57, route: "route_chaos", titre: "L'Enfant Terrible", secret: false },
+    fin_58: { num: 58, route: "route_chaos", titre: "La Réconciliation Explosive", secret: false },
+    fin_59: { num: 59, route: "route_chaos", titre: "L'Usine à Rumeurs", secret: false },
+    fin_60: { num: 60, route: "route_chaos", titre: "Le Choc des Titans", secret: false },
+    fin_61: { num: 61, route: "route_chaos", titre: "Le Coup de Théâtre", secret: false },
+    fin_62: { num: 62, route: "route_chaos", titre: "Le Mythe Amplifié", secret: false },
+    fin_63: { num: 63, route: "route_chaos", titre: "Le Fantôme Farceur", secret: false },
+    fin_64: { num: 64, route: "route_chaos", titre: "Jusqu'au Bout de la Nuit", secret: false },
+    fin_65: { num: 65, route: "route_chaos", titre: "Le Sourire de Yurei", secret: true }
   },
 
   musiques: {
