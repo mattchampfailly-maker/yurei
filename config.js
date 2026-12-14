@@ -18,24 +18,7 @@ const LIEUX = {
   cour:      { pill: [27.35, 3.9, 45.31, 2.93],  tab: [11.97, 74.11, 35.8, 2.6],   panel: [6.22, 77.3, 87.56, 9.48],  gear: [91.08, 5.31] },
   couloir:   { pill: [26.41, 5.15, 47.18, 2.98], tab: [13.03, 75.62, 34.51, 2.87], panel: [6.22, 79.04, 87.56, 9.43], gear: [90.96, 6.66] }
 };
-const QUETES = {
-  sac_shiori:     { image: "objet_1",  nom: "Sac noir de Shiori",      lieux: ["cour", "self", "toit", "classroom", "portail"], pa: 10, flag: "sac_shiori_trouve",     message: "Tu as retrouvé le sac de Shiori ! (+10 PA)" },
-  fiches_akane:   { image: "objet_2",  nom: "Classeur d'Akane",        lieux: ["cour", "self", "cdi", "classroom"],             pa: 10, flag: "fiches_akane_trouvees", message: "Tu as retrouvé le classeur d'Akane ! (+10 PA)" },
-  camera_midori:  { image: "objet_3",  nom: "Appareil de Midori",      lieux: ["stand_crepes", "stand_quiz", "stand_boisson", "coin_calme"], pa: 10, flag: "camera_midori_trouvee", message: "Tu as retrouvé l'appareil de Midori ! (+10 PA)" },
-  bento_haru:     { image: "objet_4",  nom: "Bento d'Haru",            lieux: ["cour", "self", "classroom"],                    pa: 10, flag: "bento_haru_trouve",     message: "Tu as retrouvé le bento d'Haru ! (+10 PA)" },
-  cle_ancienne:   { image: "objet_5",  nom: "Clé ancienne",            lieux: ["toit", "cdi", "couloir"],                       pa: 10, flag: "cle_trouvee",           message: "Tu as trouvé une vieille clé dorée ! (+10 PA)" },
-  cassette_audio: { image: "objet_6",  nom: "Cassette « RUMEURS »",    lieux: ["salle_musique", "cdi", "couloir"],              pa: 10, flag: "cassette_trouvee",      message: "Tu as trouvé une cassette marquée RUMEURS ! (+10 PA)" },
-  plan_festival:  { image: "objet_7",  nom: "Plan annoté du festival", lieux: ["stand_crepes", "stand_quiz", "stand_photo", "coin_calme"], pa: 10, flag: "plan_trouve", message: "Tu as trouvé un plan annoté du festival ! (+10 PA)" },
-  lettres_ruban:  { image: "objet_8",  nom: "Liasse de lettres",       lieux: ["cdi", "classroom", "toit"],                     pa: 10, flag: "lettres_trouvees",      message: "Tu as trouvé une liasse de lettres nouées ! (+10 PA)" },
-  carnet_noir:    { image: "objet_9",  nom: "Vieux carnet noir",       lieux: ["cdi", "toit", "couloir"],                       pa: 10, flag: "carnet_noir_trouve",    message: "Tu as trouvé un vieux carnet en cuir ! (+10 PA)" },
-  partition_ren:  { image: "objet_10", nom: "Partition de Ren",        lieux: ["salle_musique", "parc_cerisier", "coffee"],     pa: 10, flag: "partition_trouvee",     message: "Tu as retrouvé la partition de Ren ! (+10 PA)" },
-  montre_gousset: { image: "objet_11", nom: "Montre à gousset",        lieux: ["observatoire", "belvedere_vallee", "sanctuaire_torii"], pa: 10, flag: "montre_trouvee", message: "Tu as trouvé une montre à gousset arrêtée ! (+10 PA)" },
-  omamori_rouge:  { image: "objet_12", nom: "Omamori rouge",           lieux: ["sanctuaire_torii", "sentier_lanterne", "passerelle_bois"], pa: 10, flag: "omamori_trouve", message: "Tu as trouvé un talisman rouge ! (+10 PA)" },
-  lampe_torche:   { image: "objet_13", nom: "Lampe torche",            lieux: ["entree_parc", "maison_hantee", "sentier_lanterne"], pa: 10, flag: "lampe_trouvee",      message: "Tu as trouvé une lampe torche ! (+10 PA)" },
-  badge_yuna:     { image: "objet_14", nom: "Badge d'élève",           lieux: ["couloir", "cdi", "classroom"],                  pa: 10, flag: "badge_yuna_trouve",     message: "Tu as trouvé un badge étudiant oublié ! (+10 PA)" },
-  polaroid_obs:   { image: "objet_15", nom: "Polaroid de l'Observatoire", lieux: ["observatoire", "banc_cerisier", "parc_lanterne"], pa: 10, flag: "polaroid_trouve", message: "Tu as trouvé un vieux Polaroid de l'Observatoire ! (+10 PA)" },
-  collier_lune:   { image: "objet_16", nom: "Collier lune et étoile",  lieux: ["observatoire", "pont_riviere", "parc_lanterne"], pa: 10, flag: "collier_trouve",       message: "Tu as trouvé un collier lune et étoile ! (+10 PA)" }
-};
+
 const CARTES = {
   1: {
     image: "maps/ch1.webp",
@@ -117,6 +100,40 @@ const CARTES = {
       observatoire:  { x: 77, y: 22, label: "Observatoire", perso: "Yuna" }
     }
   }
+};
+
+// Flags qui déclenchent l'affichage "Chemin choisi" lorsqu'ils sont activés
+const FLAGS_CHEMIN = [
+  "camp_rina", "camp_akane", "camp_uni",
+  "piste_yurei_1", "piste_yurei_2", "piste_yurei_3",
+  "carnet_lu", "carnet_rendu", "carnet_laisse",
+  "film_acc", "film_ref", "secret_banc",
+  "sac_shiori_trouve", "fiches_akane_trouvees",
+  "camera_midori_trouvee", "bento_haru_trouve",
+  "cle_trouvee", "cassette_trouvee", "plan_trouve",
+  "lettres_trouvees", "carnet_noir_trouve", "partition_trouvee",
+  "montre_trouvee", "omamori_trouve", "lampe_trouvee",
+  "badge_yuna_trouve", "polaroid_trouve", "collier_trouve"
+];
+
+// Objets de quête flottants (image dans place/overlay/objet_N.webp)
+const QUETES = {
+  sac_shiori:     { image: "objet_1",  lieux: ["cour", "self", "toit", "classroom", "portail"], flag: "sac_shiori_trouve", love: { Shiori: 5 }, chemin: true },
+  fiches_akane:   { image: "objet_2",  lieux: ["cour", "self", "cdi", "classroom"], love: { Akane: 5 }, chemin: true },
+  camera_midori:  { image: "objet_3",  lieux: ["stand_crepes", "stand_quiz", "stand_boisson", "coin_calme"], love: { Midori: 5 }, chemin: true },
+  bento_haru:     { image: "objet_4",  lieux: ["cour", "self", "classroom"], love: { Haru: 5 }, chemin: true },
+  cle_ancienne:   { image: "objet_5",  lieux: ["toit", "cdi", "couloir"], flag: ["cle_trouvee", "piste_yurei_1"], chemin: true },
+  cassette_audio: { image: "objet_6",  lieux: ["salle_musique", "cdi", "couloir"], flag: ["cassette_trouvee", "piste_yurei_2"], chemin: true },
+  plan_festival:  { image: "objet_7",  lieux: ["stand_crepes", "stand_quiz", "stand_photo", "coin_calme"], flag: "plan_trouve", chemin: true },
+  lettres_ruban:  { image: "objet_8",  lieux: ["cdi", "classroom", "toit"], flag: ["lettres_trouvees", "piste_yurei_1"], chemin: true },
+  carnet_noir:    { image: "objet_9",  lieux: ["cdi", "toit", "couloir"], flag: ["carnet_noir_trouve", "piste_yurei_1"], chemin: true },
+  partition_ren:  { image: "objet_10", lieux: ["salle_musique", "parc_cerisier", "coffee"], flag: "partition_trouvee", chemin: true },
+  montre_gousset: { image: "objet_11", lieux: ["observatoire", "belvedere_vallee", "sanctuaire_torii"], flag: ["montre_trouvee", "piste_yurei_2"], chemin: true },
+  omamori_rouge:  { image: "objet_12", lieux: ["sanctuaire_torii", "sentier_lanterne", "passerelle_bois"], flag: ["omamori_trouve", "piste_yurei_2"], chemin: true },
+  lampe_torche:   { image: "objet_13", lieux: ["entree_parc", "maison_hantee", "sentier_lanterne"], flag: "lampe_trouvee", chemin: true },
+  badge_yuna:     { image: "objet_14", lieux: ["couloir", "cdi", "classroom"], flag: ["badge_yuna_trouve", "piste_yurei_2"], chemin: true },
+  polaroid_obs:   { image: "objet_15", lieux: ["observatoire", "banc_cerisier", "parc_lanterne"], flag: ["polaroid_trouve", "piste_yurei_3"], chemin: true },
+  collier_lune:   { image: "objet_16", lieux: ["observatoire", "pont_riviere", "parc_lanterne"], flag: ["collier_trouve", "piste_yurei_3"], chemin: true }
 };
 
 const PERSOS = {
