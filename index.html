@@ -92,6 +92,30 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #btn-set, #btn-son { border-radius: 50%; }
 #btn-love { border-radius: 99px; }
 
+/* Objet de quête flottant sur le décor */
+#objet-quete {
+  left: 34%; top: 44%;
+  width: 22cqw; height: 22cqw;
+  background: transparent; border: 0; padding: 0;
+  display: none; justify-content: center; align-items: center;
+  z-index: 5; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 225, 130, .9));
+  animation: flotterRond 3.2s ease-in-out infinite;
+}
+#objet-quete.on { display: flex; }
+#objet-quete img {
+  width: 100%; height: 100%; object-fit: contain;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+@keyframes flotterRond {
+  0%   { transform: translate(0, 0) rotate(-4deg) scale(1); }
+  25%  { transform: translate(3.5cqw, -2.5cqw) rotate(3deg) scale(1.05); }
+  50%  { transform: translate(0, -4.5cqw) rotate(5deg) scale(1); }
+  75%  { transform: translate(-3.5cqw, -2cqw) rotate(-2deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(-4deg) scale(1); }
+}
+
 /* Panneau Love Points */
 #lp { inset: 0; display: none; background: rgba(0,0,0,.55); z-index: 10; }
 #lp.on { display: block; }
@@ -101,7 +125,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 .lp-score { color: #b23a6e; }
 .lp-fill { border-radius: 0 99px 99px 0; background: linear-gradient(#ff9cc2, #ff5c94); opacity: .9; width: 0; transition: width .6s; pointer-events: none; }
 .lp-heart { object-fit: contain; opacity: 0; transition: opacity .4s; z-index: 2; pointer-events: none; }
-#choix { left: 10%; width: 80%; top: 36%; display: none; flex-direction: column; gap: 2.4cqw; }
+#choix { left: 10%; width: 80%; top: 36%; display: none; flex-direction: column; gap: 2.4cqw; z-index: 7; }
 #choix button { padding: 2.4cqw 3cqw; font-size: 3.6cqw; color: #2d1f5e; background: rgba(238,232,255,.96); border: .5cqw solid #7b5ec9; border-radius: 99px; cursor: pointer; }
 #choix button:active { background: #cfc3ff; }
 #choix button.locked { opacity: .55; cursor: default; background: rgba(210,210,220,.92); border-color: #999; }
@@ -116,7 +140,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #delta.go { animation: delta 1.8s ease-out; }
 @keyframes delta { 0% { opacity: 0; transform: translateY(1.5cqw); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3cqw); } }
 
-#message { position: fixed; left: 50%; bottom: 3%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.8); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 35; }
+#message { position: fixed; left: 50%; bottom: 3%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.86); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 35; text-align: center; max-width: 90vw; }
 #message.visible { opacity: 1; }
 
 /* ---------- Plus, Chapitres, Gallery ---------- */
@@ -177,7 +201,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #pseudo-cancel { background: rgba(220, 212, 242, .9); color: #4b3a99; border: 2px solid #9b7fe0; }
 #pseudo-ok { background: #9b7fe0; color: #fff; border: 2px solid #7b5ec9; }
 
-/* ---------- Carte interactive (visible uniquement en créneau libre) ---------- */
+/* ---------- Carte interactive (visible uniquement en phase d'exploration libre) ---------- */
 #btn-map {
   left: 4cqw;
   width: 15cqw;
@@ -212,7 +236,8 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 #scene.map-open #btn-love,
 #scene.map-open #btn-map,
 #scene.map-open #spritebox,
-#scene.map-open #choix {
+#scene.map-open #choix,
+#scene.map-open #objet-quete {
   visibility: hidden;
   pointer-events: none;
 }
@@ -278,7 +303,10 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   cursor: pointer; z-index: 3;
   -webkit-tap-highlight-color: transparent;
 }
-.map-pin.visite { opacity: .6; }
+.map-pin.nouveau .map-pin-badge {
+  background: #fff4c8;
+  border-color: #e6a800;
+}
 .map-pin-visual {
   position: relative;
   width: 16cqw; height: 16cqw;
@@ -316,6 +344,9 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   border-color: #fff;
 }
 
+.map-bottom {
+  width: 100%; display: flex; flex-direction: column; gap: 1.6cqw; align-items: center;
+}
 #map-hint {
   width: 100%;
   padding: 1.4cqw 2.8cqw;
@@ -323,9 +354,23 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   background: rgba(28, 20, 48, .92);
   border: .4cqw solid rgba(185, 160, 245, .55);
   color: #efe8ff;
-  font-size: 3cqw;
+  font-size: 2.9cqw;
   text-align: center;
 }
+#map-suite {
+  display: none;
+  width: 82%;
+  padding: 2cqw 3cqw;
+  border-radius: 99px;
+  border: .5cqw solid #fff;
+  background: linear-gradient(135deg, #9b7fe0, #7a0030);
+  color: #fff;
+  font-size: 3.3cqw;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5);
+}
+#map-suite.on { display: block; }
 </style>
 </head>
 <body>
@@ -375,6 +420,9 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   <div id="jeu">
     <div id="scene">
       <img id="bg" alt="" draggable="false">
+      <button id="objet-quete" type="button" aria-label="Objet trouvé">
+        <img id="objet-quete-img" alt="" draggable="false">
+      </button>
       <div id="love"><div id="lrot"><div id="lfill"></div><div id="lname"></div></div></div>
       <div id="delta"></div>
       <div id="spritebox"><img id="sprite" alt="" draggable="false"></div>
@@ -406,7 +454,10 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
             <img id="map-img" alt="" draggable="false">
           </div>
         </div>
-        <div id="map-hint">Sélectionne un lieu pour te déplacer</div>
+        <div class="map-bottom">
+          <div id="map-hint">Sélectionne un lieu pour te déplacer</div>
+          <button id="map-suite" type="button">Passer à la suite</button>
+        </div>
       </div>
     </div>
   </div>
@@ -522,12 +573,12 @@ function majSon() {
 
 let chap = 1, i = 0, lignes = [], choix = null, selSet = null, timerMsg, token = 0, occupe = false, snap = null;
 let LOVE = {}, FLAGS = {}, ETAT = {}, FOCUS = null;
-let LIBRE = null, SUB_SCENE = null;
+let LIBRE = null, SUB_SCENE = null, QUETE_ACTIVE = null;
 const bag = {}, dernier = {};
 
 function reset() {
   LOVE = { "Rina": 30, "Shiori": 30, "Midori": 30, "Akane": 30, "Haru": 30 };
-  FLAGS = {}; FOCUS = null; LIBRE = null; SUB_SCENE = null;
+  FLAGS = {}; FOCUS = null; LIBRE = null; SUB_SCENE = null; QUETE_ACTIVE = null;
   ETAT = { lieu: "classroom", h: "08:00" };
 }
 reset();
@@ -537,6 +588,28 @@ function msg(t) {
   $("#message").classList.add("visible");
   clearTimeout(timerMsg);
   timerMsg = setTimeout(() => $("#message").classList.remove("visible"), 2000);
+}
+
+function notifierCheminSiActif(flagsAjoutes, cheminForce) {
+  const liste = [].concat(flagsAjoutes || []);
+  const declenche = Boolean(cheminForce) || liste.some(f => Array.isArray(FLAGS_CHEMIN) && FLAGS_CHEMIN.includes(f));
+  if (declenche) msg("Chemin choisi");
+}
+
+function appliquerLove(loveObj) {
+  if (!loveObj) return;
+  const top = topLove();
+  for (const cle in loveObj) {
+    const nom = cle === "@top" ? top : cle;
+    let gain = loveObj[cle];
+    if (FLAGS.boisson_haru && gain > 0 && nom !== "Haru") {
+      gain += 3;
+      delete FLAGS.boisson_haru;
+    }
+    LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + gain));
+    FOCUS = nom;
+    delta(nom, gain);
+  }
 }
 
 // ---------- Images : fallback webp -> png -> jpg ----------
@@ -598,14 +671,20 @@ function sprite(nom, emo) {
   return BASE + "characters/" + p.dossier + "/" + p.pre + (p.pad ? String(n).padStart(2, "0") : n) + ".webp";
 }
 
-function preparerSprites(liste) {
-  if (!Array.isArray(liste)) return;
-  liste.forEach(l => {
+function preparerBlocLignes(arr) {
+  if (!Array.isArray(arr)) return;
+  arr.forEach(l => {
     if (l.e && !l._src) l._src = sprite(l.n, l.e);
     if (l.libre && l.libre.scenes) {
-      Object.values(l.libre.scenes).forEach(sc => {
-        if (Array.isArray(sc)) preparerSprites(sc);
-        else if (sc && Array.isArray(sc.lignes)) preparerSprites(sc.lignes);
+      Object.values(l.libre.scenes).forEach(val => {
+        if (Array.isArray(val)) {
+          val.forEach(item => {
+            if (item && Array.isArray(item.lignes)) preparerBlocLignes(item.lignes);
+            else if (item && item.e && !item._src) item._src = sprite(item.n, item.e);
+          });
+        } else if (val && Array.isArray(val.lignes)) {
+          preparerBlocLignes(val.lignes);
+        }
       });
     }
   });
@@ -634,6 +713,55 @@ function avant() {
     }
   }
 }
+
+// ---------- Mini-quêtes d'objets flottants ----------
+function demarrerQuete(id) {
+  const q = QUETES[id];
+  if (!q) return;
+  const flagsVerifies = [].concat(q.flag || []);
+  if (flagsVerifies.length && flagsVerifies.every(f => FLAGS[f])) return;
+  if (QUETE_ACTIVE && QUETE_ACTIVE.id === id) return;
+  const carte = CARTES[chap] || CARTES[1];
+  const possibles = (q.lieux || Object.keys(carte.pins || {})).filter(z => z !== ETAT.lieu);
+  const pool = possibles.length ? possibles : Object.keys(carte.pins || {});
+  const lieuCible = pool[Math.floor(Math.random() * pool.length)];
+  const posX = 22 + Math.floor(Math.random() * 48);
+  const posY = 34 + Math.floor(Math.random() * 22);
+  QUETE_ACTIVE = { id, lieu: lieuCible, x: posX, y: posY };
+  img(urlOv(q.image));
+  majObjetQuete();
+}
+
+function majObjetQuete() {
+  const btn = $("#objet-quete");
+  if (!btn) return;
+  if (!QUETE_ACTIVE) { btn.classList.remove("on"); return; }
+  const q = QUETES[QUETE_ACTIVE.id];
+  if (!q || normLieu(ETAT.lieu) !== normLieu(QUETE_ACTIVE.lieu)) {
+    btn.classList.remove("on");
+    return;
+  }
+  btn.style.left = QUETE_ACTIVE.x + "%";
+  btn.style.top = QUETE_ACTIVE.y + "%";
+  $("#objet-quete-img").src = srcImg(urlOv(q.image));
+  btn.classList.add("on");
+}
+
+$("#objet-quete").addEventListener("click", e => {
+  e.stopPropagation();
+  if (!QUETE_ACTIVE) return;
+  const q = QUETES[QUETE_ACTIVE.id];
+  QUETE_ACTIVE = null;
+  majObjetQuete();
+  if (q) {
+    const ajoutes = [].concat(q.flag || []);
+    ajoutes.forEach(f => { FLAGS[f] = true; });
+    if (q.clear) [].concat(q.clear).forEach(f => { delete FLAGS[f]; });
+    if (q.love) appliquerLove(q.love);
+    notifierCheminSiActif(ajoutes, q.chemin);
+  }
+  sauver();
+});
 
 // ---------- Affichage ----------
 function cropBg(el, n) {
@@ -664,26 +792,17 @@ function majBtnMap() {
 }
 
 function appliquerEffetsLigne(l, idx) {
-  if (l._fait === idx) return;
-  l._fait = idx;
+  const cleFait = SUB_SCENE ? (SUB_SCENE.uid + "_" + idx) : ("main_" + idx);
+  if (l._fait === cleFait) return;
+  l._fait = cleFait;
   if (l.clear) [].concat(l.clear).forEach(f => { delete FLAGS[f]; });
-  if (l.set) [].concat(l.set).forEach(f => { FLAGS[f] = true; });
+  const ajoutes = [].concat(l.set || []);
+  ajoutes.forEach(f => { FLAGS[f] = true; });
+  if (l.quete) demarrerQuete(l.quete);
   const lz = lieuLigne(l);
   if (lz === "stand_haru" || lz === "stand_boisson") FLAGS.boisson_haru = true;
-  if (l.love) {
-    const top = topLove();
-    for (const cle in l.love) {
-      const nom = cle === "@top" ? top : cle;
-      let gain = l.love[cle];
-      if (FLAGS.boisson_haru && gain > 0 && nom !== "Haru") {
-        gain += 3;
-        delete FLAGS.boisson_haru;
-        msg("Boisson fraîche d'Haru offerte : +3 Love Points !");
-      }
-      LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + gain));
-      FOCUS = nom; delta(nom, gain);
-    }
-  }
+  if (l.love) appliquerLove(l.love);
+  notifierCheminSiActif(ajoutes, l.chemin);
 }
 
 async function afficher() {
@@ -702,15 +821,18 @@ async function afficher() {
     }
   }
 
-  // Entrée dans un créneau d'exploration libre
+  // Entrée dans un hub d'exploration libre
   if (l.libre && !SUB_SCENE) {
     if (!LIBRE || LIBRE.ligneIndex !== i) {
       LIBRE = {
         ligneIndex: i,
-        restant: l.libre.visites || 2,
         visites: [],
+        tours: 0,
         titre: l.libre.titre || null,
         hint: l.libre.hint || null,
+        fin: l.libre.fin || null,
+        minVisites: l.libre.minVisites || 0,
+        optionnel: Boolean(l.libre.optionnel),
         persos: l.libre.persos || {},
         scenes: l.libre.scenes || {},
         vides: l.libre.vides || {}
@@ -767,6 +889,7 @@ async function afficher() {
 
   majLove();
   majBtnMap();
+  majObjetQuete();
   occupe = false;
   avant();
 
@@ -809,18 +932,23 @@ function texteLigne(l) {
   return Object.values(l.t)[0];
 }
 
+function cloreHubLibre() {
+  LIBRE = null;
+  SUB_SCENE = null;
+  majBtnMap();
+  suivant();
+}
+
 function terminerSubScene() {
   SUB_SCENE = null;
-  if (LIBRE && LIBRE.restant <= 0) {
-    LIBRE = null;
-    majBtnMap();
-    suivant();
-  } else {
-    majBtnMap();
-    afficher();
-    sauver();
-    ouvrirMap();
+  if (LIBRE && LIBRE.fin && condOk(LIBRE.fin)) {
+    cloreHubLibre();
+    return;
   }
+  majBtnMap();
+  afficher();
+  sauver();
+  if (LIBRE) ouvrirMap();
 }
 
 function suivant() {
@@ -847,7 +975,7 @@ function charger(n, cb) {
   if (CH[n]) return cb(true);
   fetch("chapters/ch" + n + ".json")
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { preparerSprites(d.lignes); CH[n] = d.lignes; cb(true); })
+    .then(d => { preparerBlocLignes(d.lignes); CH[n] = d.lignes; cb(true); })
     .catch(() => cb(false));
 }
 
@@ -858,24 +986,31 @@ async function prechargerChapitre(n, listeLignes) {
     ...FICHIERS_OV.map(urlOv),
     urlOv(PANNEAU.f),
     ...LP_PERSOS.map(urlSelfie),
-    urlMap(carte.image)
+    urlMap(carte.image),
+    ...Object.values(QUETES).map(q => urlOv(q.image))
   ]);
 
-  const ajouterLignes = arr => {
+  const ajouterArr = arr => {
     if (!Array.isArray(arr)) return;
     arr.forEach(l => {
       const lz = lieuLigne(l);
       if (lz) urls.add(urlLieu(lz));
       if (l.libre && l.libre.scenes) {
-        Object.entries(l.libre.scenes).forEach(([zid, sc]) => {
+        Object.entries(l.libre.scenes).forEach(([zid, val]) => {
           urls.add(urlLieu(zid));
-          const sub = Array.isArray(sc) ? sc : sc?.lignes;
-          ajouterLignes(sub);
+          if (Array.isArray(val)) {
+            val.forEach(item => {
+              if (item && Array.isArray(item.lignes)) ajouterArr(item.lignes);
+              else if (item) { const lz2 = lieuLigne(item); if (lz2) urls.add(urlLieu(lz2)); }
+            });
+          } else if (val && Array.isArray(val.lignes)) {
+            ajouterArr(val.lignes);
+          }
         });
       }
     });
   };
-  ajouterLignes(listeLignes);
+  ajouterArr(listeLignes);
   Object.keys(carte.pins || {}).forEach(zid => urls.add(urlLieu(zid)));
 
   await Promise.all([
@@ -889,8 +1024,15 @@ function resetFlagsLignes(arr) {
   arr.forEach(l => {
     delete l._fait;
     if (l.libre && l.libre.scenes) {
-      Object.values(l.libre.scenes).forEach(sc => {
-        resetFlagsLignes(Array.isArray(sc) ? sc : sc?.lignes);
+      Object.values(l.libre.scenes).forEach(val => {
+        if (Array.isArray(val)) {
+          val.forEach(item => {
+            if (item && Array.isArray(item.lignes)) resetFlagsLignes(item.lignes);
+            else if (item) delete item._fait;
+          });
+        } else if (val && Array.isArray(val.lignes)) {
+          resetFlagsLignes(val.lignes);
+        }
       });
     }
   });
@@ -928,30 +1070,21 @@ function avancer() {
     ouvrirMap();
     return;
   }
-  if (!PA.depenser()) { msg("Plus de PA, attends un peu"); return; }
+  PA.depenser();
   suivant();
 }
 function appliquer(o) {
   const e = o.alt ? (o.alt.find(a => condOk(a.si)) || {}) : o;
-  if (e.love) {
-    const top = topLove();
-    for (const cle in e.love) {
-      const nom = cle === "@top" ? top : cle;
-      let gain = e.love[cle];
-      if (FLAGS.boisson_haru && gain > 0 && nom !== "Haru") {
-        gain += 3;
-        delete FLAGS.boisson_haru;
-        msg("Boisson fraîche d'Haru offerte : +3 Love Points !");
-      }
-      LOVE[nom] = Math.max(0, Math.min(100, (LOVE[nom] || 0) + gain));
-      FOCUS = nom; delta(nom, gain);
-    }
-  }
-  [].concat(e.flag || []).forEach(f => { FLAGS[f] = true; });
+  if (e.love) appliquerLove(e.love);
+  const ajoutes = [].concat(e.flag || []);
+  ajoutes.forEach(f => { FLAGS[f] = true; });
+  if (e.clear) [].concat(e.clear).forEach(f => { delete FLAGS[f]; });
+  if (e.quete) demarrerQuete(e.quete);
+  notifierCheminSiActif(ajoutes, e.chemin);
 }
 function choisir(o) {
   if (occupe || !condOk(o.si)) return;
-  if (!PA.depenser()) { msg("Plus de PA, attends un peu"); return; }
+  PA.depenser();
   appliquer(o);
   suivant();
 }
@@ -960,7 +1093,7 @@ function sauver() {
   try {
     localStorage.setItem(CLE, JSON.stringify({
       chap, i, pa: PA.exporter(), love: LOVE, flags: FLAGS, etat: ETAT, focus: FOCUS,
-      libre: LIBRE, subScene: SUB_SCENE
+      libre: LIBRE, subScene: SUB_SCENE, quete: QUETE_ACTIVE
     }));
   } catch (e) {}
 }
@@ -973,11 +1106,13 @@ function chargerSave() {
   const s = lireSave();
   if (!s) { msg("Aucune sauvegarde"); return; }
   LOVE = s.love || LOVE; FLAGS = s.flags || {}; ETAT = s.etat || ETAT; FOCUS = s.focus || null;
+  QUETE_ACTIVE = s.quete || null;
   PA.importer(s.pa);
   demarrerChap(s.chap, s.i);
 }
 function recommencerChap() {
   if (snap) { LOVE = { ...snap.love }; FLAGS = { ...snap.flags }; ETAT = { ...snap.etat }; FOCUS = snap.focus; }
+  QUETE_ACTIVE = null;
   demarrerChap(chap, 0, true);
 }
 
@@ -1254,15 +1389,44 @@ $("#btn-son").addEventListener("click", e => {
   majSon();
 });
 
-// ---------- Carte interactive (Exploration libre) ----------
+// ---------- Carte interactive (Hub d'exploration dynamique) ----------
+function resoudreSceneLieu(zoneId) {
+  if (!LIBRE || !LIBRE.scenes) return null;
+  const val = LIBRE.scenes[zoneId];
+  if (!val) return null;
+
+  if (Array.isArray(val) && val.length && Array.isArray(val[0]?.lignes)) {
+    for (let idx = 0; idx < val.length; idx++) {
+      const variante = val[idx];
+      if (!condOk(variante.si)) continue;
+      if (variante.once && FLAGS[variante.once]) continue;
+      return {
+        uid: "hub_" + LIBRE.ligneIndex + "_" + zoneId + "_" + idx,
+        perso: variante.perso || null,
+        lignes: variante.lignes,
+        nouveau: Boolean(variante.si && !FLAGS["vu_" + LIBRE.ligneIndex + "_" + zoneId + "_" + idx])
+      };
+    }
+    return null;
+  }
+
+  const arr = Array.isArray(val) ? val : val.lignes;
+  if (!Array.isArray(arr) || !arr.length) return null;
+  return {
+    uid: "hub_" + LIBRE.ligneIndex + "_" + zoneId,
+    perso: (!Array.isArray(val) && val.perso) ? val.perso : null,
+    lignes: arr,
+    nouveau: !LIBRE.visites.includes(zoneId)
+  };
+}
+
 function persoSurZone(zoneId, pin) {
   if (!LIBRE) return pin && pin.perso ? pin.perso : null;
+  const sc = resoudreSceneLieu(zoneId);
+  if (sc && sc.perso) return sc.perso;
   if (LIBRE.persos && LIBRE.persos[zoneId]) return LIBRE.persos[zoneId];
-  const sc = LIBRE.scenes && LIBRE.scenes[zoneId];
-  if (sc && !Array.isArray(sc) && sc.perso) return sc.perso;
-  const arr = Array.isArray(sc) ? sc : sc?.lignes;
-  if (Array.isArray(arr)) {
-    const hit = arr.find(l => l.n && l.n !== "{pseudo}");
+  if (sc && Array.isArray(sc.lignes)) {
+    const hit = sc.lignes.find(l => l.n && l.n !== "{pseudo}");
     if (hit) return hit.n;
   }
   return pin && pin.perso ? pin.perso : null;
@@ -1275,33 +1439,25 @@ function fermerMap() {
 
 async function allerLieu(zoneId, pin) {
   if (occupe || !LIBRE) return;
-  if (LIBRE.visites.includes(zoneId)) {
-    msg("Tu as déjà exploré ce lieu");
-    return;
-  }
-  if (!PA.depenser()) {
-    msg("Plus de PA, attends un peu");
-    return;
-  }
+  PA.depenser();
 
-  LIBRE.visites.push(zoneId);
-  LIBRE.restant--;
+  if (!LIBRE.visites.includes(zoneId)) LIBRE.visites.push(zoneId);
+  LIBRE.tours = (LIBRE.tours || 0) + 1;
   fermerMap();
 
   if (pin && pin.boisson) {
     FLAGS.boisson_haru = true;
-    msg("Haru te file une boisson fraîche !");
   }
 
   ETAT.lieu = zoneId;
-  const sc = LIBRE.scenes && LIBRE.scenes[zoneId];
-  const arr = Array.isArray(sc) ? sc : sc?.lignes;
+  const sc = resoudreSceneLieu(zoneId);
 
-  if (Array.isArray(arr) && arr.length) {
-    SUB_SCENE = { lieu: zoneId, lignes: arr, i: 0 };
+  if (sc && Array.isArray(sc.lignes) && sc.lignes.length) {
+    SUB_SCENE = { uid: sc.uid, lieu: zoneId, lignes: sc.lignes, i: 0 };
   } else {
-    const texteVide = (LIBRE.vides && LIBRE.vides[zoneId]) || "Il n'y a personne ici pour le moment.";
+    const texteVide = (LIBRE.vides && LIBRE.vides[zoneId]) || "Rien de nouveau ici pour le moment.";
     SUB_SCENE = {
+      uid: "vide_" + LIBRE.ligneIndex + "_" + zoneId,
       lieu: zoneId,
       lignes: [{ lieu: zoneId, t: texteVide }],
       i: 0
@@ -1323,22 +1479,23 @@ async function ouvrirMap() {
   $("#map-titre").textContent = LIBRE.titre || carte.titre || ("Chapitre " + chap);
   $("#map-img").src = srcImg(mapUrl);
 
-  const rest = LIBRE.restant;
-  const infoVisites = rest + " visite" + (rest > 1 ? "s" : "") + " restante" + (rest > 1 ? "s" : "") + " (1 PA / lieu)";
-  $("#map-hint").textContent = FLAGS.boisson_haru
-    ? "Boisson d'Haru en poche (+3 LP) · " + infoVisites
-    : (LIBRE.hint ? LIBRE.hint + " · " + infoVisites : infoVisites);
+  $("#map-hint").textContent = LIBRE.hint || "Explore les lieux et croise les infos pour faire avancer l'histoire";
+
+  const btnSuite = $("#map-suite");
+  const peutPasser = LIBRE.optionnel && (LIBRE.visites.length >= (LIBRE.minVisites || 0));
+  btnSuite.classList.toggle("on", Boolean(peutPasser));
 
   const cadre = $("#map-cadre");
   cadre.querySelectorAll(".map-pin").forEach(el => el.remove());
 
   pinsEntries.forEach(([zid, pin]) => {
-    const dejaVisite = LIBRE.visites.includes(zid);
-    const talker = dejaVisite ? null : persoSurZone(zid, pin);
+    const sc = resoudreSceneLieu(zid);
+    const talker = persoSurZone(zid, pin);
+    const estNouveau = Boolean(sc && sc.nouveau);
 
     const bt = document.createElement("button");
     bt.type = "button";
-    bt.className = "map-pin" + (dejaVisite ? " visite" : "");
+    bt.className = "map-pin" + (estNouveau ? " nouveau" : "");
     bt.style.setProperty("--px", pin.x + "%");
     bt.style.setProperty("--py", pin.y + "%");
 
@@ -1364,9 +1521,7 @@ async function ouvrirMap() {
 
     const badge = document.createElement("span");
     badge.className = "map-pin-badge";
-    badge.textContent = dejaVisite
-      ? (pin.label + " (Visité)")
-      : (talker ? pin.label + " · " + talker : pin.label);
+    badge.textContent = talker ? (pin.label + " · " + talker) : pin.label;
 
     bt.appendChild(vis);
     bt.appendChild(badge);
@@ -1383,6 +1538,7 @@ async function ouvrirMap() {
 
 $("#btn-map").addEventListener("click", e => { e.stopPropagation(); ouvrirMap(); });
 $("#map-close").addEventListener("click", e => { e.stopPropagation(); fermerMap(); });
+$("#map-suite").addEventListener("click", e => { e.stopPropagation(); fermerMap(); cloreHubLibre(); });
 $("#map").addEventListener("click", e => { e.stopPropagation(); });
 
 // ---------- Résolution des images statiques & démarrage ----------
