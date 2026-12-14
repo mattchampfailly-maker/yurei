@@ -1,308 +1,339 @@
 {
+  "chapitre": 5,
+  "titre": "L'Ombre sur le Forum",
   "lignes": [
     {
-      "t": "Lundi, 08h10. Le soleil printanier éclaire les façades du lycée après un week-end interminable.",
+      "t": "Lundi, 07h50. Une semaine exactement après ta rentrée, une rumeur électrique parcourt la cour dès l'ouverture des grilles.",
       "lieu": "lycee_cour_matin",
-      "h": "08:10",
-      "m": "matin",
+      "h": "07:50",
+      "m": "tension",
       "clear": [
         "cg5",
-        "f5_rina", "f5_shiori", "f5_midori", "f5_akane", "f5_haru",
-        "f5_secret", "f5_assumer", "f5_mot_lu", "f5_mot_cache",
-        "f5_table_bluff", "f5_table_esquive", "f5_biblio_proche",
-        "f5_yuna_ferme", "f5_toit_rdv", "f5_portail_main"
+        "vu_c5_rumeurs", "vu_c5_biblio", "vu_c5_cafet", "vu_c5_toit", "vu_c5_classe",
+        "f5_forum_verite", "f5_forum_nié", "f5_forum_retourne", "f5_forum_silence",
+        "f5_yuna_defi", "f5_yuna_pacte", "f5_yuna_piege",
+        "fracture_clans_ch5", "groupe_soude_ch5", "piste_yurei_5", "identite_yurei_indice"
       ]
     },
-    {"t": "Une brise légère soulève des pétales de cerisier roses à travers toute la cour."},
-    {"n": "{pseudo}", "t": "J'ai encore l'impression d'être là-haut sur la colline sous la pleine lune..."},
-    {"t": "Près des bancs de pierre, les élèves discutent par petits groupes avant la première sonnerie."},
-    {"t": "Soudain, un pas familier s'arrête juste à ta hauteur."},
-
-    {"n": "Rina", "e": "honteux", "t": "B-Bonjour {pseudo}... J'ai relu nos messages dix fois hier soir avant de dormir !", "si": "top:Rina", "set": ["f5_rina"]},
-    {"n": "Shiori", "e": "honteux", "t": "...Bonjour, {pseudo}. Mon cœur bat encore si vite dès que je croise ton regard.", "si": "top:Shiori", "set": ["f5_shiori"]},
-    {"n": "Midori", "e": "honteux", "t": "Salut {pseudo}... Avoue, toi aussi tu as eu du mal à redescendre sur terre ce week-end ?", "si": "top:Midori", "set": ["f5_midori"]},
-    {"n": "Akane", "e": "honteux", "t": "Bonjour, {pseudo}. J'ai essayé de réviser tout le dimanche, mais... j'étais distraite.", "si": "top:Akane", "set": ["f5_akane"]},
-    {"n": "Haru", "e": "content", "t": "Yo {pseudo} ! T'as la mine des grands jours après notre expédition de vendredi !", "si": "top:Haru", "set": ["f5_haru"]},
-
+    { "t": "Dans tous les coins de la cour, les élèves ont les yeux rivés sur l'écran de leur téléphone en chuchotant." },
+    { "n": "Haru", "e": "surprise", "t": "{pseudo} ! T'as ouvert le forum du lycée ce matin ?! Quelqu'un a posté une photo prise hier soir à l'observatoire !" },
     {
-      "t": "Au loin, le reste de votre bande traverse le portail. Que décides-tu pour ce matin ?",
+      "si": "photo_colline_floue",
+      "n": "Midori",
+      "e": "neutre",
+      "t": "Heureusement, le cliché est pris de super loin et à moitié flou... mais on reconnaît quand même nos silhouettes sur la terrasse de la colline !"
+    },
+    {
+      "si": "!photo_colline_floue",
+      "n": "Midori",
+      "e": "peur",
+      "t": "La photo est nette, prise au téléobjectif depuis les arbres ! Avec une légende sous-entendant qu'on préparait un coup secret la nuit au lieu de préparer le conseil !"
+    },
+    {
+      "si": "f_video_fuite",
+      "n": "Akane",
+      "e": "colere",
+      "t": "Après la vidéo du festival samedi, c'est la goutte d'eau ! La direction menace déjà de suspendre nos activités de classe !"
+    },
+    {
+      "si": "!f_video_fuite",
+      "n": "Akane",
+      "e": "colere",
+      "t": "Qui a pu nous suivre jusqu'à l'observatoire un dimanche soir ? C'est une violation totale de notre vie privée !"
+    },
+    {
+      "n": "{pseudo}",
+      "t": "Face à l'attroupement dans la cour avant la sonnerie, quelle est ta première réaction ?",
       "choix": [
         {
-          "t": "« On garde notre soirée pour nous. Ce sera notre jardin secret. »",
-          "love": {"Rina": 4, "Shiori": 5, "Midori": 4, "Akane": 5, "Haru": 3},
-          "flag": "f5_secret"
+          "t": "Assumer calmement devant tout le monde : « On admirait la pleine lune, rien d'autre. »",
+          "love": { "Haru": 4, "Rina": 3, "Akane": 2 },
+          "flag": ["f5_forum_verite", "route_pilier"],
+          "chemin": true
         },
         {
-          "t": "« Je n'ai aucune envie de jouer la comédie. J'assume tout. »",
-          "love": {"Rina": 5, "Shiori": 3, "Midori": 5, "Akane": 3, "Haru": 4},
-          "flag": "f5_assumer"
+          "t": "Dénoncer publiquement le harcèlement de l'auteur anonyme du post",
+          "love": { "Akane": 4, "Midori": 3 },
+          "flag": ["f5_forum_retourne", "route_enqueteur"],
+          "chemin": true
         },
         {
-          "t": "« On voit comment l'ambiance évolue aujourd'hui avant d'en parler. »",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 4},
-          "flag": "f5_prudent"
+          "t": "Sourire en coin et laisser la rumeur enfler pour observer qui en profite",
+          "love": { "Midori": 2, "Akane": -2 },
+          "flag": ["f5_forum_nié", "route_chaos"],
+          "chemin": true
+        },
+        {
+          "t": "Rester en retrait et noter l'heure exacte de publication sur le forum",
+          "love": { "Shiori": 3 },
+          "flag": ["f5_forum_silence", "route_double"]
         }
       ]
     },
-    {"n": "Rina", "e": "honteux", "t": "Un secret rien qu'entre nous deux... Ça rend tout encore plus spécial !", "si": "f5_rina&f5_secret"},
-    {"n": "Rina", "e": "honteux", "t": "T-Tu vas me faire piquer un fard devant tout le monde dès l'entrée !", "si": "f5_rina&f5_assumer"},
-    {"n": "Rina", "e": "content", "t": "D'accord, on s'adapte ensemble comme une vraie équipe !", "si": "f5_rina&f5_prudent"},
-
-    {"n": "Shiori", "e": "content", "t": "Merci, {pseudo}... J'ai besoin d'un peu de temps pour apprivoiser ce bonheur.", "si": "f5_shiori&f5_secret"},
-    {"n": "Shiori", "e": "honteux", "t": "Tu n'as vraiment peur de rien... Mais savoir ça me rassure énormément.", "si": "f5_shiori&f5_assumer"},
-    {"n": "Shiori", "e": "content", "t": "Oui, avançons pas à pas... C'est plus doux ainsi.", "si": "f5_shiori&f5_prudent"},
-
-    {"n": "Midori", "e": "content", "t": "Compris ! Opération agents secrets au lycée dès ce matin !", "si": "f5_midori&f5_secret"},
-    {"n": "Midori", "e": "honteux", "t": "Direct sans filtre ! Tu me surprendras toujours, {pseudo} !", "si": "f5_midori&f5_assumer"},
-    {"n": "Midori", "e": "content", "t": "Bien vu, on observe le terrain avant de dévoiler nos cartes !", "si": "f5_midori&f5_prudent"},
-
-    {"n": "Akane", "e": "content", "t": "C'est sage. Évitons de déclencher une vague de curiosité dès lundi matin.", "si": "f5_akane&f5_secret"},
-    {"n": "Akane", "e": "honteux", "t": "Parle moins fort, {pseudo}... Tout le couloir va finir par deviner.", "si": "f5_akane&f5_assumer"},
-    {"n": "Akane", "e": "neutre", "t": "Une approche mesurée. C'est exactement ce qu'il faut.", "si": "f5_akane&f5_prudent"},
-
-    {"n": "Haru", "e": "content", "t": "Ça marche, partenaire ! Nos soirées à l'observatoire restent notre QG secret !", "si": "f5_haru"},
-
-    {"t": "Le reste du groupe vous rejoint aussitôt devant les escaliers."},
-    {"n": "Haru", "e": "content", "t": "Salut tout le monde ! Vous avez passé un bon week-end ?", "si": "!f5_haru"},
-    {"n": "Midori", "e": "content", "t": "Super ! J'ai trié toutes mes rushs du parc d'attraction, c'est de la bombe !", "si": "!f5_midori"},
-    {"n": "Akane", "e": "neutre", "t": "Dépêchons-nous de monter, le professeur principal a une annonce importante ce matin.", "si": "!f5_akane"},
 
     {
-      "t": "08h55. Vous vous installez à vos bureaux alors que la salle bourdonne d'excitation.",
       "lieu": "lycee_salle_classe",
-      "h": "08:55"
+      "h": "08:15",
+      "m": "matin",
+      "t": "08h15. La porte de la salle 2-B coulisse. Le professeur principal entre, suivi de deux élèves que la classe n'avait encore jamais vus."
     },
-    {"t": "Avant même l'arrivée de l'enseignant, un attroupement s'est formé près des fenêtres."},
-    {"n": "Midori", "e": "surprise", "t": "Hé, venez voir ! Quelqu'un a posté une photo sur le forum des élèves ce week-end !"},
-    {"n": "Rina", "e": "surprise", "t": "U-Une photo ? De quoi ?", "si": "f5_rina"},
-    {"n": "Rina", "e": "content", "t": "Fais voir, Midori ! C'est un scoop sur le festival ?", "si": "!f5_rina"},
-    {"t": "Sur l'écran du téléphone apparaît une silhouette à contre-jour au sommet de la colline."},
-    {"t": "On distingue deux personnes côte à côte sous la pleine lune, mais leurs visages sont dans l'ombre."},
-    {"n": "Akane", "e": "neutre", "t": "La lumière de la lune masque leurs traits. Impossible d'identifier qui que ce soit."},
-    {"n": "Shiori", "e": "honteux", "t": "Heureusement qu'on ne voit pas les visages...", "si": "f5_shiori"},
-    {"n": "Haru", "e": "content", "t": "N'empêche, tout le monde essaie déjà de deviner quel couple est monté là-haut !"},
-
+    { "n": "Ren", "e": "content", "t": "Bonjour à tous. Je m'appelle Ren, et voici ma sœur Yuna. Nous arrivons de Tokyo. Merci de nous accueillir." },
+    { "n": "Yuna", "e": "content", "t": "Enchantée ! J'espère qu'on va vite apprendre à tous vous connaître... et découvrir tous les petits secrets de ce lycée." },
     {
-      "t": "La porte coulisse : le professeur entre et demande le silence pour faire l'appel.",
+      "si": "ombre_coulisses_ch2",
+      "n": "{pseudo}",
+      "e": "surprise",
+      "t": "Cette voix... et ce sourire malicieux. Yuna est exactement la jeune fille que tu avais surprise sur le palier de l'escalier pendant le festival !"
+    },
+    {
+      "si": "!ombre_coulisses_ch2",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "Le regard de Yuna balaye la classe et s'arrête une fraction de seconde sur toi, comme si elle connaissait déjà ton nom."
+    },
+    { "n": "Rina", "e": "content", "love": { "Rina": 2 }, "t": "Bienvenue à vous deux ! Si vous voulez visiter l'établissement à la pause, je vous ferai faire le tour !" },
+    { "n": "Ren", "e": "content", "t": "Avec plaisir, Rina. Ton énergie donne tout de suite envie de s'intégrer." },
+    { "n": "Akane", "e": "neutre", "t": "Le conseil des élèves vous remettra vos règlements et vos emplois du temps à midi." },
+    {
+      "n": "{pseudo}",
+      "t": "Comment accueilles-tu l'arrivée officielle de Ren et Yuna ?",
       "choix": [
         {
-          "t": "Échanger un regard complice et discret par-dessus ton cahier",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 3},
-          "flag": "f5_regard_cours"
+          "t": "Fixer Yuna droit dans les yeux pour lui montrer que tu n'es pas dupe",
+          "love": { "Yuna": 2, "Akane": 2 },
+          "flag": ["regard_defi_yuna", "route_enqueteur"]
         },
         {
-          "t": "Rester parfaitement impassible pour ne éveiller aucun soupçon",
-          "love": {"Rina": 3, "Shiori": 4, "Midori": 3, "Akane": 5, "Haru": 4},
-          "flag": "f5_impassible_cours"
+          "t": "Saluer Ren et Yuna chaleureusement pour désamorcer toute tension",
+          "love": { "Ren": 3, "Yuna": 2, "Haru": 2 },
+          "flag": ["accueil_chaleureux_ch5", "route_pilier"]
+        },
+        {
+          "t": "Observer en silence comment Ren approche Rina et comment Yuna jauge Akane",
+          "love": { "Shiori": 3 },
+          "flag": ["observation_tokyo_ch5", "route_solitaire"]
         }
       ]
     },
-    {"n": "Rina", "e": "honteux", "t": "Elle te répond par un minuscule clin d'œil avant de plonger le nez dans son livre.", "si": "f5_rina&f5_regard_cours"},
-    {"n": "Shiori", "e": "honteux", "t": "Elle esquisse un sourire timide en serrant son stylo entre ses doigts.", "si": "f5_shiori&f5_regard_cours"},
-    {"n": "Midori", "e": "honteux", "t": "Elle dessine un petit cœur rapide au coin de sa feuille puis la retourne.", "si": "f5_midori&f5_regard_cours"},
-    {"n": "Akane", "e": "honteux", "t": "Elle hausse un sourcil amusé derrière ses lunettes avant de reprendre ses notes.", "si": "f5_akane&f5_regard_cours"},
-    {"n": "Haru", "e": "content", "t": "Il te fait un discret pouce levé sous la table.", "si": "f5_haru&f5_regard_cours"},
-
-    {"t": "Le professeur annonce officiellement l'arrivée de deux élèves transférés de Tokyo dès demain matin."},
-    {"n": "{pseudo}", "t": "Un frère et une sœur qui arrivent en plein milieu du trimestre... Tout le monde en parle déjà."},
-    {"t": "Vers la fin de l'heure, un petit papier plié en quatre atterrit sur le bord de ta table."},
 
     {
-      "t": "Le professeur écrit une formule au tableau. Que fais-tu du billet ?",
+      "lieu": "rumeurs",
+      "h": "10:15",
+      "m": "tension",
+      "t": "10h15. À l'intercours, tu reçois un message non signé sur ton téléphone : « Palier de l'escalier, 2e étage. Viens seul si tu veux savoir d'où vient la photo. »"
+    },
+    { "t": "Lorsque tu arrives sur le palier baigné par les rayons du matin, Yuna est déjà accoudée à la rambarde verte, un sourire calme aux lèvres." },
+    { "n": "Yuna", "e": "content", "love": { "Yuna": 2 }, "t": "Tu es ponctuel, {pseudo}. J'aime les gens qui comprennent vite comment fonctionne un échiquier." },
+    { "n": "{pseudo}", "e": "neutre", "t": "C'était toi samedi dans les coulisses du festival, et hier soir sur la colline." },
+    { "n": "Yuna", "e": "surprise", "t": "Oh, tu es encore plus perspicace que prévu ! Disons que j'aime observer les dynamiques avant de poser mes pions." },
+    { "n": "Yuna", "e": "neutre", "t": "Ton petit groupe paraît si uni en apparence... Mais il suffit d'une étincelle entre Rina et Akane, ou d'une photo bien placée, pour tout fissurer." },
+    {
+      "si": "indice_manoir_yurei|yurei_sanctuaire_vu",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "Et les rubans rouges ? L'ombre de Yurei dans l'aile Est ? C'est aussi ton œuvre ?"
+    },
+    {
+      "si": "indice_manoir_yurei|yurei_sanctuaire_vu",
+      "n": "Yuna",
+      "e": "surprise",
+      "t": "Là, tu te trompes, {pseudo}. « Yurei » existait bien avant que Ren et moi n'arrivions de Tokyo. Quelqu'un d'autre tire les ficelles dans ce lycée..."
+    },
+    {
+      "n": "{pseudo}",
+      "t": "Tu es seul face à Yuna sur le palier de l'escalier. Quelle stratégie adoptes-tu ?",
       "choix": [
         {
-          "t": "L'ouvrir discrètement sous la table pour lire le message",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 3, "Haru": 4},
-          "flag": "f5_mot_lu"
+          "t": "« Garde tes menaces pour toi, Yuna. Notre groupe ne pliera pas. »",
+          "love": { "Yuna": 1, "Akane": 3, "Haru": 3 },
+          "flag": ["f5_yuna_defi", "route_pilier"],
+          "chemin": true
         },
         {
-          "t": "Le glisser dans ta poche pour le lire à la pause sans risque",
-          "love": {"Rina": 3, "Shiori": 4, "Midori": 3, "Akane": 5, "Haru": 3},
-          "flag": "f5_mot_cache"
+          "t": "« Intéressant... Et si on partageait nos informations plutôt que de s'affronter ? »",
+          "love": { "Yuna": 5 },
+          "flag": ["f5_yuna_pacte", "route_double"],
+          "chemin": true
+        },
+        {
+          "t": "Bluffer en lui faisant croire que Midori a déjà filmé sa présence hier soir",
+          "si": "camera_midori_trouvee|fausse_piste_colline|route_enqueteur",
+          "secret": true,
+          "love": { "Yuna": 3, "Midori": 3 },
+          "flag": ["f5_yuna_piege", "route_enqueteur"],
+          "chemin": true
         }
       ]
     },
-    {"t": "Tu déplies le papier : « Tu me manques déjà... On mange ensemble à midi ? »", "si": "f5_mot_lu"},
-    {"t": "À la sonnerie de midi, tu ouvres le billet : « Tu me manques déjà... On mange ensemble à midi ? »", "si": "f5_mot_cache"},
-    {"n": "{pseudo}", "t": "Impossible de garder un visage sérieux en lisant ça."},
+    { "n": "Yuna", "e": "content", "si": "f5_yuna_defi", "t": "On verra combien de temps votre belle solidarité tiendra face aux rumeurs, {pseudo}." },
+    { "n": "Yuna", "e": "content", "si": "f5_yuna_pacte", "t": "J'adore ta façon de penser, {pseudo}. Entre stratèges, on va faire des merveilles." },
+    { "n": "Yuna", "e": "surprise", "si": "f5_yuna_piege", "t": "...Touché. Tu as de vrais réflexes, {pseudo}. La partie n'en sera que plus amusante." },
 
     {
-      "t": "12h15. La cafétéria résonne du brouhaha des discussions et des plateaux.",
-      "lieu": "lycee_cafeteria",
-      "h": "12:15",
-      "m": "midi"
-    },
-    {"t": "Votre bande occupe sa table habituelle près des grandes baies vitrées."},
-    {"n": "Midori", "e": "content", "t": "Bon, soyons honnêtes entre nous ! Quelqu'un ici a un alibi en béton pour vendredi soir ?"},
-    {"n": "Rina", "e": "honteux", "t": "M-Moi j'étais chez moi à répéter ma chanson, évidemment !", "si": "f5_rina"},
-    {"n": "Rina", "e": "content", "t": "Moi j'ai répété toute la soirée ! En revanche, certains ont l'air bien mystérieux...", "si": "!f5_rina"},
-    {"n": "Shiori", "e": "honteux", "t": "J'étais à la bibliothèque... puis je suis rentrée lire...", "si": "f5_shiori"},
-    {"n": "Shiori", "e": "neutre", "t": "Je suis restée lire au calme chez moi.", "si": "!f5_shiori"},
-    {"n": "Akane", "e": "neutre", "t": "Je vérifiais les comptes du conseil des élèves. Mon emploi du temps est public.", "si": "f5_akane"},
-    {"n": "Akane", "e": "neutre", "t": "J'avais les dossiers du conseil à boucler.", "si": "!f5_akane"},
-    {"n": "Haru", "e": "content", "t": "Moi je suis monté à l'observatoire avec {pseudo}, c'était grandiose !", "si": "f5_haru"},
-    {"n": "Haru", "e": "content", "t": "Et toi {pseudo}, t'as fait quoi de beau vendredi soir ?", "si": "!f5_haru"},
-
-    {
-      "t": "Tous les yeux de la table se tournent vers toi avec curiosité.",
-      "choix": [
-        {
-          "t": "« Je suis allé prendre l'air sur la colline... mais je ne dirai pas avec qui ! »",
-          "love": {"Rina": 5, "Shiori": 3, "Midori": 5, "Akane": 3, "Haru": 4},
-          "flag": "f5_table_bluff"
-        },
-        {
-          "t": "« J'ai profité d'une soirée calme pour me reposer avant la semaine. »",
-          "love": {"Rina": 3, "Shiori": 5, "Midori": 3, "Akane": 5, "Haru": 4},
-          "flag": "f5_table_esquive"
-        },
-        {
-          "t": "« Et si on pariait plutôt sur le caractère des deux nouveaux de demain ? »",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 4, "Haru": 4},
-          "flag": "f5_table_diversion"
-        }
-      ]
-    },
-    {"n": "Midori", "e": "surprise", "t": "QUOI ?! Tu avoues à moitié comme ça devant tout le monde ?!", "si": "f5_table_bluff"},
-    {"n": "Rina", "e": "honteux", "t": "Elle devient écarlate et fixe son plateau sans oser lever les yeux.", "si": "f5_rina&f5_table_bluff"},
-    {"n": "Shiori", "e": "honteux", "t": "Elle baisse la tête derrière sa tasse, le cœur battant à cent à l'heure.", "si": "f5_shiori&f5_table_bluff"},
-    {"n": "Akane", "e": "honteux", "t": "Elle toussote légèrement pour cacher son embarras.", "si": "f5_akane&f5_table_bluff"},
-
-    {"n": "Akane", "e": "neutre", "t": "C'est une sage décision. Chacun a le droit de souffler.", "si": "f5_table_esquive"},
-    {"n": "Akane", "e": "neutre", "t": "Justement, à propos des nouveaux : je dois leur faire visiter le lycée demain matin.", "si": "f5_table_diversion"},
-    {"n": "Haru", "e": "content", "t": "On les invitera à notre table dès demain midi pour qu'ils se sentent bien !"},
-
-    {
-      "t": "13h15. Après le repas, vous vous retrouvez à l'écart entre les hautes étagères de la bibliothèque.",
-      "lieu": "lycee_bibliotheque",
-      "h": "13:15",
-      "m": "aprem"
-    },
-    {"t": "La lumière filtrant à travers les vitres éclaire les grains de poussière dans un silence apaisant."},
-    {"n": "Rina", "e": "honteux", "t": "Ouf... À la cafétéria, j'ai cru que mon cœur allait exploser devant les autres !", "si": "f5_rina"},
-    {"n": "Shiori", "e": "content", "t": "Ici au moins, personne ne nous observe... C'est notre refuge.", "si": "f5_shiori"},
-    {"n": "Midori", "e": "content", "t": "J'adore cette ambiance d'espionnage romantique, avoue que c'est excitant !", "si": "f5_midori"},
-    {"n": "Akane", "e": "neutre", "t": "Nous avons vingt minutes avant la reprise des cours. Profites-en pour souffler.", "si": "f5_akane"},
-    {"n": "Haru", "e": "content", "t": "Enfin au calme ! Les ragots de la cantine commençaient à me donner mal au crâne.", "si": "f5_haru"},
-
-    {
-      "t": "Vous êtes seuls dans l'allée du fond, cachés par les rayonnages de littérature.",
-      "choix": [
-        {
-          "t": "Se rapprocher et lui glisser un compliment à voix basse",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 3},
-          "flag": "f5_biblio_proche"
-        },
-        {
-          "t": "Feuilleter un livre ensemble en partageant la même chaise",
-          "love": {"Rina": 4, "Shiori": 5, "Midori": 4, "Akane": 4, "Haru": 4},
-          "flag": "f5_biblio_livre"
-        },
-        {
-          "t": "Lui proposer de se retrouver sur le toit juste après les cours",
-          "love": {"Rina": 5, "Shiori": 4, "Midori": 5, "Akane": 4, "Haru": 4},
-          "flag": "f5_biblio_rdv"
-        }
-      ]
-    },
-    {"n": "Rina", "e": "honteux", "t": "« N-Ne dis pas des choses pareilles à la bibliothèque, je vais faire du bruit ! »", "si": "f5_rina&f5_biblio_proche"},
-    {"n": "Shiori", "e": "honteux", "t": "Elle rougit doucement et pose sa main sur la tienne entre les pages du livre.", "si": "f5_shiori"},
-    {"n": "Midori", "e": "honteux", "t": "« Tu sais vraiment comment me désarmer quand on est seuls... »", "si": "f5_midori&f5_biblio_proche"},
-    {"n": "Akane", "e": "honteux", "t": "Elle baisse les yeux vers le livre ouvert, incapable de retenir un sourire.", "si": "f5_akane"},
-    {"n": "Haru", "e": "content", "t": "« Marché conclu ! À 17h sur le toit pour décompresser ! »", "si": "f5_haru"},
-
-    {
-      "t": "14h05. De retour en classe pour le cours de l'après-midi.",
-      "lieu": "lycee_salle_classe",
-      "h": "14:05"
-    },
-    {"t": "Le professeur distribue un exercice de synthèse à préparer en binôme pour la fin de semaine."},
-    {"n": "Akane", "e": "neutre", "t": "Comme deux nouveaux élèves arrivent demain, certains groupes seront réorganisés."},
-    {"n": "Midori", "e": "content", "t": "J'espère qu'on pourra garder notre équipe !"},
-    {"n": "Rina", "e": "content", "t": "Oui, on travaille tellement bien tous ensemble !"},
-    {"n": "{pseudo}", "t": "Quelque chose me dit que l'arrivée de ces deux élèves va bousculer nos habitudes."},
-
-    {
-      "t": "15h30. À l'intercours, tu descends dans le couloir principal pour déposer un dossier.",
       "lieu": "lycee_couloir",
-      "h": "15:30"
-    },
-    {"t": "Les rayons dorés de l'après-midi traversent les fenêtres du couloir presque désert."},
-    {"t": "Devant les casiers se tient une jeune fille inconnue, examinant les plans du bâtiment."},
-    {"n": "Yuna", "e": "content", "t": "Oh, bonjour ! Tu fais partie de la classe 2-B, n'est-ce pas ?"},
-    {"n": "{pseudo}", "t": "Oui, c'est ça. Tu es l'une des nouvelles élèves qui arrivent demain ?"},
-    {"n": "Yuna", "e": "content", "t": "Exact ! Je m'appelle Yuna. Mon frère Ren règle les papiers avec le proviseur."},
-    {"n": "Yuna", "e": "neutre", "t": "On m'a déjà raconté plein de choses sur votre petit groupe... et sur la colline vendredi soir."},
-    {"n": "{pseudo}", "t": "Comment tu peux déjà être au courant de ça alors que tu n'es même pas encore inscrite ?"},
-    {"n": "Yuna", "e": "content", "t": "Les bruits voyagent vite quand on sait écouter aux bonnes portes."},
-
-    {
-      "t": "Son regard brillant te jauge avec un mélange de curiosité et de malice.",
-      "choix": [
-        {
-          "t": "« Tu ferais mieux de ne pas te fier aux rumeurs, Yuna. »",
-          "love": {"Rina": 4, "Shiori": 4, "Midori": 4, "Akane": 5, "Haru": 4},
-          "flag": "f5_yuna_ferme"
-        },
-        {
-          "t": "« Bienvenue au lycée. Tu verras par toi-même comment on fonctionne. »",
-          "love": {"Rina": 3, "Shiori": 3, "Midori": 3, "Akane": 4, "Haru": 4},
-          "flag": "f5_yuna_ouvert"
+      "h": "12:30",
+      "m": "midi",
+      "t": "12h30. À la pause déjeuner, la tension dans le lycée est à son comble. Tu as quarante minutes pour agir auprès de tes camarades et fouiller les lieux.",
+      "libre": {
+        "titre": "Crise du Forum — Le Lycée (Midi)",
+        "hint": "Visite au moins 3 lieux du lycée. Tes actions soudent le groupe ou creusent la fracture.",
+        "minVisites": 3,
+        "optionnel": false,
+        "scenes": {
+          "rumeurs": [
+            {
+              "si": "!vu_c5_rumeurs",
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "rumeurs", "h": "12:35", "set": "vu_c5_rumeurs", "n": "Shiori", "e": "peur", "t": "{pseudo}... Regarde le panneau d'affichage du palier. Quelqu'un a imprimé la photo du forum et l'a punaisée à côté de l'ancien avis de fermeture de l'aile Est." },
+                { "n": "{pseudo}", "e": "neutre", "t": "Sous l'affiche, un fil rouge relie la photo à un ancien article du journal scolaire d'il y a deux ans." },
+                { "n": "Shiori", "e": "surprise", "love": { "Shiori": 4 }, "t": "Regarde le nom de l'ancienne vice-présidente du conseil sur cet article... Ce sont les mêmes initiales que sur le sanctuaire de la colline !" },
+                {
+                  "n": "{pseudo}",
+                  "t": "Que fais-tu de cette preuve capitale ?",
+                  "choix": [
+                    {
+                      "t": "Décrocher l'affiche et recouper le dossier complet avec Shiori",
+                      "love": { "Shiori": 5, "Midori": 2 },
+                      "flag": ["piste_yurei_5", "identite_yurei_indice", "route_enqueteur"],
+                      "chemin": true
+                    },
+                    {
+                      "t": "Prendre une photo des initiales et tout ranger dans ta poche sans rien dire",
+                      "love": { "Shiori": 2 },
+                      "flag": ["piste_yurei_5", "identite_yurei_indice", "route_double"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "rumeurs", "n": "Shiori", "e": "neutre", "t": "Le palier est désert maintenant, mais chaque détail compte." }
+              ]
+            }
+          ],
+          "lycee_cafeteria": [
+            {
+              "si": "!vu_c5_cafet",
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "lycee_cafeteria", "h": "12:42", "set": "vu_c5_cafet", "n": "Rina", "e": "colere", "t": "C'est n'importe quoi ! Tout le monde nous dévisage à la cafétéria à cause de ce post anonyme !" },
+                { "n": "Akane", "e": "colere", "t": "Si on n'avait pas fait autant de bruit samedi et dimanche, personne ne nous aurait ciblés !" },
+                { "n": "Ren", "e": "neutre", "t": "Peut-être que vous devriez faire une pause chacun de votre côté le temps que ça se tasse..." },
+                { "n": "{pseudo}", "e": "neutre", "t": "Ren souffle doucement sur les braises avec un air parfaitement innocent." },
+                {
+                  "n": "{pseudo}",
+                  "t": "Comment interviens-tu devant toute la table ?",
+                  "choix": [
+                    {
+                      "t": "Couper court à Ren et rappeler à Rina et Akane qu'on reste unis",
+                      "love": { "Rina": 4, "Akane": 4, "Haru": 3, "Ren": -2 },
+                      "flag": ["groupe_soude_ch5", "route_pilier"],
+                      "chemin": true
+                    },
+                    {
+                      "t": "Donner raison à Rina contre la rigidité d'Akane",
+                      "love": { "Rina": 5, "Akane": -4 },
+                      "flag": ["fracture_clans_ch5", "camp_rina", "route_chaos"]
+                    },
+                    {
+                      "t": "Donner raison à Akane contre l'imprudence de Rina",
+                      "love": { "Akane": 5, "Rina": -4 },
+                      "flag": ["fracture_clans_ch5", "camp_akane", "route_chaos"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "lycee_cafeteria", "n": "Haru", "e": "neutre", "t": "Heureusement que tu es là pour garder la tête froide, {pseudo}." }
+              ]
+            }
+          ],
+          "lycee_bibliotheque": [
+            {
+              "si": "!vu_c5_biblio",
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "lycee_bibliotheque", "h": "12:50", "set": "vu_c5_biblio", "n": "Midori", "e": "content", "t": "{pseudo} ! J'ai analysé les métadonnées de la photo postée sur le forum ce matin !" },
+                { "n": "Midori", "e": "surprise", "love": { "Midori": 4 }, "t": "Le fichier a été transféré depuis un téléphone enregistré à Tokyo... mais l'angle de prise de vue prouve qu'il y avait une deuxième personne sur la colline hier !" },
+                { "n": "{pseudo}", "e": "neutre", "t": "Une deuxième personne... Yuna a pris la photo, mais quelqu'un du lycée lui a indiqué où et quand nous trouver." }
+              ]
+            },
+            {
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "lycee_bibliotheque", "n": "Midori", "e": "content", "t": "J'ai sauvegardé toutes les preuves techniques sur une clé sécurisée." }
+              ]
+            }
+          ],
+          "lycee_toit_soir": [
+            {
+              "si": "!vu_c5_toit",
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "lycee_toit_soir", "h": "12:58", "set": "vu_c5_toit", "n": "Haru", "e": "triste", "t": "Je suis monté ici pour souffler, {pseudo}... Je déteste voir Rina et Akane se déchirer comme ça." },
+                { "n": "Haru", "e": "content", "love": { "Haru": 4 }, "t": "Quoi qu'il arrive avec Yuna et Ren cette semaine, je reste derrière toi à 100 %." }
+              ]
+            },
+            {
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "lycee_toit_soir", "n": "Haru", "e": "content", "t": "L'air d'ici remet toujours les idées en place." }
+              ]
+            }
+          ],
+          "lycee_salle_classe": [
+            {
+              "si": "!vu_c5_classe",
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "lycee_salle_classe", "h": "13:05", "set": "vu_c5_classe", "n": "Akane", "e": "neutre", "t": "J'ai vérifié les dossiers de transfert de Ren et Yuna au secrétariat." },
+                { "n": "Akane", "e": "surprise", "love": { "Akane": 4 }, "t": "Leur ancien lycée à Tokyo n'est autre que celui où a été mutée l'ancienne vice-présidente du conseil d'il y a deux ans... « Yurei »." },
+                { "n": "{pseudo}", "e": "surprise", "t": "Tout est relié ! Yuna et Ren ne sont pas arrivés ici par hasard !" }
+              ]
+            },
+            {
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "lycee_salle_classe", "n": "Akane", "e": "neutre", "t": "Nous tenons enfin le fil conducteur de toute cette affaire." }
+              ]
+            }
+          ]
         }
-      ]
+      }
     },
-    {"n": "Yuna", "e": "content", "t": "Haha, j'aime les gens qui ont du répondant ! On va bien s'amuser dès demain.", "si": "f5_yuna_ferme"},
-    {"n": "Yuna", "e": "content", "t": "C'est promis, je vais observer tout ça de très près !", "si": "f5_yuna_ouvert"},
-    {"t": "Elle te salue d'un geste léger et disparaît vers l'escalier."},
 
     {
-      "t": "17h15. Les cours sont terminés et une lumière ambrée enveloppe le toit du lycée.",
-      "lieu": "lycee_toit_soir",
-      "h": "17:15",
-      "m": "soir"
+      "lieu": "rumeurs",
+      "h": "16:40",
+      "m": "soir",
+      "t": "16h40. La cloche de fin des cours résonne. Tu remontes une dernière fois sur le palier de l'escalier avant de rentrer."
     },
-    {"t": "Le vent du soir agite doucement les nuages au-dessus des montagnes."},
-    {"n": "Rina", "e": "content", "t": "Enfin tous les deux ! J'ai attendu ce moment depuis ce matin, {pseudo} !", "si": "f5_rina"},
-    {"n": "Shiori", "e": "content", "t": "J'avais tellement besoin de te retrouver après toute cette agitation...", "si": "f5_shiori"},
-    {"n": "Midori", "e": "content", "t": "Ouf ! Finie la journée d'espionnage, place à notre vrai moment !", "si": "f5_midori"},
-    {"n": "Akane", "e": "content", "t": "Cette vue au coucher du soleil apaise immédiatement toutes les tensions.", "si": "f5_akane"},
-    {"n": "Haru", "e": "content", "t": "Quel bonheur de respirer un bon coup ici, {pseudo} !", "si": "f5_haru"},
-
+    { "t": "Le soleil couchant embrase les vitres du couloir. Posé bien en évidence sur la rambarde verte, un ruban rouge entoure une vieille clé en laiton et une enveloppe." },
+    { "n": "{pseudo}", "e": "surprise", "t": "Sur l'enveloppe est écrit : « Demain après les cours, au café du centre-ville puis en salle de musique. La vérité sur Yurei n'attend plus que vous. »" },
     {
-      "t": "Vous vous installez côte à côte face au ciel embrasé.",
-      "choix": [
-        {
-          "t": "Lui raconter ta rencontre avec Yuna et lui promettre que rien ne changera",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 4},
-          "flag": "f5_toit_rdv"
-        },
-        {
-          "t": "Prendre sa main et profiter du coucher de soleil en silence",
-          "love": {"Rina": 5, "Shiori": 5, "Midori": 5, "Akane": 5, "Haru": 3},
-          "flag": "f5_toit_rdv"
-        }
-      ]
+      "si": "identite_yurei_indice",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "En reliant les initiales des archives et le lycée de Tokyo de Ren et Yuna, la vérité commence enfin à prendre forme..."
     },
-    {"n": "Rina", "e": "honteux", "t": "« Personne ne pourra jamais nous éloigner, {pseudo}. Je te le promets. »", "si": "f5_rina"},
-    {"n": "Shiori", "e": "honteux", "t": "« Tant que tu es près de moi, je n'ai peur de rien. »", "si": "f5_shiori"},
-    {"n": "Midori", "e": "honteux", "t": "« Elle peut essayer tout ce qu'elle veut, notre duo est imbattable ! »", "si": "f5_midori"},
-    {"n": "Akane", "e": "honteux", "t": "« Merci de me prévenir. Nous resterons vigilants ensemble. »", "si": "f5_akane"},
-    {"n": "Haru", "e": "content", "t": "« Quoi qu'il arrive demain, on forme un bloc solide ! »", "si": "f5_haru"},
-
-    {"t": "Sous la lumière dorée du crépuscule, vous partagez un instant suspendu hors du temps.", "set": ["cg5"], "si": "f5_toit_rdv"},
-
     {
-      "t": "18h10. Vous franchissez ensemble le portail du lycée alors que les lampadaires s'allument.",
-      "lieu": "lycee_portail_soir",
-      "h": "18:10"
+      "si": "fracture_clans_ch5",
+      "n": "{pseudo}",
+      "e": "triste",
+      "t": "Mais avec le groupe divisé entre Rina et Akane, affronter Yuna et Ren demain s'annonce redoutable."
     },
-    {"t": "La rue résidentielle baigne dans une douceur rose et violette."},
-    {"n": "Rina", "e": "content", "t": "À demain matin, {pseudo} ! On affrontera cette nouvelle journée ensemble !", "si": "f5_rina"},
-    {"n": "Shiori", "e": "content", "t": "Rentre bien, {pseudo}... À demain.", "si": "f5_shiori"},
-    {"n": "Midori", "e": "content", "t": "Prépare-toi pour demain, {pseudo}, j'ai hâte de voir la tête des nouveaux !", "si": "f5_midori"},
-    {"n": "Akane", "e": "content", "t": "Bonne soirée, {pseudo}. Repose-toi bien avant demain.", "si": "f5_akane"},
-    {"n": "Haru", "e": "content", "t": "À demain matin, l'ami !", "si": "f5_haru"},
-    {"n": "{pseudo}", "t": "Demain, Ren et Yuna entrent en scène... Quelque chose me dit que la semaine ne fait que commencer."},
-    {"t": "Fin du Chapitre 5 — À suivre dans le Chapitre 6...", "clear": ["cg5"]}
+    {
+      "si": "groupe_soude_ch5",
+      "n": "{pseudo}",
+      "e": "content",
+      "t": "Heureusement, la bande a tenu bon face à la tempête. Demain, on joue cartes sur table."
+    },
+    { "t": "Fin du Chapitre 5 — À suivre dans le Chapitre 6..." }
   ]
 }
