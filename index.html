@@ -55,23 +55,25 @@ button, input { font-family: inherit; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
-#menu-arbres {
-  inset: -2%; width: 104%; height: 104%;
-  transform-origin: 18% 8%;
-  animation: ventArbres 6.5s ease-in-out infinite;
+#menu-troncs { z-index: 1; }
+#menu-feuilles {
+  z-index: 2;
+  inset: -1.5%; width: 103%; height: 103%;
+  transform-origin: 25% 15%;
+  animation: ventFeuilles 5.2s ease-in-out infinite;
   will-change: transform;
 }
 #petales-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  pointer-events: none; z-index: 2;
+  pointer-events: none; z-index: 3;
 }
-@keyframes ventArbres {
+@keyframes ventFeuilles {
   0%, 100% { transform: rotate(0deg) skewX(0deg) translate(0, 0); }
-  30%      { transform: rotate(-1.15deg) skewX(0.9deg) translate(0.6%, 0.3%); }
-  65%      { transform: rotate(0.75deg) skewX(-0.6deg) translate(-0.4%, 0.1%); }
+  28%      { transform: rotate(-0.85deg) skewX(0.8deg) translate(0.55%, 0.25%); }
+  62%      { transform: rotate(0.6deg) skewX(-0.55deg) translate(-0.4%, 0.15%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #menu-arbres { animation: none; }
+  #menu-feuilles { animation: none; }
   #petales-canvas { display: none; }
 }
 
@@ -81,7 +83,7 @@ button, input { font-family: inherit; }
   transition: background .25s; z-index: 15;
 }
 #menu.flou2::after, #jeu.flou2::after { background: rgba(0, 0, 0, 0.55); }
-#stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 3; }
+#stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 4; }
 #cadre { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; container-type: inline-size; }
 #cadre img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--transp); pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .zone, .titre {
@@ -471,13 +473,14 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
     <div class="menu-bg-wrap">
       <div class="menu-scene">
         <img id="menu-fond" class="menu-layer" src="place/overlay/menu_fond.webp" alt="" draggable="false">
-        <img id="menu-arbres" class="menu-layer" src="place/overlay/menu_arbres.webp" alt="" draggable="false">
+        <img id="menu-troncs" class="menu-layer" src="place/overlay/menu_arbres.webp" alt="" draggable="false">
+        <img id="menu-feuilles" class="menu-layer" alt="" draggable="false">
         <canvas id="petales-canvas"></canvas>
       </div>
     </div>
     <div id="stage">
       <div id="cadre">
-        <img src="place/overlay/menu_cadres.webp" alt="" draggable="false">
+        <img id="menu-cadres-img" src="place/overlay/menu_cadres.webp" alt="" draggable="false">
         <button class="zone" data-action="nouvelle" aria-label="Nouvelle partie" style="--x:18%; --w:64%; --y:52%;   --h:7.5%"></button>
         <button class="zone" data-action="params"   aria-label="Settings"        style="--x:24%; --w:52%; --y:61.2%; --h:6.8%"></button>
         <button class="zone" data-action="plus"     aria-label="Plus"            style="--x:24%; --w:52%; --y:69.5%; --h:6.8%"></button>
@@ -593,7 +596,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   <script src="config.js"></script>
   <script src="pa.js"></script>
   <script>
-if (location.search.includes("debug")) document.body.classList.add("debug");
+  if (location.search.includes("debug")) document.body.classList.add("debug");
 document.documentElement.style.setProperty("--ratio", RATIO);
 
 const SPRITE_GAP = 0;
@@ -604,6 +607,78 @@ const $ = s => document.querySelector(s);
 
 const MUSIQUE = "audio/boby.m4a";
 const CLE_PROG = "yurei_prog", CLE_GAL = "yurei_galerie", CLE_SON = "yurei_son", CLE_PSEUDO = "yurei_pseudo", CLE_FINS = "yurei_fins";
+
+// ---------- Détourage blanc + séparation troncs fixes / feuilles animées ----------
+function detoureBlanc(imgEl, seuil = 240) {
+  const appliquer = () => {
+    if (!imgEl || !imgEl.naturalWidth || imgEl.dataset.detoure) return;
+    imgEl.dataset.detoure = "1";
+    const c = document.createElement("canvas");
+    c.width = imgEl.naturalWidth;
+    c.height = imgEl.naturalHeight;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(imgEl, 0, 0);
+    const id = ctx.getImageData(0, 0, c.width, c.height);
+    const d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const min = Math.min(d[i], d[i + 1], d[i + 2]);
+      if (min >= seuil) d[i + 3] = 0;
+      else if (min >= seuil - 20) d[i + 3] = Math.round(((seuil - min) / 20) * 255);
+    }
+    ctx.putImageData(id, 0, 0);
+    imgEl.src = c.toDataURL("image/png");
+  };
+  if (imgEl.complete && imgEl.naturalWidth) appliquer();
+  else imgEl.addEventListener("load", appliquer, { once: true });
+}
+
+function separerArbresEtFeuilles(troncsEl, feuillesEl, seuilBlanc = 240) {
+  const appliquer = () => {
+    if (!troncsEl || !feuillesEl || !troncsEl.naturalWidth || troncsEl.dataset.separe) return;
+    troncsEl.dataset.separe = "1";
+    const w = troncsEl.naturalWidth, h = troncsEl.naturalHeight;
+    const cSrc = document.createElement("canvas");
+    cSrc.width = w; cSrc.height = h;
+    const ctxSrc = cSrc.getContext("2d");
+    ctxSrc.drawImage(troncsEl, 0, 0);
+    const src = ctxSrc.getImageData(0, 0, w, h);
+
+    const cTroncs = document.createElement("canvas");
+    const cFeuilles = document.createElement("canvas");
+    cTroncs.width = cFeuilles.width = w;
+    cTroncs.height = cFeuilles.height = h;
+    const ctxT = cTroncs.getContext("2d");
+    const ctxF = cFeuilles.getContext("2d");
+    const imgT = ctxT.createImageData(w, h);
+    const imgF = ctxF.createImageData(w, h);
+
+    const s = src.data, t = imgT.data, f = imgF.data;
+    for (let i = 0; i < s.length; i += 4) {
+      const r = s[i], g = s[i + 1], b = s[i + 2], a = s[i + 3];
+      const min = Math.min(r, g, b);
+      let alpha = a;
+      if (min >= seuilBlanc) alpha = 0;
+      else if (min >= seuilBlanc - 20) alpha = Math.round(((seuilBlanc - min) / 20) * a);
+      if (alpha === 0) continue;
+
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const estRoseOuVert = (r - g > 22 && lum > 135) || (g > r + 8 && g > b + 12);
+      const estTroncOuLanterne = lum < 130 || (r > 180 && g > 135 && b < 115);
+
+      if (estRoseOuVert && !estTroncOuLanterne) {
+        f[i] = r; f[i + 1] = g; f[i + 2] = b; f[i + 3] = alpha;
+      } else {
+        t[i] = r; t[i + 1] = g; t[i + 2] = b; t[i + 3] = alpha;
+      }
+    }
+    ctxT.putImageData(imgT, 0, 0);
+    ctxF.putImageData(imgF, 0, 0);
+    troncsEl.src = cTroncs.toDataURL("image/png");
+    feuillesEl.src = cFeuilles.toDataURL("image/png");
+  };
+  if (troncsEl.complete && troncsEl.naturalWidth) appliquer();
+  else troncsEl.addEventListener("load", appliquer, { once: true });
+}
 
 // ---------- Pétales et feuilles au vent sur le menu ----------
 let petalesRaf = null;
@@ -1230,7 +1305,6 @@ async function afficher() {
     ouvrirMap();
   }
 }
-
 // ---------- Déroulement ----------
 function topLove() {
   let best = null;
@@ -1963,7 +2037,12 @@ $("#map").addEventListener("click", e => { e.stopPropagation(); });
 // ---------- Résolution des images statiques & démarrage ----------
 document.querySelectorAll("img[src]").forEach(el => {
   const raw = el.getAttribute("src");
-  if (raw) img(raw).then(() => { el.src = srcImg(raw); });
+  if (!raw) return;
+  img(raw).then(() => {
+    el.src = srcImg(raw);
+    if (el.id === "menu-troncs") separerArbresEtFeuilles(el, $("#menu-feuilles"), 240);
+    if (el.id === "menu-cadres-img") detoureBlanc(el, 240);
+  });
 });
 Promise.all([...FICHIERS_OV, SON.on.f, SON.off.f].map(f => img(urlOv(f)))).then(() => {
   const mImg = $("#map-btn-img");
