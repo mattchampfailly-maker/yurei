@@ -1958,7 +1958,6 @@ async function allerLieu(zoneId, pin) {
 
   if (!LIBRE.visites.includes(zoneId)) LIBRE.visites.push(zoneId);
   LIBRE.tours = (LIBRE.tours || 0) + 1;
-  fermerMap();
 
   if (pin && pin.boisson) {
     FLAGS.boisson_haru = true;
@@ -1982,6 +1981,7 @@ async function allerLieu(zoneId, pin) {
 
   majBtnMap();
   await afficher();
+  fermerMap();
   sauver();
 }
 
