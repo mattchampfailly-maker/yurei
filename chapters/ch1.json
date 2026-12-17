@@ -1,0 +1,255 @@
+{
+"chapitre": 1,
+"titre": "Rentrée & Rumeurs",
+"lignes": [
+{"lieu":"lycee_cour_matin","h":"07:45","m":"matin",
+"clear":["cour_faite","classe_faite","biblio_faite","cafet_faite","toit_fait","rumeurs_faites","portail_fait","soir_rumeurs","soir_biblio","soir_classe","soir_toit","soir_cafet","route_enqueteur","route_pilier","route_double","route_solitaire","route_chaos","piste_yurei_1","piste_yurei_2","piste_yurei_3","secret_banc","carnet_lu","carnet_respecte","fiches_akane_trouvees","camp_rina","camp_akane","camp_uni","aide_oui","lore_aile_est","lore_festival_passe","lore_ruban","confrontation_akane","confrontation_shiori","debut_haru","debut_social","debut_discret","secret_palier","observateur_palier","levier_rina","registre_copie","sac_shiori_trouve","carnet_midori","pause_cafet","rumeur_amplifiee","toit_calme","toit_solitaire","alliance_akane_ch1"],
+"t":"Lundi, 07h45. Première journée au lycée."},
+{"t":"L'air est frais. Des pétales de cerisier glissent sur les pavés."},
+{"n":"{pseudo}","e":"neutre","t":"Nouveau lycée, nouvelles têtes. Autant ouvrir l'œil."},
+{"n":"{pseudo}","e":"neutre","t":"Près de la grille, l'aile Est attire déjà le regard."},
+{"n":"{pseudo}","e":"neutre","t":"Au dernier étage, tous les volets sont clos."},
+{"n":"Haru","e":"content","love":{"Haru":3},"t":{"neutre":"Salut ! T'es {pseudo}, c'est ça ?","ami":"{pseudo} ! Bien dormi ?"}},
+{"n":"Haru","e":"content","t":{"neutre":"Tu cherches ta salle, ou tu fixes l'aile Est comme tout le monde ?","ami":"J'ai déjà entendu deux ou trois histoires bizarres ce matin."}},
+{"n":"{pseudo}","e":"surprise","t":"L'aile Est ? On dirait qu'elle n'est presque plus utilisée."},
+{"n":"Haru","e":"neutre","t":"Officiellement, ce sont des salles d'archives et de réserve."},
+{"n":"Haru","e":"neutre","t":"Officieusement, c'est là que les élèves situent « Yurei »."},
+{"n":"{pseudo}","e":"neutre","t":"« Yurei »... Dès huit heures du matin ?"},
+{"n":"Haru","e":"content","t":"Ça circule depuis deux ans. Une silhouette, dans l'escalier ou sur le toit."},
+{"n":"Haru","e":"content","t":"Et un ruban rouge, là où personne n'est censé passer."},
+{"n":"Haru","e":"neutre","t":"Certains disent que c'est né d'un incident au festival, il y a deux ans."},
+{"n":"Haru","e":"neutre","t":"D'autres, qu'un élève s'en sert pour couvrir ses coups."},
+{"n":"{pseudo}","t":"Comment tu abordes ce premier matin ?","choix":[
+{"t":"Creuser tout de suite l'histoire de l'aile Est et de Yurei","love":{"Haru":3,"Shiori":2},"flag":["debut_haru","piste_yurei_1","lore_aile_est","route_enqueteur"],"chemin":true},
+{"t":"Rejoindre le groupe avec le sourire pour prendre la température","love":{"Haru":4,"Rina":2,"Midori":2},"flag":["debut_social","route_pilier"],"chemin":true},
+{"t":"Rester près des arbres pour voir qui regarde l'aile Est","love":{"Akane":2,"Shiori":3},"flag":["debut_discret","route_solitaire"],"chemin":true}
+]},
+
+{"lieu":"lycee_salle_classe","h":"08:05","n":"Rina","e":"content","love":{"Rina":3},"t":{"neutre":"Oh, t'es juste à côté de moi !","ami":"Hé {pseudo}, contente que tu sois là !"}},
+{"n":"Rina","e":"content","t":{"neutre":"Si tu veux des notes propres ou savoir qui est qui en 3-B, fais signe.","ami":"On va pouvoir s'entraider facilement."}},
+{"n":"{pseudo}","e":"neutre","t":"Merci Rina. C'est vivant ici, même si je sens des tensions."},
+{"n":"Midori","e":"surprise","love":{"Midori":3},"t":"Attends, {pseudo} ! Toi, tu remarques ce que les autres zappent."},
+{"n":"Midori","e":"surprise","t":"Tu m'aideras à vérifier deux ou trois trucs dans le lycée ?"},
+{"n":"Midori","e":"content","t":"Je prépare un mini-reportage sur les coulisses du festival de samedi."},
+{"n":"Midori","e":"content","t":"Y'a déjà de la matière !"},
+{"n":"Akane","e":"neutre","love":{"Akane":3},"t":"Avant que le prof arrive : le festival a lieu samedi."},
+{"n":"Akane","e":"neutre","t":"Le conseil exige un déroulement irréprochable, vu il y a deux ans."},
+{"n":"Rina","e":"colere","t":"Oh, ne recommence pas avec le règlement, Akane !"},
+{"n":"Rina","e":"colere","t":"Si on écoute tes tableaux Excel, personne ne va s'amuser !"},
+{"n":"Akane","e":"colere","t":"Improviser sans sécurité mène aux incidents, Rina."},
+{"n":"Haru","e":"surprise","t":"Du calme, toutes les deux ! {pseudo} vient à peine d'arriver."},
+{"n":"Haru","e":"surprise","t":"On dirait que la répétition générale a déjà commencé."},
+{"n":"Shiori","e":"neutre","love":{"Shiori":2},"t":"...Chaque année, le festival réveille les mêmes secrets."},
+{"n":"{pseudo}","t":"Le ton est donné. Comment tu te positionnes ?","choix":[
+{"t":"Proposer ton aide et apaiser Rina et Akane","love":{"Rina":3,"Akane":3,"Haru":3},"flag":["aide_oui","camp_uni","route_pilier"],"chemin":true},
+{"t":"Soutenir Rina : un festival doit faire vibrer la cour","love":{"Rina":4,"Midori":3,"Akane":-1},"flag":["aide_oui","camp_rina"]},
+{"t":"Soutenir Akane : sans cadre strict, tout peut déraper","love":{"Akane":4,"Shiori":2,"Rina":-1},"flag":["aide_oui","camp_akane"]},
+{"t":"Ne choisir aucun camp pour garder un levier","love":{"Midori":2},"flag":["route_double"],"chemin":true}
+]},
+{"n":"Rina","e":"content","si":"camp_rina","t":"Merci {pseudo} ! Toi, tu sais qu'un festival doit briller !"},
+{"n":"Akane","e":"content","si":"camp_akane","t":"Ravie de voir que tu as le sens des responsabilités, {pseudo}."},
+{"n":"Haru","e":"content","si":"camp_uni","t":"Bien joué, le diplomate ! Tu vas souder la bande avant midi."},
+{"n":"{pseudo}","e":"neutre","t":"Deux heures de cours défilent. Tout le monde attend la sonnerie."},
+
+{"lieu":"rumeurs","h":"10:10","m":"aprem","t":"10h10. À l'intercours, tu t'arrêtes sur le palier de l'escalier."},
+{"t":"La lumière découpe de longs rectangles dorés sur le sol ciré."},
+{"t":"D'ici, on entend tout ce qui monte des étages sans être vu."},
+{"n":"{pseudo}","e":"neutre","t":"Deux élèves s'arrêtent plus bas et se mettent à chuchoter."},
+{"t":"« Hier soir, la vieille réserve de l'aile Est était encore ouverte. »"},
+{"t":"« Et il y avait un ruban rouge posé sur la rambarde. »"},
+{"t":"« Arrête avec tes histoires de Yurei. »"},
+{"t":"« La fille du conseil qui a disparu laissait le même ruban. »"},
+{"t":"« Chut ! Quelqu'un arrive dans l'escalier ! »"},
+{"n":"Midori","e":"surprise","t":"Hé, {pseudo} ! Je savais que je te trouverais là !"},
+{"n":"Midori","e":"surprise","t":"Tu as entendu ce qu'ils racontaient ?"},
+{"n":"{pseudo}","e":"neutre","t":"Une fille du conseil, il y a deux ans... et un ruban rouge."},
+{"n":"Midori","e":"content","t":"On a quarante minutes de libre avant la suite des cours."},
+{"n":"Midori","e":"content","t":"L'ordre dans lequel tu vas fouiller va tout changer !"},
+
+{"lieu":"lycee_cour_matin","h":"10:15","quete":"sac_shiori","t":"Quartier libre. Explore, parle aux élèves et ramasse les indices.",
+"libre":{"titre":"Investigation : le lycée (matin)","hint":"Visite au moins 4 lieux. L'ordre change les dialogues et les indices.","minVisites":4,"optionnel":true,
+"scenes":{
+"rumeurs":[
+{"si":"!rumeurs_faites","perso":"Midori","quete":"lettres_ruban","lignes":[
+{"lieu":"rumeurs","h":"10:18","n":"Midori","e":"content","set":"rumeurs_faites","t":"Regarde, un vieux panneau d'affichage avec des notes jaunies."},
+{"n":"{pseudo}","e":"neutre","t":"Une feuille porte le tampon du conseil d'il y a deux ans."},
+{"n":"{pseudo}","e":"neutre","t":"« Accès à l'aile Est et au toit interdit après 18h00. »"},
+{"n":"Midori","e":"surprise","love":{"Midori":3},"t":"Et ce ruban rouge coincé sous le rebord de la fenêtre !"},
+{"n":"Midori","e":"surprise","t":"La date cousue dedans : la veille du festival, il y a deux ans."},
+{"n":"{pseudo}","t":"Que fais-tu de cette découverte ?","choix":[
+{"t":"Noter les dates et recouper la piste Yurei","love":{"Midori":4,"Shiori":3},"flag":["piste_yurei_2","lore_ruban","route_enqueteur"],"chemin":true},
+{"t":"Garder l'info pour toi pour l'instant","love":{"Midori":2},"flag":["secret_palier","lore_ruban","route_double"],"chemin":true},
+{"t":"Surveiller discrètement l'escalier de l'aile Est","love":{"Akane":2,"Shiori":2},"flag":["observateur_palier","route_solitaire"]}
+]}
+]},
+{"perso":"Midori","lignes":[{"lieu":"rumeurs","n":"Midori","e":"content","t":"C'est calme, mais chaque intercours ramène ses chuchotements."}]}
+],
+"lycee_cour_matin":[
+{"si":"!cour_faite","perso":"Haru","quete":"fiches_akane","lignes":[
+{"lieu":"lycee_cour_matin","h":"10:22","n":"Haru","e":"neutre","set":"cour_faite","t":"Alors, t'as croisé du monde ?"},
+{"n":"Haru","e":"neutre","t":"Regarde, Rina est sur le banc. Elle a l'air stressée."},
+{"n":"Rina","e":"triste","t":"Oh, {pseudo}... J'ai eu un gros coup de trac en répétant."},
+{"n":"Rina","e":"triste","t":"Ne dis rien à Akane, elle me retirerait mon créneau."},
+{"n":"{pseudo}","e":"neutre","t":"Motus et bouche cousue, Rina. Tu vas assurer sur scène."},
+{"n":"Haru","e":"peur","t":"Au fait, on dit que des billets sont glissés sous ce banc..."},
+{"n":"{pseudo}","t":"Comment réagis-tu ?","choix":[
+{"t":"Rassurer Rina et garder son secret","love":{"Rina":5,"Haru":2},"flag":["secret_banc","route_pilier"],"chemin":true},
+{"t":"Regarder sous le banc pour chercher un billet","love":{"Haru":3,"Midori":3},"flag":["piste_yurei_1","route_enqueteur"],"chemin":true},
+{"t":"Retenir le trac de Rina comme un levier pour plus tard","love":{"Haru":1},"flag":["secret_banc","levier_rina","route_double"]}
+]}
+]},
+{"perso":"Haru","lignes":[{"lieu":"lycee_cour_matin","n":"Haru","e":"content","t":"Toujours en repérage, {pseudo} ? Va voir les autres coins !"}]}
+],
+"lycee_salle_classe":[
+{"si":"!classe_faite","perso":"Akane","quete":"cle_ancienne","lignes":[
+{"lieu":"lycee_salle_classe","h":"10:28","n":"Akane","e":"neutre","set":"classe_faite","t":"Déjà de retour ? Je vérifiais le registre des clés du conseil."},
+{"n":"Akane","e":"triste","t":"La clé de la salle d'archives, aile Est, a disparu du registre."},
+{"n":"Akane","e":"triste","t":"Depuis la semaine dernière. Ce n'est pas normal."},
+{"n":"Akane","e":"surprise","si":"rumeurs_faites","t":"Une porte déverrouillée et un ruban rouge sur le palier ?"},
+{"n":"Akane","e":"surprise","si":"rumeurs_faites","t":"C'est exactement ce qui a précédé l'incident d'il y a deux ans..."},
+{"n":"{pseudo}","t":"Que proposes-tu à Akane ?","choix":[
+{"t":"Éplucher le registre avec elle pour relever les anomalies","love":{"Akane":5},"flag":["fiches_akane_trouvees","piste_yurei_2","lore_festival_passe","route_enqueteur"],"chemin":true},
+{"t":"L'aider à boucler le planning du festival","love":{"Akane":4,"Haru":2},"flag":["fiches_akane_trouvees","route_pilier"],"chemin":true},
+{"t":"Noter discrètement quand Akane quitte la salle","love":{"Akane":2},"flag":["registre_copie","route_double"]}
+]}
+]},
+{"perso":"Akane","lignes":[{"lieu":"lycee_salle_classe","n":"Akane","e":"content","t":"Tout est classé ici. Dis-moi si tu trouves du concret."}]}
+],
+"lycee_bibliotheque":[
+{"si":"!biblio_faite","perso":"Shiori","quete":"sac_shiori","lignes":[
+{"lieu":"lycee_bibliotheque","h":"10:34","n":"Shiori","e":"surprise","set":"biblio_faite","t":"Chut... Oh, pardon, c'est toi, {pseudo}."},
+{"n":"Shiori","e":"surprise","t":"Peu de gens viennent au rayon des archives le matin."},
+{"n":"{pseudo}","e":"neutre","t":"Tu cherches un livre, ou les vieux journaux du lycée ?"},
+{"n":"Shiori","e":"honteux","love":{"Shiori":4},"t":"Un livre sur le lycée... J'ai glissé mon carnet dedans."},
+{"n":"Shiori","e":"honteux","t":"Sans faire exprès. Et je ne le retrouve plus."},
+{"n":"Shiori","e":"triste","si":"rumeurs_faites|classe_faite","t":"J'y parle de la fille du conseil qu'on surnomme « Yurei »."},
+{"n":"{pseudo}","t":"Tu l'aides à le retrouver ?","choix":[
+{"t":"Chercher avec elle et lire les passages sur Yurei","love":{"Shiori":5,"Midori":2},"flag":["sac_shiori_trouve","carnet_lu","piste_yurei_2","lore_festival_passe","route_enqueteur"],"chemin":true},
+{"t":"Le retrouver et le lui rendre sans l'ouvrir","love":{"Shiori":5},"flag":["sac_shiori_trouve","carnet_respecte","route_pilier"],"chemin":true},
+{"t":"Mémoriser son contenu avant de le lui rendre","love":{"Shiori":3},"flag":["sac_shiori_trouve","carnet_lu","route_double"]}
+]}
+]},
+{"perso":"Shiori","lignes":[{"lieu":"lycee_bibliotheque","n":"Shiori","e":"content","t":"Merci d'être passé. Le silence est plus doux avec toi."}]}
+],
+"lycee_cafeteria":[
+{"si":"!cafet_faite","perso":"Midori","lignes":[
+{"lieu":"lycee_cafeteria","h":"10:40","n":"Midori","e":"content","set":"cafet_faite","t":"Hé, {pseudo} ! À la cafét, les langues se délient vite !"},
+{"n":"Midori","e":"neutre","love":{"Midori":4},"t":"Certains ont vu une silhouette sur le toit à la tombée du jour."},
+{"n":"Midori","e":"neutre","t":"D'autres disent qu'on prépare un sabotage pour samedi."},
+{"n":"{pseudo}","t":"Comment tu orientes la discussion ?","choix":[
+{"t":"Recouper les témoignages avec Midori sur un schéma","love":{"Midori":5},"flag":["carnet_midori","piste_yurei_2","route_enqueteur"],"chemin":true},
+{"t":"Lancer une blague pour détendre la table","love":{"Midori":3,"Haru":3,"Rina":2},"flag":["pause_cafet","route_pilier"]},
+{"t":"Laisser entendre qu'un scandale se prépare","love":{"Midori":4,"Akane":-2},"flag":["rumeur_amplifiee","route_chaos"]}
+]}
+]},
+{"perso":"Midori","lignes":[{"lieu":"lycee_cafeteria","n":"Midori","e":"content","t":"Je t'ai gardé une place pour faire le point sur tes pistes."}]}
+],
+"lycee_toit_matin":[
+{"si":"!toit_fait","perso":"Rina","lignes":[
+{"lieu":"lycee_toit_matin","h":"10:45","n":"Rina","e":"neutre","set":"toit_fait","t":"Toi aussi tu montes ici ? La porte était entrouverte..."},
+{"n":"Rina","e":"peur","love":{"Rina":4},"t":"Hier soir, j'ai cru entendre chuchoter près de la rambarde."},
+{"n":"Rina","e":"peur","t":"Alors que tout le monde était rentré."},
+{"n":"{pseudo}","e":"neutre","si":"biblio_faite&carnet_lu","t":"Le carnet de Shiori cite justement le toit comme rendez-vous."},
+{"n":"{pseudo}","t":"Tu restes observer le toit ?","choix":[
+{"t":"Inspecter la rambarde et le verrou avec Rina","love":{"Rina":5},"flag":["piste_yurei_3","route_enqueteur"],"chemin":true},
+{"t":"Rester avec Rina pour lui changer les idées","love":{"Rina":5,"Shiori":2},"flag":["toit_calme","route_pilier"]},
+{"t":"Rester seul après son départ pour observer la cour","love":{"Rina":2},"flag":["toit_solitaire","route_solitaire"]}
+]}
+]},
+{"perso":"Rina","lignes":[{"lieu":"lycee_toit_matin","n":"Rina","e":"content","t":"Il y a du vent, mais la vue sur le lycée est incroyable."}]}
+],
+"lycee_portail_matin":[
+{"si":"!portail_fait","perso":"Haru","lignes":[
+{"lieu":"lycee_portail_matin","h":"10:50","n":"Haru","e":"neutre","set":"portail_fait","t":"Tu surveilles déjà le portail ?"},
+{"n":"Haru","e":"neutre","t":"Ce matin, deux élèves de Tokyo repéraient le quartier."},
+{"n":"{pseudo}","e":"neutre","t":"Des élèves de Tokyo ? Notre lycée attire déjà l'attention."}
+]},
+{"perso":"Haru","lignes":[{"lieu":"lycee_portail_matin","n":"Haru","e":"content","t":"Allez, la sonnerie va bientôt retentir !"}]}
+]
+}}},
+
+{"lieu":"lycee_cafeteria","h":"12:25","m":"midi","t":"12h25. Toute la bande se retrouve autour d'une grande table."},
+{"n":"Haru","e":"content","t":"Alors {pseudo}, tu commences à comprendre comment ça tourne ?"},
+{"si":"lore_ruban|lore_festival_passe","n":"Midori","e":"surprise","t":"J'ai fouillé les vieux albums du club photo !"},
+{"si":"lore_ruban|lore_festival_passe","n":"Midori","e":"surprise","t":"La vice-présidente est partie après un scandale au festival."},
+{"si":"lore_ruban|lore_festival_passe","n":"Midori","e":"surprise","t":"Et son emblème, c'était un ruban rouge !"},
+{"si":"lore_ruban|lore_festival_passe","n":"Akane","e":"neutre","t":"Cette histoire est classée, Midori. On a samedi à organiser."},
+{"si":"carnet_lu","n":"Shiori","e":"honteux","t":"(Elle te regarde, inquiète. Tu vas parler de ses notes ?)"},
+{"n":"{pseudo}","t":"Comment tu orientes la conversation ?","choix":[
+{"t":"Interroger Akane et Shiori sur ce qui s'est passé il y a deux ans","love":{"Midori":4,"Haru":2,"Akane":-1},"flag":["confrontation_akane","piste_yurei_3","route_enqueteur"],"chemin":true},
+{"t":"Recentrer sur le festival pour souder le groupe","love":{"Haru":4,"Rina":3,"Akane":3},"flag":["route_pilier"],"chemin":true},
+{"t":"Glisser que quelqu'un cache encore quelque chose ici","love":{"Midori":3,"Shiori":-1,"Akane":-1},"flag":["route_chaos","rumeur_amplifiee"]},
+{"t":"Te taire et observer les réactions","love":{"Shiori":3},"flag":["route_double"]}
+]},
+{"n":"Akane","e":"colere","si":"confrontation_akane","t":"Les rumeurs ne résolvent rien, {pseudo}. Restons sérieux."},
+{"n":"Rina","e":"content","si":"!confrontation_akane","t":"Samedi, notre stand va mettre une ambiance de folie !"},
+
+{"lieu":"rumeurs","h":"16:25","m":"soir","t":"16h25. Fin des cours. Les élèves descendent vers la sortie."},
+{"t":"Une lumière dorée envahit le palier."},
+{"t":"Au fond de la galerie, une porte de l'aile Est grince."},
+{"n":"{pseudo}","e":"surprise","t":"Une silhouette pâle se fige devant la fenêtre..."},
+{"n":"{pseudo}","e":"surprise","t":"...puis disparaît derrière l'angle du mur."},
+{"si":"piste_yurei_3","n":"{pseudo}","e":"neutre","t":"Les indices s'accumulent. Et maintenant, cette silhouette."},
+{"si":"!piste_yurei_3","n":"{pseudo}","e":"neutre","t":"Comme si quelqu'un veillait ici dès que le lycée se vide."},
+{"t":"Le portail ferme à 17h45. Il te reste du temps pour fouiller.",
+"libre":{"titre":"Fin de journée : dernières pistes (16h30)","hint":"Visite 2 lieux pour vérifier tes indices ou préparer le festival.","minVisites":2,"optionnel":true,
+"scenes":{
+"rumeurs":[
+{"si":"!soir_rumeurs","perso":"Shiori","lignes":[
+{"lieu":"rumeurs","h":"16:32","n":"Shiori","e":"neutre","set":"soir_rumeurs","t":"Je savais que tu reviendrais ici... Tu l'as vue aussi ?"},
+{"n":"Shiori","e":"neutre","t":"Ne crois pas tout ce qu'on raconte sur elle."},
+{"n":"Shiori","e":"triste","si":"carnet_lu","t":"Tu as lu mon carnet, alors sache une chose."},
+{"n":"Shiori","e":"triste","si":"carnet_lu","t":"Yurei ne voulait faire de mal à personne. Juste protéger un secret."},
+{"n":"Shiori","e":"content","si":"carnet_respecte","t":"Merci de ne pas avoir lu mes notes ce matin."},
+{"n":"Shiori","e":"content","si":"carnet_respecte","t":"Le ruban rouge est un avertissement, pas une malédiction."},
+{"n":"{pseudo}","t":"Que réponds-tu à Shiori ?","choix":[
+{"t":"« On découvrira la vérité ensemble, sans rien brusquer. »","love":{"Shiori":5},"flag":["confrontation_shiori","piste_yurei_3"]},
+{"t":"« Merci pour l'info. Je saurai m'en servir au bon moment. »","love":{"Shiori":2},"flag":["route_double","confrontation_shiori"]}
+]}
+]},
+{"perso":"Shiori","lignes":[{"lieu":"rumeurs","n":"Shiori","e":"content","t":"Le soleil descend vite... Ne traînons pas."}]}
+],
+"lycee_bibliotheque":[
+{"si":"!soir_biblio","perso":"Akane","lignes":[
+{"lieu":"lycee_bibliotheque","h":"16:40","n":"Akane","e":"surprise","set":"soir_biblio","t":"{pseudo} ? Qu'est-ce que tu fais aux archives à cette heure ?"},
+{"n":"Akane","e":"neutre","si":"fiches_akane_trouvees","t":"Je vérifiais les dossiers du festival d'il y a deux ans."},
+{"n":"Akane","e":"neutre","si":"fiches_akane_trouvees","t":"Quelqu'un avait ouvert cette boîte avant moi..."},
+{"n":"{pseudo}","t":"Comment réagis-tu ?","choix":[
+{"t":"Partager tes découvertes pour gagner sa confiance","love":{"Akane":5},"flag":["alliance_akane_ch1","route_enqueteur"]},
+{"t":"Faire semblant de chercher un manuel","love":{"Akane":2},"flag":["route_double"]}
+]}
+]},
+{"perso":"Akane","lignes":[{"lieu":"lycee_bibliotheque","n":"Akane","e":"neutre","t":"La bibliothèque ferme bientôt, {pseudo}."}]}
+],
+"lycee_salle_classe":[
+{"si":"!soir_classe","perso":"Rina","lignes":[
+{"lieu":"lycee_salle_classe","h":"16:48","n":"Rina","e":"content","set":"soir_classe","t":"Tu viens ranger les décos avec moi ? C'est trop sympa !"},
+{"n":"Rina","e":"honteux","love":{"Rina":4},"t":"Avec toi dans l'équipe, j'ai beaucoup moins le trac !"}
+]},
+{"perso":"Rina","lignes":[{"lieu":"lycee_salle_classe","n":"Rina","e":"content","t":"Tout est prêt dans les cartons pour samedi !"}]}
+],
+"lycee_toit_soir":[
+{"si":"!soir_toit","perso":"Midori","lignes":[
+{"lieu":"lycee_toit_soir","h":"16:55","n":"Midori","e":"surprise","set":"soir_toit","t":"Chut ! Regarde près de la grille d'aération."},
+{"n":"Midori","e":"surprise","t":"Quelqu'un a accroché un ruban rouge tout neuf !"},
+{"n":"Midori","e":"content","love":{"Midori":4},"t":"J'ai pris une photo ! Notre enquête démarre fort !"}
+]},
+{"perso":"Midori","lignes":[{"lieu":"lycee_toit_soir","n":"Midori","e":"content","t":"Quelle lumière de fin de journée ici !"}]}
+],
+"lycee_cafeteria":[
+{"si":"!soir_cafet","perso":"Haru","lignes":[
+{"lieu":"lycee_cafeteria","h":"17:02","n":"Haru","e":"content","set":"soir_cafet","t":"Un chocolat chaud avant de rentrer ? On l'a mérité !"},
+{"n":"Haru","e":"content","love":{"Haru":4},"t":"Samedi, on va montrer de quoi notre classe est capable !"}
+]},
+{"perso":"Haru","lignes":[{"lieu":"lycee_cafeteria","n":"Haru","e":"content","t":"Allez, on file vers le portail !"}]}
+]
+}}},
+
+{"lieu":"lycee_portail_soir","h":"17:45","m":"soir","n":"Midori","e":"content","t":{"neutre":"Fin du premier jour, {pseudo} ! On n'a pas chômé.","ami":"Franchement, {pseudo}, t'as géré ce premier jour comme un pro."}},
+{"n":"Midori","e":"content","t":{"neutre":"Entre le festival et l'aile Est, y'a de quoi faire.","ami":"Chaque lieu que tu as visité a déjà laissé sa trace."}},
+{"n":"Akane","e":"neutre","t":"N'oubliez pas : samedi 14h00 dans la cour. Soyez ponctuels."},
+{"n":"Haru","e":"content","t":"Rentre bien, {pseudo} ! Samedi, tout va s'accélérer."},
+{"n":"{pseudo}","e":"neutre","t":"Premier jour bouclé. Les pièces du puzzle sont posées."},
+{"n":"{pseudo}","e":"neutre","t":"À moi de décider comment les assembler."}
+]
+}
