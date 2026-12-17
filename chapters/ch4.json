@@ -4,7 +4,7 @@
   "lignes": [
     {
       "t": "Dimanche, 20h15. Après le dîner, la bande se retrouve au pied de la colline.",
-      "lieu": "sentier_lanterne",
+      "lieu": "colline_entree",
       "h": "20:15",
       "m": "nuit",
       "clear": [
@@ -91,7 +91,7 @@
     },
 
     {
-      "lieu": "banc_cerisier",
+      "lieu": "colline_cerisiers",
       "h": "20:35",
       "t": "20h35. Le chemin s'enfonce sous une longue voûte de cerisiers"
     },
@@ -126,7 +126,7 @@
     },
 
     {
-      "lieu": "belvedere_vallee",
+      "lieu": "colline_belvedere",
       "h": "20:50",
       "t": "20h50. Vous atteignez le palier intermédiaire de la colline.",
       "libre": {
@@ -140,7 +140,7 @@
               "si": "!vu_c4_temple",
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "sanctuaire_torii", "h": "20:55", "set": "vu_c4_temple", "n": "Shiori", "e": "surprise", "t": "Regarde le torii de pierre, {pseudo}..." },
+                { "lieu": "colline_sanctuaire", "h": "20:55", "set": "vu_c4_temple", "n": "Shiori", "e": "surprise", "t": "Regarde le torii de pierre, {pseudo}..." },
                 { "n": "Shiori", "e": "surprise", "t": "Quelqu'un a noué un ruban rouge neuf autour de la lanterne de gauche." },
                 { "n": "{pseudo}", "e": "neutre", "t": "Sous le ruban, une plaque de bois porte deux initiales gravées à la hâte :" },
                 { "n": "{pseudo}", "e": "neutre", "t": "la même calligraphie que dans ton carnet d'archives." },
@@ -186,7 +186,7 @@
             {
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "sanctuaire_torii", "n": "Shiori", "e": "neutre", "t": "Le silence autour du sanctuaire semble presque nous protéger." }
+                { "lieu": "colline_sanctuaire", "n": "Shiori", "e": "neutre", "t": "Le silence autour du sanctuaire semble presque nous protéger." }
               ]
             }
           ],
@@ -195,7 +195,7 @@
               "si": "!vu_c4_foret",
               "perso": "Midori",
               "lignes": [
-                { "lieu": "passerelle_bois", "h": "21:05", "set": "vu_c4_foret", "n": "Midori", "e": "surprise", "t": "Chut, {pseudo} ! Écoute les branches craquer en contrebas du sentier !" },
+                { "lieu": "colline_foret", "h": "21:05", "set": "vu_c4_foret", "n": "Midori", "e": "surprise", "t": "Chut, {pseudo} ! Écoute les branches craquer en contrebas du sentier !" },
                 { "n": "Akane", "e": "colere", "t": "Ce n'est pas un animal." },
                 { "n": "Akane", "e": "colere", "t": "Quelqu'un marche en parallèle de notre groupe sans lampe torche." },
                 {
@@ -226,7 +226,7 @@
             {
               "perso": "Midori",
               "lignes": [
-                { "lieu": "passerelle_bois", "n": "Midori", "e": "content", "t": "Les lucioles commencent à sortir entre les fougères !" }
+                { "lieu": "colline_foret", "n": "Midori", "e": "content", "t": "Les lucioles commencent à sortir entre les fougères !" }
               ]
             }
           ],
@@ -235,7 +235,7 @@
               "si": "!vu_c4_tunnel",
               "perso": "Rina",
               "lignes": [
-                { "lieu": "banc_cerisier", "h": "21:15", "set": "vu_c4_tunnel", "n": "Rina", "e": "content", "t": "Regarde les pétales sous la lune, {pseudo} !" },
+                { "lieu": "colline_cerisiers", "h": "21:15", "set": "vu_c4_tunnel", "n": "Rina", "e": "content", "t": "Regarde les pétales sous la lune, {pseudo} !" },
                 { "n": "Rina", "e": "content", "t": "C'est encore plus beau que pendant le festival !" },
                 { "n": "Haru", "e": "content", "t": "On dirait une scène de cinéma !" },
                 { "n": "Haru", "e": "content", "t": "Profitez-en avant que la semaine de cours ne reprenne !" },
@@ -260,7 +260,7 @@
             {
               "perso": "Rina",
               "lignes": [
-                { "lieu": "banc_cerisier", "n": "Rina", "e": "content", "t": "J'aimerais que cette nuit ne s'arrête jamais !" }
+                { "lieu": "colline_cerisiers", "n": "Rina", "e": "content", "t": "J'aimerais que cette nuit ne s'arrête jamais !" }
               ]
             }
           ],
@@ -269,7 +269,7 @@
               "si": "!vu_c4_belvedere",
               "perso": "Akane",
               "lignes": [
-                { "lieu": "belvedere_vallee", "h": "21:25", "set": "vu_c4_belvedere", "n": "Akane", "e": "neutre", "t": "De ce belvédère, on voit toute la baie et les lumières du lycée en bas." },
+                { "lieu": "colline_belvedere", "h": "21:25", "set": "vu_c4_belvedere", "n": "Akane", "e": "neutre", "t": "De ce belvédère, on voit toute la baie et les lumières du lycée en bas." },
                 { "n": "Akane", "e": "triste", "t": "Tu sais {pseudo}... depuis l'incident d'il y a deux ans," },
                 { "n": "Akane", "e": "triste", "t": "j'ai toujours eu peur que notre classe éclate à la première crise." },
                 {
@@ -293,7 +293,7 @@
             {
               "perso": "Akane",
               "lignes": [
-                { "lieu": "belvedere_vallee", "n": "Akane", "e": "content", "t": "L'air est pur ici. La coupole de l'observatoire est juste au-dessus." }
+                { "lieu": "colline_belvedere", "n": "Akane", "e": "content", "t": "L'air est pur ici. La coupole de l'observatoire est juste au-dessus." }
               ]
             }
           ]
@@ -302,7 +302,7 @@
     },
 
     {
-      "lieu": "observatoire",
+      "lieu": "colline_observatoire",
       "h": "21:45",
       "t": "21h45. Vous atteignez enfin le sommet, devant la coupole de l'observatoire."
     },
@@ -481,7 +481,7 @@
     { "si": "f4_haru&f4_fin_couple|f4_haru&f4_fin_secret", "t": "Son regard brille d'une émotion sincère tandis qu'il te sourit." },
 
     {
-      "lieu": "observatoire",
+      "lieu": "colline_observatoire",
       "h": "22:20",
       "m": "tension",
       "t": "22h20. Un déclic métallique résonne dans les fourrés bordant l'observatoire."
