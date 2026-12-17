@@ -3,8 +3,8 @@
   "titre": "La Colline de la Pleine Lune",
   "lignes": [
     {
-      "t": "Dimanche, 20h15. Après le dîner, toute la bande se retrouve au pied de la colline qui surplombe la ville.",
-      "lieu": "colline_entree",
+      "t": "Dimanche, 20h15. Après le dîner, la bande se retrouve au pied de la colline.",
+      "lieu": "sentier_lanterne",
       "h": "20:15",
       "m": "nuit",
       "clear": [
@@ -12,29 +12,52 @@
         "vu_c4_tunnel", "vu_c4_foret", "vu_c4_temple", "vu_c4_belvedere",
         "f4_rina", "f4_shiori", "f4_midori", "f4_akane", "f4_haru",
         "f4_fin_couple", "f4_fin_secret", "f4_fin_proche",
-        "piste_yurei_4", "yurei_sanctuaire_vu", "espion_colline_repere", "fausse_piste_colline", "photo_colline_prise"
+        "piste_yurei_4", "yurei_sanctuaire_vu", "espion_colline_repere",
+        "fausse_piste_colline", "photo_colline_prise", "photo_colline_floue",
+        "piege_tendu_ch4", "pacte_sanctuaire_shiori", "preuve_sanctuaire",
+        "souvenir_cerisiers", "confidence_cerisiers",
+        "promesse_akane_colline", "preparation_crise_ch4"
       ]
     },
-    { "t": "La pleine lune éclaire les marches de pierre et les premiers cerisiers d'une lueur argentée presque irréelle." },
-    { "n": "Haru", "e": "content", "love": { "Haru": 3 }, "t": "Vous avez vu la taille de la lune ce soir ? On dirait qu'on peut la toucher depuis la coupole de l'observatoire !" },
-    { "n": "Rina", "e": "content", "love": { "Rina": 2 }, "t": "C'est trop beau ! Et dire que demain matin on retourne en classe avec deux nouveaux élèves..." },
+    { "t": "La pleine lune éclaire les marches de pierre et les premiers cerisiers." },
+    { "n": "Haru", "e": "content", "love": { "Haru": 3 }, "t": "Vous avez vu la taille de la lune ce soir ?" },
+    { "n": "Haru", "e": "content", "t": "On dirait qu'on peut la toucher depuis la coupole de l'observatoire !" },
+    { "n": "Rina", "e": "content", "love": { "Rina": 2 }, "t": "C'est trop beau !" },
+    { "n": "Rina", "e": "content", "t": "Et dire que demain matin on retourne en classe avec deux nouveaux élèves..." },
     {
       "si": "ombre_parc_soir",
       "n": "{pseudo}",
       "e": "neutre",
-      "t": "Tu jettes un coup d'œil vers les arbres en bas du sentier. Après le flash aperçu devant le parc d'attractions, tu sais que quelqu'un vous suit peut-être encore."
+      "t": "Tu jettes un coup d'œil vers les arbres en bas du sentier."
+    },
+    {
+      "si": "ombre_parc_soir",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "Après le flash devant le parc, tu sais que quelqu'un vous suit peut-être."
     },
     {
       "si": "piste_yurei_3|indice_manoir_yurei",
       "n": "Shiori",
       "e": "neutre",
       "love": { "Shiori": 2 },
-      "t": "...Sur les anciens plans du lycée, le vieux sanctuaire à mi-pente de cette colline était le lieu de rendez-vous des membres du conseil il y a deux ans."
+      "t": "...Sur les anciens plans, le vieux sanctuaire à mi-pente de cette colline"
+    },
+    {
+      "si": "piste_yurei_3|indice_manoir_yurei",
+      "n": "Shiori",
+      "e": "neutre",
+      "t": "était le rendez-vous des membres du conseil il y a deux ans."
     },
     {
       "n": "Akane",
       "e": "neutre",
-      "t": "Gardons un rythme régulier et restons groupés jusqu'au belvédère. La forêt est dense hors des lanternes."
+      "t": "Gardons un rythme régulier et restons groupés jusqu'au belvédère."
+    },
+    {
+      "n": "Akane",
+      "e": "neutre",
+      "t": "La forêt est dense hors des lanternes."
     },
     {
       "n": "{pseudo}",
@@ -68,14 +91,20 @@
     },
 
     {
-      "lieu": "colline_tunnel_arbres",
+      "lieu": "banc_cerisier",
       "h": "20:35",
-      "t": "20h35. Le chemin s'enfonce sous une longue voûte de cerisiers dont les branches entrelacées filtrent la lumière lunaire."
+      "t": "20h35. Le chemin s'enfonce sous une longue voûte de cerisiers"
     },
-    { "n": "Midori", "e": "content", "t": "Cette allée sous la lune est digne d'un film ! Attendez que je règle la sensibilité de nuit !" },
+    { "t": "dont les branches entrelacées filtrent la lumière lunaire." },
+    { "n": "Midori", "e": "content", "t": "Cette allée sous la lune est digne d'un film !" },
+    { "n": "Midori", "e": "content", "t": "Attendez que je règle la sensibilité de nuit !" },
     {
       "si": "espion_colline_repere",
-      "t": "En jetant un regard derrière un tronc massif, tu aperçois brièvement le reflet d'un écran de téléphone dans les fourrés en contrebas."
+      "t": "Derrière un tronc massif, tu aperçois le reflet d'un écran de téléphone"
+    },
+    {
+      "si": "espion_colline_repere",
+      "t": "dans les fourrés en contrebas."
     },
     {
       "si": "espion_colline_repere",
@@ -97,28 +126,38 @@
     },
 
     {
-      "lieu": "colline_belvedere",
+      "lieu": "belvedere_vallee",
       "h": "20:50",
-      "t": "20h50. Vous atteignez le palier intermédiaire de la colline. Quatre sentiers rayonnent autour de la clairière avant la montée finale vers l'observatoire.",
+      "t": "20h50. Vous atteignez le palier intermédiaire de la colline.",
       "libre": {
         "titre": "Ascension — Les Sentiers de la Colline",
         "hint": "Explore au moins 3 lieux de la colline. L'ordre de visite révèle des scènes et des indices clés.",
         "minVisites": 3,
         "optionnel": false,
         "scenes": {
-          "colline_temple_sanctuaire": [
+          "sanctuaire_torii": [
             {
               "si": "!vu_c4_temple",
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "colline_temple_sanctuaire", "h": "20:55", "set": "vu_c4_temple", "n": "Shiori", "e": "surprise", "t": "Regarde le torii de pierre, {pseudo}... Quelqu'un a noué un ruban rouge tout neuf autour de la lanterne de gauche." },
-                { "n": "{pseudo}", "e": "neutre", "t": "Sous le ruban, une petite plaque de bois porte deux initiales gravées à la hâte : la même calligraphie que dans ton carnet d'archives." },
-                { "t": "Soudain, le vent tombe d'un coup. Entre les colonnes du sanctuaire, une silhouette translucide vêtue d'un ancien uniforme du lycée semble vous observer un instant... avant de s'évanouir dans la brume." },
+                { "lieu": "sanctuaire_torii", "h": "20:55", "set": "vu_c4_temple", "n": "Shiori", "e": "surprise", "t": "Regarde le torii de pierre, {pseudo}..." },
+                { "n": "Shiori", "e": "surprise", "t": "Quelqu'un a noué un ruban rouge neuf autour de la lanterne de gauche." },
+                { "n": "{pseudo}", "e": "neutre", "t": "Sous le ruban, une plaque de bois porte deux initiales gravées à la hâte :" },
+                { "n": "{pseudo}", "e": "neutre", "t": "la même calligraphie que dans ton carnet d'archives." },
+                { "t": "Soudain, le vent tombe d'un coup. Entre les colonnes du sanctuaire," },
+                { "t": "une silhouette translucide en ancien uniforme vous observe un instant..." },
+                { "t": "avant de s'évanouir dans la brume." },
                 {
                   "si": "piste_yurei_3|omamori_rouge_trouve",
                   "n": "Shiori",
                   "e": "peur",
-                  "t": "Tu l'as vue aussi... « Yurei » ne cherche pas à nous chasser. Elle pointe du doigt le sentier vers l'observatoire !"
+                  "t": "Tu l'as vue aussi... « Yurei » ne cherche pas à nous chasser."
+                },
+                {
+                  "si": "piste_yurei_3|omamori_rouge_trouve",
+                  "n": "Shiori",
+                  "e": "peur",
+                  "t": "Elle pointe du doigt le sentier vers l'observatoire !"
                 },
                 {
                   "n": "{pseudo}",
@@ -147,17 +186,18 @@
             {
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "colline_temple_sanctuaire", "n": "Shiori", "e": "neutre", "t": "Le silence autour du sanctuaire semble presque nous protéger." }
+                { "lieu": "sanctuaire_torii", "n": "Shiori", "e": "neutre", "t": "Le silence autour du sanctuaire semble presque nous protéger." }
               ]
             }
           ],
-          "colline_sentier_foret": [
+          "passerelle_bois": [
             {
               "si": "!vu_c4_foret",
               "perso": "Midori",
               "lignes": [
-                { "lieu": "colline_sentier_foret", "h": "21:05", "set": "vu_c4_foret", "n": "Midori", "e": "surprise", "t": "Chut, {pseudo} ! Écoute les branches craquer juste en contrebas du sentier forestier !" },
-                { "n": "Akane", "e": "colere", "t": "Ce n'est pas un animal. Quelqu'un marche en parallèle de notre groupe sans lampe torche." },
+                { "lieu": "passerelle_bois", "h": "21:05", "set": "vu_c4_foret", "n": "Midori", "e": "surprise", "t": "Chut, {pseudo} ! Écoute les branches craquer en contrebas du sentier !" },
+                { "n": "Akane", "e": "colere", "t": "Ce n'est pas un animal." },
+                { "n": "Akane", "e": "colere", "t": "Quelqu'un marche en parallèle de notre groupe sans lampe torche." },
                 {
                   "n": "{pseudo}",
                   "t": "Comment réagissez-vous sur le sentier sombre ?",
@@ -179,23 +219,26 @@
                     }
                   ]
                 },
-                { "n": "Midori", "e": "neutre", "si": "espion_colline_repere", "t": "Une silhouette avec un long manteau a détalé vers la route ! Ça confirme qu'on est surveillés !" }
+                { "n": "Midori", "e": "neutre", "si": "espion_colline_repere", "t": "Une silhouette en long manteau a détalé vers la route !" },
+                { "n": "Midori", "e": "neutre", "si": "espion_colline_repere", "t": "Ça confirme qu'on est surveillés !" }
               ]
             },
             {
               "perso": "Midori",
               "lignes": [
-                { "lieu": "colline_sentier_foret", "n": "Midori", "e": "content", "t": "Les lucioles commencent à sortir entre les fougères !" }
+                { "lieu": "passerelle_bois", "n": "Midori", "e": "content", "t": "Les lucioles commencent à sortir entre les fougères !" }
               ]
             }
           ],
-          "colline_tunnel_arbres": [
+          "banc_cerisier": [
             {
               "si": "!vu_c4_tunnel",
               "perso": "Rina",
               "lignes": [
-                { "lieu": "colline_tunnel_arbres", "h": "21:15", "set": "vu_c4_tunnel", "n": "Rina", "e": "content", "t": "Regarde les pétales qui tourbillonnent sous la lune, {pseudo} ! C'est encore plus beau que pendant le festival !" },
-                { "n": "Haru", "e": "content", "t": "On dirait une scène de cinéma ! Profitez-en avant que la semaine de cours ne reprenne !" },
+                { "lieu": "banc_cerisier", "h": "21:15", "set": "vu_c4_tunnel", "n": "Rina", "e": "content", "t": "Regarde les pétales sous la lune, {pseudo} !" },
+                { "n": "Rina", "e": "content", "t": "C'est encore plus beau que pendant le festival !" },
+                { "n": "Haru", "e": "content", "t": "On dirait une scène de cinéma !" },
+                { "n": "Haru", "e": "content", "t": "Profitez-en avant que la semaine de cours ne reprenne !" },
                 {
                   "n": "{pseudo}",
                   "t": "Tu profites de ce répit sous les cerisiers pour :",
@@ -217,17 +260,18 @@
             {
               "perso": "Rina",
               "lignes": [
-                { "lieu": "colline_tunnel_arbres", "n": "Rina", "e": "content", "t": "J'aimerais que cette nuit ne s'arrête jamais !" }
+                { "lieu": "banc_cerisier", "n": "Rina", "e": "content", "t": "J'aimerais que cette nuit ne s'arrête jamais !" }
               ]
             }
           ],
-          "colline_belvedere": [
+          "belvedere_vallee": [
             {
               "si": "!vu_c4_belvedere",
               "perso": "Akane",
               "lignes": [
-                { "lieu": "colline_belvedere", "h": "21:25", "set": "vu_c4_belvedere", "n": "Akane", "e": "neutre", "t": "De ce belvédère, on voit toute la baie et les lumières du lycée tout en bas." },
-                { "n": "Akane", "e": "triste", "t": "Tu sais {pseudo}... depuis l'incident d'il y a deux ans, j'ai toujours eu peur que notre classe éclate à la première crise." },
+                { "lieu": "belvedere_vallee", "h": "21:25", "set": "vu_c4_belvedere", "n": "Akane", "e": "neutre", "t": "De ce belvédère, on voit toute la baie et les lumières du lycée en bas." },
+                { "n": "Akane", "e": "triste", "t": "Tu sais {pseudo}... depuis l'incident d'il y a deux ans," },
+                { "n": "Akane", "e": "triste", "t": "j'ai toujours eu peur que notre classe éclate à la première crise." },
                 {
                   "n": "{pseudo}",
                   "t": "Que lui réponds-tu face aux lumières de la ville ?",
@@ -249,7 +293,7 @@
             {
               "perso": "Akane",
               "lignes": [
-                { "lieu": "colline_belvedere", "n": "Akane", "e": "content", "t": "L'air est pur ici. La coupole de l'observatoire est juste au-dessus." }
+                { "lieu": "belvedere_vallee", "n": "Akane", "e": "content", "t": "L'air est pur ici. La coupole de l'observatoire est juste au-dessus." }
               ]
             }
           ]
@@ -258,12 +302,12 @@
     },
 
     {
-      "lieu": "colline_observatoire",
+      "lieu": "observatoire",
       "h": "21:45",
-      "t": "21h45. Vous atteignez enfin le sommet de la colline, devant la grande coupole blanche de l'observatoire."
+      "t": "21h45. Vous atteignez enfin le sommet, devant la coupole de l'observatoire."
     },
     { "n": "Haru", "e": "content", "t": "On y est ! La vue sur la pleine lune depuis la terrasse est incroyable !" },
-    { "n": "Midori", "e": "content", "t": "Allez, chacun se pose où il veut pour admirer les étoiles avant de redescendre !" },
+    { "n": "Midori", "e": "content", "t": "Allez, chacun se pose où il veut pour admirer les étoiles !" },
     {
       "n": "{pseudo}",
       "t": "Vers qui te diriges-tu sur la terrasse baignée par la pleine lune ?",
@@ -301,8 +345,9 @@
       ]
     },
 
-    { "si": "f4_rina", "lieu": "colline_etoiles", "t": "Sous la voûte étoilée, Rina se tourne vers toi, les joues légèrement rosies par l'air frais.", "set": ["cg4"] },
-    { "si": "f4_rina", "n": "Rina", "e": "honteux", "t": "Tu sais {pseudo}... avant ton arrivée, je faisais toujours semblant que tout allait bien. Avec toi, j'ai plus besoin de jouer un rôle." },
+    { "si": "f4_rina", "lieu": "colline_etoiles", "t": "Sous la voûte étoilée, Rina se tourne vers toi, les joues rosies.", "set": ["cg4"] },
+    { "si": "f4_rina", "n": "Rina", "e": "honteux", "t": "Tu sais {pseudo}... avant ton arrivée, je faisais semblant que tout allait bien." },
+    { "si": "f4_rina", "n": "Rina", "e": "honteux", "t": "Avec toi, j'ai plus besoin de jouer un rôle." },
     {
       "si": "f4_rina",
       "n": "{pseudo}",
@@ -325,10 +370,11 @@
         }
       ]
     },
-    { "si": "f4_rina&(f4_fin_couple|f4_fin_secret)", "n": "Rina", "e": "content", "t": "Elle entrelace doucement ses doigts aux tiens face aux étoiles, rayonnante." },
+    { "si": "f4_rina&f4_fin_couple|f4_rina&f4_fin_secret", "t": "Elle entrelace doucement ses doigts aux tiens face aux étoiles, rayonnante." },
 
     { "si": "f4_shiori", "lieu": "colline_etoiles", "t": "Près du promontoire, la lumière argentée fait briller les yeux de Shiori.", "set": ["cg4"] },
-    { "si": "f4_shiori", "n": "Shiori", "e": "honteux", "t": "J'ai toujours préféré les histoires dans les livres à la vraie vie... jusqu'à ce que tu franchisses la porte de la bibliothèque, {pseudo}." },
+    { "si": "f4_shiori", "n": "Shiori", "e": "honteux", "t": "J'ai toujours préféré les histoires dans les livres à la vraie vie..." },
+    { "si": "f4_shiori", "n": "Shiori", "e": "honteux", "t": "jusqu'à ce que tu franchisses la porte de la bibliothèque, {pseudo}." },
     {
       "si": "f4_shiori",
       "n": "{pseudo}",
@@ -351,10 +397,11 @@
         }
       ]
     },
-    { "si": "f4_shiori&(f4_fin_couple|f4_fin_secret)", "n": "Shiori", "e": "content", "t": "Elle pose doucement sa tête contre ton épaule dans le calme de la nuit." },
+    { "si": "f4_shiori&f4_fin_couple|f4_shiori&f4_fin_secret", "t": "Elle pose doucement sa tête contre ton épaule dans le calme de la nuit." },
 
     { "si": "f4_midori", "lieu": "colline_etoiles", "t": "Sur le promontoire, Midori regarde l'horizon avec un sourire paisible.", "set": ["cg4"] },
-    { "si": "f4_midori", "n": "Midori", "e": "honteux", "t": "D'habitude je cherche toujours le meilleur angle... mais là, je veux juste rester dans le cadre avec toi, {pseudo}." },
+    { "si": "f4_midori", "n": "Midori", "e": "honteux", "t": "D'habitude je cherche toujours le meilleur angle..." },
+    { "si": "f4_midori", "n": "Midori", "e": "honteux", "t": "mais là, je veux juste rester dans le cadre avec toi, {pseudo}." },
     {
       "si": "f4_midori",
       "n": "{pseudo}",
@@ -377,10 +424,11 @@
         }
       ]
     },
-    { "si": "f4_midori&(f4_fin_couple|f4_fin_secret)", "n": "Midori", "e": "content", "t": "Elle rit doucement et serre ta main contre la rambarde." },
+    { "si": "f4_midori&f4_fin_couple|f4_midori&f4_fin_secret", "t": "Elle rit doucement et serre ta main contre la rambarde." },
 
-    { "si": "f4_akane", "lieu": "colline_etoiles", "t": "À l'écart de la coupole, Akane contemple la pleine lune avec une douceur rare.", "set": ["cg4"] },
-    { "si": "f4_akane", "n": "Akane", "e": "honteux", "t": "Je passe mon temps à tout contrôler par peur de perdre ceux qui comptent... Mais avec toi, {pseudo}, je n'ai plus peur de lâcher prise." },
+    { "si": "f4_akane", "lieu": "colline_etoiles", "t": "À l'écart de la coupole, Akane contemple la pleine lune avec douceur.", "set": ["cg4"] },
+    { "si": "f4_akane", "n": "Akane", "e": "honteux", "t": "Je passe mon temps à tout contrôler par peur de perdre ceux qui comptent..." },
+    { "si": "f4_akane", "n": "Akane", "e": "honteux", "t": "Mais avec toi, {pseudo}, je n'ai plus peur de lâcher prise." },
     {
       "si": "f4_akane",
       "n": "{pseudo}",
@@ -403,10 +451,11 @@
         }
       ]
     },
-    { "si": "f4_akane&(f4_fin_couple|f4_fin_secret)", "n": "Akane", "e": "content", "t": "Elle ferme les yeux un instant et rapproche sa main de la tienne." },
+    { "si": "f4_akane&f4_fin_couple|f4_akane&f4_fin_secret", "t": "Elle ferme les yeux un instant et rapproche sa main de la tienne." },
 
-    { "si": "f4_haru", "lieu": "colline_etoiles", "t": "Sur les marches de l'observatoire, Haru te tend une canette chaude sous les étoiles.", "set": ["cg4"] },
-    { "si": "f4_haru", "n": "Haru", "e": "honteux", "t": "Je joue toujours le gars cool qui dédramatise tout... mais la vérité, {pseudo}, c'est que tu es devenu la personne la plus importante pour moi." },
+    { "si": "f4_haru", "lieu": "colline_etoiles", "t": "Sur les marches, Haru te tend une canette chaude sous les étoiles.", "set": ["cg4"] },
+    { "si": "f4_haru", "n": "Haru", "e": "honteux", "t": "Je joue toujours le gars cool qui dédramatise tout..." },
+    { "si": "f4_haru", "n": "Haru", "e": "honteux", "t": "mais la vérité, {pseudo}, c'est que tu es devenu la personne la plus importante." },
     {
       "si": "f4_haru",
       "n": "{pseudo}",
@@ -429,28 +478,41 @@
         }
       ]
     },
-    { "si": "f4_haru&(f4_fin_couple|f4_fin_secret)", "n": "Haru", "e": "content", "t": "Son regard brille d'une émotion sincère tandis qu'il te sourit." },
+    { "si": "f4_haru&f4_fin_couple|f4_haru&f4_fin_secret", "t": "Son regard brille d'une émotion sincère tandis qu'il te sourit." },
 
     {
-      "lieu": "colline_observatoire",
+      "lieu": "observatoire",
       "h": "22:20",
       "m": "tension",
-      "t": "22h20. Tandis que le groupe se rassemble pour entamer la descente, un déclic métallique résonne dans les fourrés bordant l'observatoire."
+      "t": "22h20. Un déclic métallique résonne dans les fourrés bordant l'observatoire."
     },
     {
       "si": "!fausse_piste_colline",
-      "t": "Un objectif zoom se rétracte derrière un pin. Quelqu'un vient d'immortaliser votre soirée sur la colline avant de disparaître dans l'ombre.",
+      "t": "Un objectif zoom se rétracte derrière un pin.",
       "set": "photo_colline_prise"
     },
     {
+      "si": "!fausse_piste_colline",
+      "t": "Quelqu'un vient d'immortaliser votre soirée avant de disparaître."
+    },
+    {
       "si": "fausse_piste_colline",
-      "t": "Grâce à ton changement d'itinéraire plus tôt, l'espion embusqué n'a capturé qu'une photo floue et prise de trop loin — mais il a tout de même de quoi alimenter les rumeurs demain.",
+      "t": "Grâce à ton changement d'itinéraire, l'espion n'a qu'une photo floue",
       "set": "photo_colline_floue"
+    },
+    {
+      "si": "fausse_piste_colline",
+      "t": "— mais il a tout de même de quoi alimenter les rumeurs demain."
     },
     {
       "n": "{pseudo}",
       "e": "neutre",
-      "t": "La pleine lune s'efface derrière les nuages. Demain matin, les nouveaux élèves de Tokyo font leur entrée — et la bataille pour la vérité va commencer."
+      "t": "La pleine lune s'efface derrière les nuages."
+    },
+    {
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "Demain, les nouveaux élèves de Tokyo font leur entrée — la bataille commence."
     },
     { "t": "Fin du Chapitre 4 — À suivre dans le Chapitre 5...", "clear": ["cg4"] }
   ]
