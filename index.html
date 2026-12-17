@@ -223,35 +223,6 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ---------- Ruban discret (choix de chemin) ---------- */
-#ruban {
-  position: fixed;
-  top: 10.5%;
-  left: 50%;
-  z-index: 32;
-  max-width: 86vw;
-  padding: 9px 22px;
-  border-radius: 99px;
-  background: rgba(244, 238, 255, 0.94);
-  border: 2px solid #9b7fe0;
-  color: #4d1d4f;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: bold;
-  font-size: 14.5px;
-  letter-spacing: 0.02em;
-  text-align: center;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6px 18px rgba(45, 31, 94, 0.25);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -12px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-#ruban.visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
 /* ---------- Plus, Chapitres, Gallery ---------- */
 .sub { position: absolute; inset: 0; z-index: 16; display: none; justify-content: center; align-items: center; }
 .sub.on { display: flex; }
@@ -702,7 +673,6 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
       <button id="message-ok" type="button" aria-label="OK"></button>
     </div>
   </div>
-  <div id="ruban"></div>
   <div id="vue"><img alt=""></div>
 
   <div id="fins-modal" aria-label="Galerie des 65 fins">
@@ -1037,7 +1007,7 @@ function majSon() {
   im.style.left = (g.x - bx / bw * g.w) + "cqw"; im.style.top = (g.y - by / bh * g.h) + "cqw";
 }
 
-let chap = 1, i = 0, lignes = [], choix = null, selSet = null, timerMsg, timerRuban, token = 0, occupe = false, snap = null;
+let chap = 1, i = 0, lignes = [], choix = null, selSet = null, timerMsg, token = 0, occupe = false, snap = null;
 let routeFinActive = null;
 let LOVE = {}, FLAGS = {}, ETAT = {}, FOCUS = null;
 let LIBRE = null, SUB_SCENE = null, QUETE_ACTIVE = null;
@@ -1068,24 +1038,7 @@ function msg(t) {
 $("#message-ok").addEventListener("click", e => { e.stopPropagation(); fermerMsg(); });
 $("#message").addEventListener("click", e => { e.stopPropagation(); fermerMsg(); });
 
-function afficherRuban(t) {
-  const el = $("#ruban");
-  if (!el) return;
-  el.textContent = t;
-  el.classList.add("visible");
-  clearTimeout(timerRuban);
-  timerRuban = setTimeout(() => el.classList.remove("visible"), 2400);
-}
-
-function notifierCheminSiActif(flagsAjoutes, cheminForce, voieTexte) {
-  if (voieTexte) {
-    afficherRuban(formaterTexte(voieTexte));
-    return;
-  }
-  const liste = [].concat(flagsAjoutes || []);
-  const declenche = Boolean(cheminForce) || liste.some(f => Array.isArray(FLAGS_CHEMIN) && FLAGS_CHEMIN.includes(f));
-  if (declenche) afficherRuban("Le fil du destin vient de changer…");
-}
+function notifierCheminSiActif() {}
 
 function appliquerLove(loveObj) {
   if (!loveObj) return;
