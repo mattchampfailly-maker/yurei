@@ -3,12 +3,12 @@
   "titre": "L'Heure de Vérité",
   "lignes": [
     {
-      "t": "Mercredi, 08h00. Une brume légère se dissipe au-dessus de la cour du lycée, annonçant la journée la plus décisive de l'année.",
+      "t": "Mercredi, 08h00. Une brume légère se dissipe au-dessus de la cour du lycée,",
       "lieu": "lycee_cour_matin",
       "h": "08:00",
       "m": "matin",
       "clear": [
-        "cg7", "fin_debloquee",
+        "cg7", "fin_debloquee", "yurei_complet",
         "r_active_enqueteur", "r_active_pilier", "r_active_double", "r_active_solitaire", "r_active_chaos",
         "issue_01", "issue_02", "issue_03", "issue_04", "issue_05", "issue_06",
         "issue_07", "issue_08", "issue_09", "issue_10", "issue_11", "issue_12", "issue_13",
@@ -20,13 +20,19 @@
         "fin_53", "fin_54", "fin_55", "fin_56", "fin_57", "fin_58", "fin_59", "fin_60", "fin_61", "fin_62", "fin_63", "fin_64", "fin_65"
       ]
     },
+    { "t": "annonçant la journée la plus décisive de l'année." },
     { "n": "{pseudo}", "e": "neutre", "t": "17h45 à l'observatoire. Ce soir, les masques tombent pour tout le monde." },
     { "n": "Haru", "e": "neutre", "love": { "Haru": 2 }, "t": "Salut {pseudo}. T'es prêt pour ce soir ? Tout le groupe est déjà sur les nerfs." },
-    { "n": "Rina", "e": "neutre", "love": { "Rina": 2 }, "t": "On ne va pas reculer maintenant. Après tout ce qu'on a traversé depuis la rentrée, on doit affronter Yuna et Ren ensemble." },
-    { "n": "Akane", "e": "neutre", "love": { "Akane": 2 }, "t": "J'ai passé la nuit à vérifier les anciens registres du conseil des élèves d'il y a deux ans." },
-    { "n": "Akane", "e": "surprise", "t": "Le détournement de budget qui avait fait accuser Aoi a été commis par un ancien trésorier diplômé depuis. Elle était totalement innocente." },
-    { "n": "Midori", "e": "content", "love": { "Midori": 2 }, "t": "Et j'ai sauvegardé toutes nos preuves et métadonnées en triple exemplaire. Impossible de les effacer !" },
-    { "n": "Shiori", "e": "neutre", "love": { "Shiori": 2 }, "t": "...J'ai aussi retrouvé la dernière lettre d'Aoi dans les archives. Elle ne voulait aucune vengeance, juste que la vérité soit connue." },
+    { "n": "Rina", "e": "neutre", "love": { "Rina": 2 }, "t": "On ne va pas reculer maintenant. Après tout ce qu'on a traversé depuis la rentrée," },
+    { "n": "Rina", "e": "neutre", "t": "on doit affronter Yuna et Ren ensemble." },
+    { "n": "Akane", "e": "neutre", "love": { "Akane": 2 }, "t": "J'ai passé la nuit à vérifier les anciens registres du conseil des élèves" },
+    { "n": "Akane", "e": "neutre", "t": "d'il y a deux ans." },
+    { "n": "Akane", "e": "surprise", "t": "Le détournement de budget qui avait fait accuser Aoi a été commis" },
+    { "n": "Akane", "e": "surprise", "t": "par un ancien trésorier diplômé depuis. Elle était totalement innocente." },
+    { "n": "Midori", "e": "content", "love": { "Midori": 2 }, "t": "Et j'ai sauvegardé toutes nos preuves et métadonnées en triple exemplaire." },
+    { "n": "Midori", "e": "content", "t": "Impossible de les effacer !" },
+    { "n": "Shiori", "e": "neutre", "love": { "Shiori": 2 }, "t": "...J'ai aussi retrouvé la dernière lettre d'Aoi dans les archives." },
+    { "n": "Shiori", "e": "neutre", "t": "Elle ne voulait aucune vengeance, juste que la vérité soit connue." },
     {
       "n": "{pseudo}",
       "t": "Avant d'entrer en classe, comment prépares-tu l'équipe pour ce soir ?",
@@ -59,10 +65,12 @@
       "h": "08:30",
       "t": "08h30. En salle 2-B, le silence se fait dès que Yuna et Ren franchissent la porte."
     },
-    { "n": "Yuna", "e": "content", "t": "Bonjour à tous. Toujours confirmés pour ce soir à 17h45 sur la terrasse de l'observatoire ?" },
-    { "n": "Ren", "e": "neutre", "t": "Nous apporterons tout ce que nous avons. À vous de montrer ce que vaut vraiment votre solidarité." },
+    { "n": "Yuna", "e": "content", "t": "Bonjour à tous. Toujours confirmés pour ce soir à 17h45" },
+    { "n": "Yuna", "e": "content", "t": "sur la terrasse de l'observatoire ?" },
+    { "n": "Ren", "e": "neutre", "t": "Nous apporterons tout ce que nous avons." },
+    { "n": "Ren", "e": "neutre", "t": "À vous de montrer ce que vaut vraiment votre solidarité." },
     { "n": "{pseudo}", "e": "neutre", "t": "Nous y serons. Et vous risquez d'apprendre des choses que même vous ignoriez sur Aoi." },
-    { "n": "Yuna", "e": "surprise", "t": "Yuna soutient ton regard une seconde, intriguée par ton assurance." },
+    { "t": "Yuna soutient ton regard une seconde, intriguée par ton assurance." },
 
     {
       "lieu": "rumeurs",
@@ -70,59 +78,109 @@
       "m": "mystere",
       "t": "16h30. La cloche de fin des cours résonne dans les couloirs qui se vident."
     },
-    { "t": "Avant de quitter le lycée pour monter vers la colline, tu t'arrêtes une dernière fois sur le palier de l'escalier baigné par la lumière dorée." },
+    { "t": "Avant de quitter le lycée pour monter vers la colline," },
+    { "t": "tu t'arrêtes une dernière fois sur le palier de l'escalier baigné par la lumière dorée." },
     {
       "si": "piste_yurei_1&piste_yurei_2&piste_yurei_3&piste_yurei_4&piste_yurei_5&yurei_sanctuaire_vu",
-      "t": "Tout au bout de la galerie, devant la grande fenêtre lumineuse, la silhouette translucide d'Aoi apparaît nettement une fraction de seconde. Elle incline doucement la tête avec un sourire apaisé avant de se dissoudre dans les rayons du soir."
+      "set": "yurei_complet",
+      "t": "Tout au bout de la galerie, devant la grande fenêtre lumineuse,"
     },
     {
-      "si": "piste_yurei_1&piste_yurei_2&piste_yurei_3&piste_yurei_4&piste_yurei_5&yurei_sanctuaire_vu",
+      "si": "yurei_complet",
+      "t": "la silhouette translucide d'Aoi apparaît nettement une fraction de seconde."
+    },
+    {
+      "si": "yurei_complet",
+      "t": "Elle incline doucement la tête avec un sourire apaisé"
+    },
+    {
+      "si": "yurei_complet",
+      "t": "avant de se dissoudre dans les rayons du soir."
+    },
+    {
+      "si": "yurei_complet",
       "n": "Shiori",
       "e": "surprise",
-      "t": "Tu l'as vue aussi, {pseudo}... Tous les indices du ruban rouge nous ont menés jusqu'ici. Elle nous fait confiance."
+      "t": "Tu l'as vue aussi, {pseudo}..."
     },
     {
-      "si": "!(piste_yurei_1&piste_yurei_2&piste_yurei_3&piste_yurei_4&piste_yurei_5&yurei_sanctuaire_vu)",
+      "si": "yurei_complet",
+      "n": "Shiori",
+      "e": "surprise",
+      "t": "Tous les indices du ruban rouge nous ont menés jusqu'ici. Elle nous fait confiance."
+    },
+    {
+      "si": "!yurei_complet",
       "n": "{pseudo}",
       "e": "neutre",
-      "t": "Le palier est calme. C'est ici que toutes les rumeurs ont commencé — et c'est là-haut qu'elles vont s'achever."
+      "t": "Le palier est calme. C'est ici que toutes les rumeurs ont commencé"
+    },
+    {
+      "si": "!yurei_complet",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "— et c'est là-haut qu'elles vont s'achever."
     },
 
     {
       "lieu": "observatoire_coucher_soleil",
       "h": "17:45",
       "m": "soir",
-      "t": "17h45. Le soleil couchant embrase le ciel d'orange et de pourpre au-dessus de la terrasse de l'observatoire."
+      "t": "17h45. Le soleil couchant embrase le ciel d'orange et de pourpre"
     },
-    { "t": "Rina, Shiori, Midori, Akane et Haru se tiennent d'un côté de la balustrade ; Yuna et Ren leur font face." },
-    { "n": "Haru", "e": "neutre", "t": "Tout le monde est là, Yuna. Plus de photos volées, plus de messages anonymes. On joue cartes sur table." },
-    { "n": "Yuna", "e": "neutre", "t": "Il y a deux ans, notre cousine Aoi a été sacrifiée par le conseil des élèves de ce lycée pour étouffer un scandale financier qu'elle n'avait pas commis." },
-    { "n": "Yuna", "e": "colere", "t": "Personne ne l'a défendue. Et les élèves ont transformé sa disparition en légende urbaine : « Yurei »." },
-    { "n": "Ren", "e": "triste", "t": "Quand nous sommes arrivés de Tokyo, nous voulions voir si vous étiez capables de vous trahir au premier chantage... ou de faire front." },
-    { "n": "Akane", "e": "content", "t": "Alors regardez ces registres officiels, Yuna. Nous avons retrouvé la preuve formelle de l'innocence d'Aoi et l'identité du vrai coupable d'il y a deux ans." },
-    { "n": "Shiori", "e": "content", "t": "Et voici sa dernière lettre. Elle demandait simplement qu'on ne laisse jamais la peur diviser une classe." },
-    { "n": "Yuna", "e": "surprise", "t": "Yuna parcourt les documents, le souffle coupé, tandis que Ren ferme les yeux dans un soupir de soulagement." },
+    { "t": "au-dessus de la terrasse de l'observatoire." },
+    { "t": "Rina, Shiori, Midori, Akane et Haru se tiennent d'un côté de la balustrade ;" },
+    { "t": "Yuna et Ren leur font face." },
+    { "n": "Haru", "e": "neutre", "t": "Tout le monde est là, Yuna. Plus de photos volées, plus de messages anonymes." },
+    { "n": "Haru", "e": "neutre", "t": "On joue cartes sur table." },
+    { "n": "Yuna", "e": "neutre", "t": "Il y a deux ans, notre cousine Aoi a été sacrifiée par le conseil des élèves" },
+    { "n": "Yuna", "e": "neutre", "t": "de ce lycée pour étouffer un scandale financier qu'elle n'avait pas commis." },
+    { "n": "Yuna", "e": "colere", "t": "Personne ne l'a défendue." },
+    { "n": "Yuna", "e": "colere", "t": "Et les élèves ont transformé sa disparition en légende urbaine : « Yurei »." },
+    { "n": "Ren", "e": "triste", "t": "Quand nous sommes arrivés de Tokyo, nous voulions voir si vous étiez capables" },
+    { "n": "Ren", "e": "triste", "t": "de vous trahir au premier chantage... ou de faire front." },
+    { "n": "Akane", "e": "content", "t": "Alors regardez ces registres officiels, Yuna." },
+    { "n": "Akane", "e": "content", "t": "Nous avons retrouvé la preuve formelle de l'innocence d'Aoi" },
+    { "n": "Akane", "e": "content", "t": "et l'identité du vrai coupable d'il y a deux ans." },
+    { "n": "Shiori", "e": "content", "t": "Et voici sa dernière lettre." },
+    { "n": "Shiori", "e": "content", "t": "Elle demandait simplement qu'on ne laisse jamais la peur diviser une classe." },
+    { "t": "Yuna parcourt les documents, le souffle coupé," },
+    { "t": "tandis que Ren ferme les yeux dans un soupir de soulagement." },
     {
       "si": "f6_chantage_retourne",
       "n": "Midori",
       "e": "content",
-      "t": "Quant à tes photos et vidéos d'hier soir, notre contre-dossier est prêt. La balle est dans le camp de {pseudo}."
+      "t": "Quant à tes photos et vidéos d'hier soir, notre contre-dossier est prêt."
+    },
+    {
+      "si": "f6_chantage_retourne",
+      "n": "Midori",
+      "e": "content",
+      "t": "La balle est dans le camp de {pseudo}."
     },
     {
       "si": "f6_chantage_alliance",
-      "n": "Yuna",
-      "e": "content",
-      "t": "Yuna te lance un regard complice : votre pacte d'hier soir vous donne désormais toutes les clés du lycée."
+      "t": "Yuna te lance un regard complice :"
+    },
+    {
+      "si": "f6_chantage_alliance",
+      "t": "votre pacte d'hier soir vous donne désormais toutes les clés du lycée."
     },
     {
       "si": "f6_chantage_cede",
       "n": "Rina",
       "e": "triste",
-      "t": "Et hors de question que tu prennes tout sur toi comme tu as voulu le faire hier, {pseudo} ! On est ensemble jusqu'au bout !"
+      "t": "Et hors de question que tu prennes tout sur toi comme tu as voulu le faire hier,"
+    },
+    {
+      "si": "f6_chantage_cede",
+      "n": "Rina",
+      "e": "triste",
+      "t": "{pseudo} ! On est ensemble jusqu'au bout !"
     },
     {
       "n": "{pseudo}",
-      "t": "Le vent du crépuscule balaie la terrasse. C'est à toi de prononcer le verdict final qui va sceller l'issue de l'histoire :",
+      "t": "Le vent du crépuscule balaie la terrasse. C'est à toi de prononcer le verdict final :",
       "choix": [
         {
           "t": "Pardonner à Yuna et Ren et sceller l'unité du groupe au grand jour",
