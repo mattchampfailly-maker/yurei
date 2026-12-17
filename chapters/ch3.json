@@ -4,7 +4,7 @@
   "lignes": [
     {
       "t": "Dimanche, 10h00. Grand soleil devant les grilles monumentales du parc d'attractions.",
-      "lieu": "entree_parc",
+      "lieu": "parc_entree",
       "h": "10:00",
       "m": "parc",
       "clear": [
@@ -301,12 +301,12 @@
     },
 
     {
-      "lieu": "grande_roue",
+      "lieu": "carrousel",
       "h": "16:30",
       "m": "soir",
       "t": "16h30. Le soleil commence à décliner sur l'horizon,"
     },
-    { "t": "teintant les cabines de la Grande Roue d'un éclat doré." },
+    { "t": "teintant le carrousel et la Grande Roue d'un éclat doré, pendant que Rina observe les chevaux de bois." },
     { "n": "Haru", "e": "content", "t": "Les nacelles n'ont que deux places !" },
     { "n": "Haru", "e": "content", "t": "On monte par binômes pour admirer la vue avant de rentrer !" },
     { "n": "Midori", "e": "content", "t": "Allez {pseudo}, choisis ton binôme pour le tour de Grande Roue !" },
@@ -465,7 +465,7 @@
     { "si": "f3_duo_haru&f3_roue_aveu", "t": "Il te frappe amicalement l'épaule avec un sourire complice." },
 
     {
-      "lieu": "entree_parc",
+      "lieu": "parc_entree",
       "h": "18:15",
       "m": "nuit",
       "t": "18h15. Les guirlandes du parc s'allument tandis que vous regagnez la sortie."
