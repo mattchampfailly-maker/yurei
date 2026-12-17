@@ -4,7 +4,7 @@
   "lignes": [
     {
       "t": "Mercredi, 19h45. Le verdict vient de tomber sur la terrasse de l'observatoire.",
-      "lieu": "observatoire_coucher_soleil",
+      "lieu": "colline_observatoire",
       "h": "19:45",
       "m": "nuit",
       "set": ["cg7"]
