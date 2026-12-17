@@ -3,7 +3,7 @@
   "titre": "Le Jeu de Yuna & Ren",
   "lignes": [
     {
-      "t": "Mardi, 16h20. Les cours viennent de se terminer sous un ciel de fin d'après-midi chargé de nuages dorés.",
+      "t": "Mardi, 16h20. Les cours viennent de se terminer sous un ciel de fin d'après-midi",
       "lieu": "cafe_centre_ville",
       "h": "16:20",
       "m": "aprem",
@@ -13,37 +13,66 @@
         "f6_cafe_riposte", "f6_cafe_calme", "f6_cafe_jeu", "f6_cafe_eclat",
         "f6_musique_verite", "f6_musique_pacte", "f6_musique_clash",
         "f6_chantage_cede", "f6_chantage_refuse", "f6_chantage_retourne", "f6_chantage_alliance",
-        "verite_yurei_complete", "redemption_tokyo_amorcee", "duel_ren_lance"
+        "verite_yurei_complete", "redemption_tokyo_amorcee", "duel_ren_lance", "alliance_ren_ch6"
       ]
     },
-    { "t": "Suivant l'invitation glissée dans l'enveloppe hier soir sur le palier, toute la bande s'est retrouvée au café pastel du centre-ville." },
-    { "n": "Haru", "e": "neutre", "t": "J'avoue que je ne m'attendais pas à ce qu'on se retrouve tous autour des mêmes tables après l'ambiance de lundi..." },
-    { "n": "Yuna", "e": "content", "love": { "Yuna": 2 }, "t": "Oh, ne faites pas cette tête ! Ren et moi voulions simplement offrir un verre à nos nouveaux camarades pour fêter notre intégration." },
-    { "n": "Ren", "e": "content", "love": { "Ren": 2 }, "t": "Surtout après l'accueil mémorable que vous nous avez réservé hier. Ce lycée est bien plus animé que notre ancien établissement à Tokyo." },
+    { "t": "chargé de nuages dorés." },
+    { "t": "Suivant l'invitation glissée dans l'enveloppe hier soir sur le palier," },
+    { "t": "toute la bande s'est retrouvée au café pastel du centre-ville." },
+    { "n": "Haru", "e": "neutre", "t": "J'avoue que je ne m'attendais pas à ce qu'on se retrouve tous autour des mêmes tables" },
+    { "n": "Haru", "e": "neutre", "t": "après l'ambiance de lundi..." },
+    { "n": "Yuna", "e": "content", "love": { "Yuna": 2 }, "t": "Oh, ne faites pas cette tête ! Ren et moi voulions simplement offrir un verre" },
+    { "n": "Yuna", "e": "content", "t": "à nos nouveaux camarades pour fêter notre intégration." },
+    { "n": "Ren", "e": "content", "love": { "Ren": 2 }, "t": "Surtout après l'accueil mémorable que vous nous avez réservé hier." },
+    { "n": "Ren", "e": "content", "t": "Ce lycée est bien plus animé que notre ancien établissement à Tokyo." },
     {
       "si": "fracture_clans_ch5",
       "n": "Rina",
       "e": "colere",
-      "t": "Si c'est pour continuer à parler dans notre dos comme hier, autant abréger tout de suite."
+      "t": "Si c'est pour continuer à parler dans notre dos comme hier,"
+    },
+    {
+      "si": "fracture_clans_ch5",
+      "n": "Rina",
+      "e": "colere",
+      "t": "autant abréger tout de suite."
     },
     {
       "si": "fracture_clans_ch5",
       "n": "Akane",
       "e": "colere",
-      "t": "Personne ne parle dans le dos de qui que ce soit, Rina. J'essaie simplement de limiter les dégâts."
+      "t": "Personne ne parle dans le dos de qui que ce soit, Rina." },
+    {
+      "si": "fracture_clans_ch5",
+      "n": "Akane",
+      "e": "colere",
+      "t": "J'essaie simplement de limiter les dégâts."
     },
     {
       "si": "groupe_soude_ch5",
       "n": "Akane",
       "e": "neutre",
-      "t": "Allons droit au but, Yuna. Nous savons que votre arrivée ici n'est pas une simple coïncidence."
+      "t": "Allons droit au but, Yuna."
     },
-    { "n": "Yuna", "e": "content", "t": "Directe, comme toujours, Akane. Mais dites-moi... comment se porte votre fameuse solidarité quand les secrets remontent à la surface ?" },
+    {
+      "si": "groupe_soude_ch5",
+      "n": "Akane",
+      "e": "neutre",
+      "t": "Nous savons que votre arrivée ici n'est pas une simple coïncidence."
+    },
+    { "n": "Yuna", "e": "content", "t": "Directe, comme toujours, Akane. Mais dites-moi... comment se porte" },
+    { "n": "Yuna", "e": "content", "t": "votre fameuse solidarité quand les secrets remontent à la surface ?" },
     {
       "si": "f4_fin_couple|f4_fin_secret",
       "n": "Yuna",
       "e": "content",
-      "t": "À commencer par les petits rendez-vous nocturnes sous les étoiles de l'observatoire, pas vrai, {pseudo} ?"
+      "t": "À commencer par les petits rendez-vous nocturnes sous les étoiles de l'observatoire,"
+    },
+    {
+      "si": "f4_fin_couple|f4_fin_secret",
+      "n": "Yuna",
+      "e": "content",
+      "t": "pas vrai, {pseudo} ?"
     },
     {
       "si": "f4_fin_couple|f4_fin_secret",
@@ -83,8 +112,10 @@
         }
       ]
     },
-    { "n": "Yuna", "e": "surprise", "si": "f6_cafe_riposte", "t": "Intéressant... Tu ne trembles même pas devant les autres. Voilà un adversaire digne de ce nom." },
-    { "n": "Yuna", "e": "surprise", "si": "f6_cafe_jeu", "t": "...Comment as-tu remonté jusqu'à notre ancien lycée à Tokyo en moins de quarante-huit heures ?!" },
+    { "n": "Yuna", "e": "surprise", "si": "f6_cafe_riposte", "t": "Intéressant... Tu ne trembles même pas devant les autres." },
+    { "n": "Yuna", "e": "surprise", "si": "f6_cafe_riposte", "t": "Voilà un adversaire digne de ce nom." },
+    { "n": "Yuna", "e": "surprise", "si": "f6_cafe_jeu", "t": "...Comment as-tu remonté jusqu'à notre ancien lycée à Tokyo" },
+    { "n": "Yuna", "e": "surprise", "si": "f6_cafe_jeu", "t": "en moins de quarante-huit heures ?!" },
     { "n": "Ren", "e": "neutre", "si": "f6_cafe_jeu", "t": "Yuna... je t'avais dit qu'on le sous-estimait." },
     { "n": "Yuna", "e": "content", "si": "f6_cafe_calme", "t": "Tu encaisses sans broncher, {pseudo}. On va bien s'entendre tous les deux." },
     { "n": "Haru", "e": "triste", "si": "f6_cafe_eclat", "t": "Arrêtez, tous ! Vous êtes en train de faire exactement ce qu'elle veut !" },
@@ -93,26 +124,47 @@
       "lieu": "lycee_salle_musique",
       "h": "17:30",
       "m": "mystere",
-      "t": "17h30. De retour au lycée presque désert, vous vous retrouvez dans la salle de musique baignée par les derniers rayons du soleil."
+      "t": "17h30. De retour au lycée presque désert, vous vous retrouvez dans la salle de musique"
     },
-    { "t": "Près du piano, un ruban rouge est noué autour du métronome, à côté d'une partition ancienne." },
-    { "n": "Shiori", "e": "surprise", "t": "Ce ruban... C'est l'écriture de ma grande sœur... ou plutôt de notre ancienne vice-présidente du conseil d'il y a deux ans, Aoi." },
+    { "t": "baignée par les derniers rayons du soleil." },
+    { "t": "Près du piano, un ruban rouge est noué autour du métronome," },
+    { "t": "à côté d'une partition ancienne." },
+    { "n": "Shiori", "e": "surprise", "t": "Ce ruban... C'est l'écriture de ma grande sœur... ou plutôt" },
+    { "n": "Shiori", "e": "surprise", "t": "de notre ancienne vice-présidente du conseil d'il y a deux ans, Aoi." },
     { "n": "Ren", "e": "triste", "t": "Aoi était notre cousine à Tokyo avant d'étudier ici, il y a deux ans." },
-    { "n": "Yuna", "e": "neutre", "t": "Lorsque le scandale du festival d'il y a deux ans a éclaté, tout le conseil de l'époque l'a laissée porter le chapeau toute seule pour sauver la réputation du lycée." },
-    { "n": "Yuna", "e": "colere", "t": "Elle a dû quitter l'établissement brisée, et les élèves ont transformé son souvenir en une histoire de fantôme ridicule : « Yurei » !" },
-    { "n": "Akane", "e": "surprise", "t": "C'est pour ça que la clé de l'aile Est avait disparu et que les rubans réapparaissaient... Vous vouliez tester si notre groupe ferait la même chose face à un scandale !" },
-    { "n": "Ren", "e": "neutre", "t": "Exactement. On voulait voir si vous seriez capables de vous protéger les uns les autres... ou si vous vous trahiriez dès la première rumeur." },
+    { "n": "Yuna", "e": "neutre", "t": "Lorsque le scandale du festival d'il y a deux ans a éclaté," },
+    { "n": "Yuna", "e": "neutre", "t": "tout le conseil de l'époque l'a laissée porter le chapeau toute seule" },
+    { "n": "Yuna", "e": "neutre", "t": "pour sauver la réputation du lycée." },
+    { "n": "Yuna", "e": "colere", "t": "Elle a dû quitter l'établissement brisée, et les élèves ont transformé son souvenir" },
+    { "n": "Yuna", "e": "colere", "t": "en une histoire de fantôme ridicule : « Yurei » !" },
+    { "n": "Akane", "e": "surprise", "t": "C'est pour ça que la clé de l'aile Est avait disparu et que les rubans" },
+    { "n": "Akane", "e": "surprise", "t": "réapparaissaient... Vous vouliez tester si notre groupe ferait la même chose" },
+    { "n": "Akane", "e": "surprise", "t": "face à un scandale !" },
+    { "n": "Ren", "e": "neutre", "t": "Exactement. On voulait voir si vous seriez capables de vous protéger les uns les autres..." },
+    { "n": "Ren", "e": "neutre", "t": "ou si vous vous trahiriez dès la première rumeur." },
     {
       "si": "yurei_sanctuaire_vu&piste_yurei_4",
       "n": "{pseudo}",
       "e": "neutre",
-      "t": "Pourtant, sur le palier de l'escalier et au sanctuaire de la colline, la silhouette que Shiori et moi avons vue n'était ni toi, Yuna, ni Ren..."
+      "t": "Pourtant, sur le palier de l'escalier et au sanctuaire de la colline,"
+    },
+    {
+      "si": "yurei_sanctuaire_vu&piste_yurei_4",
+      "n": "{pseudo}",
+      "e": "neutre",
+      "t": "la silhouette que Shiori et moi avons vue n'était ni toi, Yuna, ni Ren..."
     },
     {
       "si": "yurei_sanctuaire_vu&piste_yurei_4",
       "n": "Shiori",
       "e": "neutre",
-      "t": "Comme si l'attachement d'Aoi pour ce lycée — ou son vœu que l'histoire ne se répète pas — veillait encore sur ces murs."
+      "t": "Comme si l'attachement d'Aoi pour ce lycée — ou son vœu que l'histoire ne se répète pas —"
+    },
+    {
+      "si": "yurei_sanctuaire_vu&piste_yurei_4",
+      "n": "Shiori",
+      "e": "neutre",
+      "t": "veillait encore sur ces murs."
     },
     {
       "n": "{pseudo}",
@@ -143,20 +195,21 @@
       "lieu": "parc_cerisiers_aprem",
       "h": "18:15",
       "m": "soir",
-      "t": "18h15. À la sortie du lycée, chacun a besoin de digérer ces révélations. Tu as trente minutes en ville avant la nuit.",
+      "t": "18h15. À la sortie du lycée, chacun a besoin de digérer ces révélations.",
       "libre": {
         "titre": "Avant l'Heure de Vérité — En Ville (18h15)",
         "hint": "Visite au moins 2 lieux pour rallier tes proches ou préparer ton ultime coup.",
         "minVisites": 2,
         "optionnel": false,
         "scenes": {
-          "parc_cerisiers_aprem": [
+          "parc_cerisier": [
             {
               "si": "!vu_c6_parc",
               "perso": "Rina",
               "lignes": [
                 { "lieu": "parc_cerisiers_aprem", "h": "18:20", "set": "vu_c6_parc", "n": "Rina", "e": "triste", "t": "{pseudo}... J'ai eu peur que tout notre groupe explose aujourd'hui." },
-                { "n": "Rina", "e": "content", "love": { "Rina": 4 }, "t": "Quoi qu'il se passe demain soir à l'observatoire, je suis fière d'être à tes côtés." }
+                { "n": "Rina", "e": "content", "love": { "Rina": 4 }, "t": "Quoi qu'il se passe demain soir à l'observatoire," },
+                { "n": "Rina", "e": "content", "t": "je suis fière d'être à tes côtés." }
               ]
             },
             {
@@ -166,13 +219,15 @@
               ]
             }
           ],
-          "arcade_lumieres_soir": [
+          "lycee_cour_matin": [
             {
               "si": "!vu_c6_arcade",
               "perso": "Midori",
               "lignes": [
-                { "lieu": "arcade_lumieres_soir", "h": "18:28", "set": "vu_c6_arcade", "n": "Midori", "e": "content", "t": "J'ai regroupé toutes nos preuves vidéo, les métadonnées du forum et les archives du conseil sur un seul dossier sécurisé, {pseudo} !" },
-                { "n": "Haru", "e": "content", "love": { "Midori": 3, "Haru": 3 }, "t": "Avec ça en main, Yuna ne pourra plus nous faire chanter avec sa photo de dimanche !" }
+                { "lieu": "arcade_lumieres_soir", "h": "18:28", "set": "vu_c6_arcade", "n": "Midori", "e": "content", "t": "J'ai regroupé toutes nos preuves vidéo, les métadonnées du forum" },
+                { "n": "Midori", "e": "content", "t": "et les archives du conseil sur un seul dossier sécurisé, {pseudo} !" },
+                { "n": "Haru", "e": "content", "love": { "Midori": 3, "Haru": 3 }, "t": "Avec ça en main, Yuna ne pourra plus nous faire chanter" },
+                { "n": "Haru", "e": "content", "t": "avec sa photo de dimanche !" }
               ]
             },
             {
@@ -182,12 +237,13 @@
               ]
             }
           ],
-          "cafe_centre_ville": [
+          "coffee": [
             {
               "si": "!vu_c6_cafe",
               "perso": "Ren",
               "lignes": [
-                { "lieu": "cafe_centre_ville", "h": "18:36", "set": "vu_c6_cafe", "n": "Ren", "e": "neutre", "t": "Tu es revenu ici, {pseudo} ? Écoute... ma sœur est allée trop loin avec ce chantage, mais elle le fait par loyauté envers notre cousine." },
+                { "lieu": "cafe_centre_ville", "h": "18:36", "set": "vu_c6_cafe", "n": "Ren", "e": "neutre", "t": "Tu es revenu ici, {pseudo} ? Écoute... ma sœur est allée trop loin" },
+                { "n": "Ren", "e": "neutre", "t": "avec ce chantage, mais elle le fait par loyauté envers notre cousine." },
                 {
                   "n": "{pseudo}",
                   "t": "Que réponds-tu à Ren ?",
@@ -213,13 +269,15 @@
               ]
             }
           ],
-          "rue_crepuscule": [
+          "rue_soir": [
             {
               "si": "!vu_c6_rue",
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "rue_crepuscule", "h": "18:45", "set": "vu_c6_rue", "n": "Shiori", "e": "neutre", "t": "J'ai relu la dernière page du carnet d'archives, {pseudo}... Il reste une ultime énigme à résoudre à l'observatoire." },
-                { "n": "Akane", "e": "content", "love": { "Shiori": 4, "Akane": 3 }, "t": "Nous serons tous présents demain au coucher du soleil pour clore ce chapitre une bonne fois pour toutes." }
+                { "lieu": "rue_crepuscule", "h": "18:45", "set": "vu_c6_rue", "n": "Shiori", "e": "neutre", "t": "J'ai relu la dernière page du carnet d'archives, {pseudo}..." },
+                { "n": "Shiori", "e": "neutre", "t": "Il reste une ultime énigme à résoudre à l'observatoire." },
+                { "n": "Akane", "e": "content", "love": { "Shiori": 4, "Akane": 3 }, "t": "Nous serons tous présents demain au coucher du soleil" },
+                { "n": "Akane", "e": "content", "t": "pour clore ce chapitre une bonne fois pour toutes." }
               ]
             },
             {
@@ -237,10 +295,13 @@
       "lieu": "rue_crepuscule",
       "h": "19:15",
       "m": "tension",
-      "t": "19h15. Alors que la nuit tombe sur la rue commerçante, Yuna te barre le passage sous un lampadaire, son téléphone à la main."
+      "t": "19h15. Alors que la nuit tombe sur la rue commerçante,"
     },
-    { "n": "Yuna", "e": "neutre", "t": "Dernier test avant demain soir, {pseudo}. J'ai encore la photo haute définition prise sur la colline — et la vidéo de samedi." },
-    { "n": "Yuna", "e": "content", "t": "Si je la publie avec les noms complets, ton couple ou la réputation de votre groupe vole en éclats avant mercredi matin. Qu'est-ce que tu choisis ?" },
+    { "t": "Yuna te barre le passage sous un lampadaire, son téléphone à la main." },
+    { "n": "Yuna", "e": "neutre", "t": "Dernier test avant demain soir, {pseudo}." },
+    { "n": "Yuna", "e": "neutre", "t": "J'ai encore la photo haute définition prise sur la colline — et la vidéo de samedi." },
+    { "n": "Yuna", "e": "content", "t": "Si je la publie avec les noms complets, ton couple ou la réputation de votre groupe" },
+    { "n": "Yuna", "e": "content", "t": "vole en éclats avant mercredi matin. Qu'est-ce que tu choisis ?" },
     {
       "n": "{pseudo}",
       "t": "Face à l'ultime chantage de Yuna au crépuscule, quelle est ta décision ?",
@@ -276,13 +337,19 @@
       ]
     },
     { "n": "Yuna", "e": "surprise", "si": "f6_chantage_refuse", "t": "...Tu es vraiment différent du conseil d'il y a deux ans, {pseudo}." },
-    { "n": "Yuna", "e": "surprise", "si": "f6_chantage_retourne", "t": "Échec et mat... Tu avais déjà préparé ta contre-attaque avant même que j'ouvre la bouche." },
+    { "n": "Yuna", "e": "surprise", "si": "f6_chantage_retourne", "t": "Échec et mat... Tu avais déjà préparé ta contre-attaque" },
+    { "n": "Yuna", "e": "surprise", "si": "f6_chantage_retourne", "t": "avant même que j'ouvre la bouche." },
     { "n": "Yuna", "e": "content", "si": "f6_chantage_alliance", "t": "Marché conclu, partenaire. Demain à l'observatoire, on réécrit les règles." },
     { "n": "Yuna", "e": "triste", "si": "f6_chantage_cede", "t": "Tu es prêt à te sacrifier pour eux... Ce n'est pas ce à quoi je m'attendais." },
     {
       "n": "Yuna",
       "e": "neutre",
-      "t": "Rendez-vous demain au coucher du soleil sur la terrasse de l'observatoire. C'est là que tout se terminera."
+      "t": "Rendez-vous demain au coucher du soleil sur la terrasse de l'observatoire."
+    },
+    {
+      "n": "Yuna",
+      "e": "neutre",
+      "t": "C'est là que tout se terminera."
     },
     { "t": "Fin du Chapitre 6 — À suivre dans le Chapitre 7 (La Grande Finale & Les 65 Fins)..." }
   ]
