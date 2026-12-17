@@ -1,351 +1,537 @@
 {
-"chapitre": 2,
-"titre": "Le Festival du Lycée",
-"lignes": [
-{"t":"Samedi, 14h00. La cour est méconnaissable sous les guirlandes.","lieu":"cour_festival_1","h":"14:00","m":"festival",
-"clear":["cg2","f_stand_rina","f_stand_akane","f_stand_midori","f_stand_shiori","f_stand_haru","f_crepe_ok","f_crepe_ko","f_tour_duo","f_prix_gagne","f_scandale_ok","f_sabotage_festival","f_sauvetage_festival","f_video_fuite","monter_palier_ch2","monter_palier_soir_ch2","vu_h2_rina","vu_h2_akane","vu_h2_midori","vu_h2_shiori","vu_h2_haru","vu_h2_rumeurs","vu_h2_soir_rumeurs","vu_h2_soir_shiori","vu_h2_soir_midori","vu_h2_soir_akane","vu_h2_soir_rina","indice_lots_suspects","alerte_tombola","quete_camera_lancee","rendu_camera_midori","camera_midori_trouvee","ombre_coulisses_ch2","alliance_ombre_ch2","omamori_rouge_trouve",
-"f21a","f21b","f21c","f21d","f21e","f22a","f22b","f22c","f23a","f23b","f23c","f24a","f24b","f24c","f25a","f25b","f25c","f26a","f26b","f26c","f27a","f27b","f27c","f27d","f27e","f31a","f31b","f31c","f31d","f31e","f32a","f32b","f32c","f32d","f32e","f33a","f33b","f33c","f33d","f33e","f34a","f34b","f34c","f34d","f34e","f35a","f35b","f35c","f35d","f35e","f36a","f36b","f36c","f36d","f36e","f38a","f38b","f38c","f41a","f41b","f41c","f41d","f41e"]},
-{"t":"Stands animés, odeur de crêpes, musique entraînante..."},
-{"t":"Les portes s'ouvrent, même aux élèves d'autres établissements."},
-{"n":"{pseudo}","e":"neutre","t":"Difficile de croire que c'est la même cour que lundi matin."},
-{"n":"Haru","e":"content","love":{"Haru":3},"t":"Te voilà, {pseudo} ! Pile à l'heure pour le rush !","si":"aide_oui"},
-{"n":"Haru","e":"content","love":{"Haru":2},"t":"Tu es venu, {pseudo} ! Bienvenue au festival de l'année !","si":"!aide_oui"},
-{"n":"Rina","e":"content","love":{"Rina":2},"t":"Regarde nos décorations ! Flamboyant, non ?","si":"camp_rina"},
-{"n":"Rina","e":"content","t":"Tout le monde s'arrête déjà devant notre allée !","si":"camp_rina"},
-{"n":"Akane","e":"content","love":{"Akane":2},"t":"Sobre et efficace. La foule circule comme prévu sur le plan.","si":"camp_akane"},
-{"n":"Haru","e":"content","t":"Grâce à toi lundi, on a l'énergie de Rina et l'orga d'Akane.","si":"camp_uni"},
-{"n":"Midori","e":"content","love":{"Midori":2},"t":"Édition spéciale festival ! Ma caméra tourne depuis midi !"},
-{"si":"lore_festival_passe","n":"Akane","e":"neutre","t":"Reste vigilant malgré l'ambiance, {pseudo}."},
-{"si":"lore_festival_passe","n":"Akane","e":"neutre","t":"Il y a deux ans, les incidents ont commencé en plein après-midi."},
-{"si":"piste_yurei_2|piste_yurei_3","t":"Au palier, là-haut, une ombre immobile observe la foule."},
-{"n":"{pseudo}","e":"neutre","si":"piste_yurei_2|piste_yurei_3","t":"Encore elle... Même en pleine fête, quelqu'un surveille tout."},
+  "chapitre": 2,
+  "titre": "Le Festival du Lycée",
+  "lignes": [
+    {
+      "t": "Samedi, 14h00. La cour est méconnaissable sous les guirlandes.",
+      "lieu": "cour_festival_1",
+      "h": "14:00",
+      "m": "festival",
+      "clear": [
+        "cg2", "f_stand_rina", "f_stand_akane", "f_stand_midori", "f_stand_shiori", "f_stand_haru",
+        "f_crepe_ok", "f_crepe_ko", "f_tour_duo", "f_prix_gagne", "f_scandale_ok",
+        "f_sabotage_festival", "f_sauvetage_festival", "f_video_fuite",
+        "monter_palier_ch2", "monter_palier_soir_ch2",
+        "vu_h2_rina", "vu_h2_akane", "vu_h2_midori", "vu_h2_shiori", "vu_h2_haru",
+        "vu_h2_rumeurs", "vu_h2_soir_rumeurs", "vu_h2_soir_shiori", "vu_h2_soir_midori",
+        "vu_h2_soir_akane", "vu_h2_soir_rina",
+        "indice_lots_suspects", "alerte_tombola", "quete_camera_lancee",
+        "rendu_camera_midori", "camera_midori_trouvee", "ombre_coulisses_ch2",
+        "alliance_ombre_ch2", "omamori_rouge_trouve",
+        "f21a", "f21b", "f21c", "f21d", "f21e",
+        "f22a", "f22b", "f22c", "f23a", "f23b", "f23c", "f24a", "f24b", "f24c",
+        "f25a", "f25b", "f25c", "f26a", "f26b", "f26c",
+        "f27a", "f27b", "f27c", "f27d", "f27e",
+        "f31a", "f31b", "f31c", "f31d", "f31e",
+        "f32a", "f32b", "f32c", "f32d", "f32e",
+        "f33a", "f33b", "f33c", "f33d", "f33e",
+        "f34a", "f34b", "f34c", "f34d", "f34e",
+        "f35a", "f35b", "f35c", "f35d", "f35e",
+        "f36a", "f36b", "f36c", "f36d", "f36e",
+        "f38a", "f38b", "f38c",
+        "f41a", "f41b", "f41c", "f41d", "f41e"
+      ]
+    },
+    { "t": "Stands animés, odeur de crêpes, musique entraînante..." },
+    { "t": "Les portes s'ouvrent, même aux élèves d'autres établissements." },
+    { "n": "{pseudo}", "e": "neutre", "t": "Difficile de croire que c'est la même cour que lundi matin." },
+    { "n": "Haru", "e": "content", "love": { "Haru": 3 }, "t": "Te voilà, {pseudo} ! Pile à l'heure pour le rush !", "si": "aide_oui" },
+    { "n": "Haru", "e": "content", "love": { "Haru": 2 }, "t": "Tu es venu, {pseudo} ! Bienvenue au festival de l'année !", "si": "!aide_oui" },
+    { "n": "Rina", "e": "content", "love": { "Rina": 2 }, "t": "Regarde nos décorations ! Flamboyant, non ?", "si": "camp_rina" },
+    { "n": "Rina", "e": "content", "t": "Tout le monde s'arrête déjà devant notre allée !", "si": "camp_rina" },
+    { "n": "Akane", "e": "content", "love": { "Akane": 2 }, "t": "Sobre et efficace. La foule circule comme prévu sur le plan.", "si": "camp_akane" },
+    { "n": "Haru", "e": "content", "t": "Grâce à toi lundi, on a l'énergie de Rina et l'orga d'Akane.", "si": "camp_uni" },
+    { "n": "Midori", "e": "content", "love": { "Midori": 2 }, "t": "Édition spéciale festival ! Ma caméra tourne depuis midi !" },
+    { "si": "lore_festival_passe", "n": "Akane", "e": "neutre", "t": "Reste vigilant malgré l'ambiance, {pseudo}." },
+    { "si": "lore_festival_passe", "n": "Akane", "e": "neutre", "t": "Il y a deux ans, les incidents ont commencé en plein après-midi." },
+    { "si": "piste_yurei_2|piste_yurei_3", "t": "Au palier, là-haut, une ombre immobile observe la foule." },
+    { "n": "{pseudo}", "e": "neutre", "si": "piste_yurei_2|piste_yurei_3", "t": "Encore elle... Même en pleine fête, quelqu'un surveille tout." },
 
-{"n":"Haru","e":"neutre","t":"Il faut du renfort sur un stand, {pseudo}. Tu vas où ?","choix":[
-{"t":"Stand de crêpes et tombola avec Rina","love":{"Rina":3,"Midori":2},"flag":["f21a","f_stand_rina"],"chemin":true},
-{"t":"Stand quiz et accueil avec Akane","love":{"Akane":3,"Haru":2},"flag":["f21b","f_stand_akane"],"chemin":true},
-{"t":"Stand photo et reportage avec Midori","love":{"Midori":3,"Rina":2},"flag":["f21c","f_stand_midori"],"chemin":true},
-{"t":"Coin lecture et thés calmes avec Shiori","love":{"Shiori":3},"flag":["f21d","f_stand_shiori"],"chemin":true},
-{"t":"Stand buvette et ravitaillement avec Haru","love":{"Haru":3},"flag":["f21e","f_stand_haru"],"chemin":true}
-]},
-{"n":"Rina","e":"content","t":"Parfait ! Mets ton tablier et fais le show, {pseudo} !","lieu":"stand_rina","si":"f21a"},
-{"n":"Akane","e":"content","t":"Enfin quelqu'un de fiable. Tiens le chrono et les scores.","lieu":"stand_akane","si":"f21b"},
-{"n":"Midori","e":"content","t":"Mon cadreur officiel ! Regarde ce décor !","lieu":"stand_midori","si":"f21c"},
-{"n":"Midori","e":"content","t":"On va faire exploser l'audimat du lycée !","si":"f21c"},
-{"n":"Shiori","e":"neutre","t":"...C'est le seul endroit calme ici. Assieds-toi, {pseudo}.","lieu":"stand_shiori","si":"f21d"},
-{"n":"Haru","e":"content","t":"Merci, {pseudo}. À deux, on va gérer la foule sans trembler.","lieu":"stand_haru","si":"f21e"},
+    {
+      "n": "Haru", "e": "neutre", "t": "Il faut du renfort sur un stand, {pseudo}. Tu vas où ?",
+      "choix": [
+        { "t": "Stand de crêpes et tombola avec Rina", "love": { "Rina": 3, "Midori": 2 }, "flag": ["f21a", "f_stand_rina"], "chemin": true },
+        { "t": "Stand quiz et accueil avec Akane", "love": { "Akane": 3, "Haru": 2 }, "flag": ["f21b", "f_stand_akane"], "chemin": true },
+        { "t": "Stand photo et reportage avec Midori", "love": { "Midori": 3, "Rina": 2 }, "flag": ["f21c", "f_stand_midori"], "chemin": true },
+        { "t": "Coin lecture et thés calmes avec Shiori", "love": { "Shiori": 3 }, "flag": ["f21d", "f_stand_shiori"], "chemin": true },
+        { "t": "Stand buvette et ravitaillement avec Haru", "love": { "Haru": 3 }, "flag": ["f21e", "f_stand_haru"], "chemin": true }
+      ]
+    },
+    { "n": "Rina", "e": "content", "t": "Parfait ! Mets ton tablier et fais le show, {pseudo} !", "lieu": "stand_rina", "si": "f21a" },
+    { "n": "Akane", "e": "content", "t": "Enfin quelqu'un de fiable. Tiens le chrono et les scores.", "lieu": "stand_akane", "si": "f21b" },
+    { "n": "Midori", "e": "content", "t": "Mon cadreur officiel ! Regarde ce décor !", "lieu": "stand_midori", "si": "f21c" },
+    { "n": "Midori", "e": "content", "t": "On va faire exploser l'audimat du lycée !", "si": "f21c" },
+    { "n": "Shiori", "e": "neutre", "t": "...C'est le seul endroit calme ici. Assieds-toi, {pseudo}.", "lieu": "stand_shiori", "si": "f21d" },
+    { "n": "Haru", "e": "content", "t": "Merci, {pseudo}. À deux, on va gérer la foule sans trembler.", "lieu": "stand_haru", "si": "f21e" },
 
-{"t":"14h45. Une file d'attente se forme d'un coup devant ton stand.","h":"14:45"},
-{"n":"Rina","e":"surprise","t":"La pâte déborde, les tickets s'envolent ! {pseudo}, aide-moi !","si":"f_stand_rina","choix":[
-{"t":"Faire sauter les crêpes d'un geste assuré","love":{"Rina":3,"Midori":2},"flag":["f22a","f_crepe_ok"]},
-{"t":"Gérer la caisse et les tickets avec méthode","love":{"Akane":2,"Haru":2},"flag":["f22b","f_crepe_ok"]},
-{"t":"Tenter un double salto... et coller la crêpe au plafond","love":{"Midori":3,"Rina":2,"Akane":-2},"flag":["f22c","f_crepe_ko","route_chaos"]}
-]},
-{"n":"Rina","e":"content","t":"Quel talent ! La file double de longueur !","si":"f_stand_rina&f22a"},
-{"n":"Haru","e":"content","t":"Propre et sans perte. Même Akane approuverait.","si":"f_stand_rina&f22b"},
-{"n":"Midori","e":"content","t":"J'ai tout filmé en gros plan ! Le bêtisier du jour !","si":"f_stand_rina&f22c"},
+    { "t": "14h45. Une file d'attente se forme d'un coup devant ton stand.", "h": "14:45" },
+    {
+      "n": "Rina", "e": "surprise", "t": "La pâte déborde, les tickets s'envolent ! {pseudo}, aide-moi !", "si": "f_stand_rina",
+      "choix": [
+        { "t": "Faire sauter les crêpes d'un geste assuré", "love": { "Rina": 3, "Midori": 2 }, "flag": ["f22a", "f_crepe_ok"] },
+        { "t": "Gérer la caisse et les tickets avec méthode", "love": { "Akane": 2, "Haru": 2 }, "flag": ["f22b", "f_crepe_ok"] },
+        { "t": "Tenter un double salto... et coller la crêpe au plafond", "love": { "Midori": 3, "Rina": 2, "Akane": -2 }, "flag": ["f22c", "f_crepe_ko", "route_chaos"] }
+      ]
+    },
+    { "n": "Rina", "e": "content", "t": "Quel talent ! La file double de longueur !", "si": "f_stand_rina&f22a" },
+    { "n": "Haru", "e": "content", "t": "Propre et sans perte. Même Akane approuverait.", "si": "f_stand_rina&f22b" },
+    { "n": "Midori", "e": "content", "t": "J'ai tout filmé en gros plan ! Le bêtisier du jour !", "si": "f_stand_rina&f22c" },
 
-{"n":"Akane","e":"colere","t":"Deux équipes veulent le même créneau. Gère ça, {pseudo}.","si":"f_stand_akane","choix":[
-{"t":"Couper la poire en deux avec un chrono strict","love":{"Akane":3,"Haru":2},"flag":"f23a"},
-{"t":"Laisser le public départager les équipes aux applaudissements","love":{"Rina":3,"Akane":-2},"flag":["f23b","route_chaos"]},
-{"t":"Proposer un duel éclair en trois questions","love":{"Midori":3,"Haru":2},"flag":"f23c"}
-]},
-{"n":"Akane","e":"content","t":"Impeccable. Net, rapide et indiscutable.","si":"f_stand_akane&f23a"},
-{"n":"Akane","e":"neutre","t":"Bruyant, mais efficace. Je valide pour cette fois.","si":"f_stand_akane&f23b"},
-{"n":"Akane","e":"surprise","t":"...Ils ont accepté sans discuter. Bien vu, {pseudo}.","si":"f_stand_akane&f23c"},
+    {
+      "n": "Akane", "e": "colere", "t": "Deux équipes veulent le même créneau. Gère ça, {pseudo}.", "si": "f_stand_akane",
+      "choix": [
+        { "t": "Couper la poire en deux avec un chrono strict", "love": { "Akane": 3, "Haru": 2 }, "flag": "f23a" },
+        { "t": "Laisser le public départager les équipes aux applaudissements", "love": { "Rina": 3, "Akane": -2 }, "flag": ["f23b", "route_chaos"] },
+        { "t": "Proposer un duel éclair en trois questions", "love": { "Midori": 3, "Haru": 2 }, "flag": "f23c" }
+      ]
+    },
+    { "n": "Akane", "e": "content", "t": "Impeccable. Net, rapide et indiscutable.", "si": "f_stand_akane&f23a" },
+    { "n": "Akane", "e": "neutre", "t": "Bruyant, mais efficace. Je valide pour cette fois.", "si": "f_stand_akane&f23b" },
+    { "n": "Akane", "e": "surprise", "t": "...Ils ont accepté sans discuter. Bien vu, {pseudo}.", "si": "f_stand_akane&f23c" },
 
-{"n":"Midori","e":"content","t":"Micro-trottoir en direct ! Tu poses la question aux visiteurs ?","si":"f_stand_midori","choix":[
-{"t":"« Quel est le meilleur stand, et pourquoi le nôtre ? »","love":{"Midori":3,"Rina":2},"flag":"f24a"},
-{"t":"Interroger discrètement les profs et les anciens élèves","love":{"Midori":3,"Akane":2},"flag":["f24b","route_enqueteur"]},
-{"t":"« Je préfère rester derrière l'objectif et observer. »","love":{"Shiori":2,"Midori":-1},"flag":["f24c","route_solitaire"]}
-]},
-{"n":"Midori","e":"content","t":"Tu as le sens du spectacle, {pseudo} ! Les élèves adorent !","si":"f_stand_midori&f24a"},
-{"n":"Midori","e":"surprise","t":"Un ancien vient de lâcher une info sur le festival d'avant !","si":"f_stand_midori&f24b"},
-{"n":"Midori","e":"neutre","t":"Ça me va, tu cadres bien et tu repères tout ce qui bouge.","si":"f_stand_midori&f24c"},
+    {
+      "n": "Midori", "e": "content", "t": "Micro-trottoir en direct ! Tu poses la question aux visiteurs ?", "si": "f_stand_midori",
+      "choix": [
+        { "t": "« Quel est le meilleur stand, et pourquoi le nôtre ? »", "love": { "Midori": 3, "Rina": 2 }, "flag": "f24a" },
+        { "t": "Interroger discrètement les profs et les anciens élèves", "love": { "Midori": 3, "Akane": 2 }, "flag": ["f24b", "route_enqueteur"] },
+        { "t": "« Je préfère rester derrière l'objectif et observer. »", "love": { "Shiori": 2, "Midori": -1 }, "flag": ["f24c", "route_solitaire"] }
+      ]
+    },
+    { "n": "Midori", "e": "content", "t": "Tu as le sens du spectacle, {pseudo} ! Les élèves adorent !", "si": "f_stand_midori&f24a" },
+    { "n": "Midori", "e": "surprise", "t": "Un ancien vient de lâcher une info sur le festival d'avant !", "si": "f_stand_midori&f24b" },
+    { "n": "Midori", "e": "neutre", "t": "Ça me va, tu cadres bien et tu repères tout ce qui bouge.", "si": "f_stand_midori&f24c" },
 
-{"n":"Shiori","e":"neutre","t":"Personne ne s'arrête ici. Une île déserte au milieu du vacarme.","si":"f_stand_shiori","choix":[
-{"t":"« C'est reposant. On se prépare un thé ? »","love":{"Shiori":3},"flag":"f25a"},
-{"t":"Écrire une pancarte poétique pour attirer les curieux","love":{"Shiori":3,"Akane":2},"flag":"f25b"},
-{"t":"« À propos de ce que tu notais sur Yurei... »","si":"carnet_lu|confrontation_shiori","secret":true,"love":{"Shiori":3},"flag":["f25c","route_enqueteur"]}
-]},
-{"n":"Shiori","e":"content","t":"...Oui, merci. C'est agréable de ne pas faire semblant.","si":"f_stand_shiori&f25a"},
-{"n":"Shiori","e":"surprise","t":"Trois personnes lisent déjà ta pancarte. Pas mal du tout.","si":"f_stand_shiori&f25b"},
-{"n":"Shiori","e":"honteux","t":"...Pas si fort, {pseudo}. Quelqu'un pourrait nous entendre.","si":"f_stand_shiori&f25c"},
+    {
+      "n": "Shiori", "e": "neutre", "t": "Personne ne s'arrête ici. Une île déserte au milieu du vacarme.", "si": "f_stand_shiori",
+      "choix": [
+        { "t": "« C'est reposant. On se prépare un thé ? »", "love": { "Shiori": 3 }, "flag": "f25a" },
+        { "t": "Écrire une pancarte poétique pour attirer les curieux", "love": { "Shiori": 3, "Akane": 2 }, "flag": "f25b" },
+        { "t": "« À propos de ce que tu notais sur Yurei... »", "si": "carnet_lu|confrontation_shiori", "secret": true, "love": { "Shiori": 3 }, "flag": ["f25c", "route_enqueteur"] }
+      ]
+    },
+    { "n": "Shiori", "e": "content", "t": "...Oui, merci. C'est agréable de ne pas faire semblant.", "si": "f_stand_shiori&f25a" },
+    { "n": "Shiori", "e": "surprise", "t": "Trois personnes lisent déjà ta pancarte. Pas mal du tout.", "si": "f_stand_shiori&f25b" },
+    { "n": "Shiori", "e": "honteux", "t": "...Pas si fort, {pseudo}. Quelqu'un pourrait nous entendre.", "si": "f_stand_shiori&f25c" },
 
-{"n":"Haru","e":"neutre","t":"Il manque deux caisses de boissons pour tenir jusqu'à ce soir.","si":"f_stand_haru","choix":[
-{"t":"Aller les chercher avec lui à la réserve de l'aile Est","love":{"Haru":3},"flag":["f26a","route_enqueteur"]},
-{"t":"Mobiliser Rina et Midori pour faire la chaîne","love":{"Haru":2,"Rina":2,"Midori":2},"flag":["f26b","route_pilier"]},
-{"t":"Réorganiser le stock pour gagner de la place","love":{"Haru":2,"Akane":2},"flag":"f26c"}
-]},
-{"n":"Haru","e":"content","t":"Heureusement que tu es là. La réserve était encore ouverte...","si":"f_stand_haru&f26a"},
-{"n":"Haru","e":"content","t":"Elles ont transformé ça en jeu, mais les caisses sont là !","si":"f_stand_haru&f26b"},
-{"n":"Haru","e":"content","t":"Akane va être jalouse de ton rangement au millimètre.","si":"f_stand_haru&f26c"},
+    {
+      "n": "Haru", "e": "neutre", "t": "Il manque deux caisses de boissons pour tenir jusqu'à ce soir.", "si": "f_stand_haru",
+      "choix": [
+        { "t": "Aller les chercher avec lui à la réserve de l'aile Est", "love": { "Haru": 3 }, "flag": ["f26a", "route_enqueteur"] },
+        { "t": "Mobiliser Rina et Midori pour faire la chaîne", "love": { "Haru": 2, "Rina": 2, "Midori": 2 }, "flag": ["f26b", "route_pilier"] },
+        { "t": "Réorganiser le stock pour gagner de la place", "love": { "Haru": 2, "Akane": 2 }, "flag": "f26c" }
+      ]
+    },
+    { "n": "Haru", "e": "content", "t": "Heureusement que tu es là. La réserve était encore ouverte...", "si": "f_stand_haru&f26a" },
+    { "n": "Haru", "e": "content", "t": "Elles ont transformé ça en jeu, mais les caisses sont là !", "si": "f_stand_haru&f26b" },
+    { "n": "Haru", "e": "content", "t": "Akane va être jalouse de ton rangement au millimètre.", "si": "f_stand_haru&f26c" },
 
-{"t":"15h00. La foule se répartit. Tu as vingt minutes de battement.","lieu":"cour_festival_1","h":"15:00","n":"{pseudo}","e":"neutre","choix":[
-{"t":"Rester dans la cour pour faire le tour des stands","love":{"Haru":2}},
-{"t":"Monter discrètement au palier pour écouter les coulisses","love":{"Midori":2,"Shiori":2},"flag":["monter_palier_ch2"]}
-]},
-{"si":"monter_palier_ch2","lieu":"rumeurs","h":"15:03","n":"{pseudo}","e":"neutre","set":"vu_h2_rumeurs","t":"Tu quittes le vacarme de la cour et montes au palier."},
-{"si":"monter_palier_ch2","n":"{pseudo}","e":"neutre","t":"Ici, c'est calme, mais des voix montent de l'aile Est."},
-{"si":"monter_palier_ch2","t":"« Tu es sûre qu'ils ne remonteront pas la piste avant mardi ? »"},
-{"si":"monter_palier_ch2","t":"« Tant que la boîte des lots les occupe, tout va bien. »"},
-{"si":"monter_palier_ch2","t":"« Et la fille du club photo n'a d'yeux que pour sa caméra. »"},
-{"si":"monter_palier_ch2","n":"{pseudo}","e":"surprise","t":"Une inconnue à l'air malicieux monte, un ruban dans les cheveux."},
-{"si":"monter_palier_ch2","n":"{pseudo}","e":"surprise","t":"Dès qu'elle croise ton regard, elle s'éclipse."},
-{"si":"monter_palier_ch2","n":"{pseudo}","t":"Une conversation clé des coulisses. Que fais-tu ?","choix":[
-{"t":"Mémoriser son visage et ses mots sur mardi et la caméra","love":{"Midori":3,"Akane":3},"flag":["ombre_coulisses_ch2","indice_lots_suspects","route_enqueteur"],"chemin":true},
-{"t":"La laisser filer pour voir jusqu'où ira son coup","love":{"Midori":2},"flag":["ombre_coulisses_ch2","alliance_ombre_ch2","route_double"],"chemin":true},
-{"t":"Ramasser le talisman rouge qu'elle a fait tomber","love":{"Shiori":3},"flag":["ombre_coulisses_ch2","piste_yurei_3","omamori_rouge_trouve","route_solitaire"]}
-]},
-{"si":"monter_palier_ch2","lieu":"cour_festival_1","t":"Tu redescends avant que le groupe ne remarque ton absence."},
+    {
+      "t": "15h00. La foule se répartit. Tu as vingt minutes de battement.", "lieu": "cour_festival_1", "h": "15:00", "n": "{pseudo}", "e": "neutre",
+      "choix": [
+        { "t": "Rester dans la cour pour faire le tour des stands", "love": { "Haru": 2 } },
+        { "t": "Monter discrètement au palier pour écouter les coulisses", "love": { "Midori": 2, "Shiori": 2 }, "flag": ["monter_palier_ch2"] }
+      ]
+    },
+    { "si": "monter_palier_ch2", "lieu": "rumeurs", "h": "15:03", "n": "{pseudo}", "e": "neutre", "set": "vu_h2_rumeurs", "t": "Tu quittes le vacarme de la cour et montes au palier." },
+    { "si": "monter_palier_ch2", "n": "{pseudo}", "e": "neutre", "t": "Ici, c'est calme, mais des voix montent de l'aile Est." },
+    { "si": "monter_palier_ch2", "t": "« Tu es sûre qu'ils ne remonteront pas la piste avant mardi ? »" },
+    { "si": "monter_palier_ch2", "t": "« Tant que la boîte des lots les occupe, tout va bien. »" },
+    { "si": "monter_palier_ch2", "t": "« Et la fille du club photo n'a d'yeux que pour sa caméra. »" },
+    { "si": "monter_palier_ch2", "n": "{pseudo}", "e": "surprise", "t": "Une inconnue à l'air malicieux monte, un ruban dans les cheveux." },
+    { "si": "monter_palier_ch2", "n": "{pseudo}", "e": "surprise", "t": "Dès qu'elle croise ton regard, elle s'éclipse." },
+    {
+      "si": "monter_palier_ch2", "n": "{pseudo}", "t": "Une conversation clé des coulisses. Que fais-tu ?",
+      "choix": [
+        { "t": "Mémoriser son visage et ses mots sur mardi et la caméra", "love": { "Midori": 3, "Akane": 3 }, "flag": ["ombre_coulisses_ch2", "indice_lots_suspects", "route_enqueteur"], "chemin": true },
+        { "t": "La laisser filer pour voir jusqu'où ira son coup", "love": { "Midori": 2 }, "flag": ["ombre_coulisses_ch2", "alliance_ombre_ch2", "route_double"], "chemin": true },
+        { "t": "Ramasser le talisman rouge qu'elle a fait tomber", "love": { "Shiori": 3 }, "flag": ["ombre_coulisses_ch2", "piste_yurei_3", "omamori_rouge_trouve", "route_solitaire"] }
+      ]
+    },
+    { "si": "monter_palier_ch2", "lieu": "cour_festival_1", "t": "Tu redescends avant que le groupe ne remarque ton absence." },
 
-{"t":"Tu as encore le temps de passer voir les stands sur le plan.","lieu":"cour_festival_1","h":"15:08",
-"libre":{"titre":"Festival : tour des stands (15h00)","hint":"Visite au moins 2 stands pour prendre la température.","optionnel":true,"minVisites":2,
-"scenes":{
-"stand_rina":[
-{"si":"!vu_h2_rina","perso":"Rina","lignes":[
-{"lieu":"stand_rina","h":"15:10","n":"Rina","e":"content","t":"Hé {pseudo} ! Tu viens voir comment tourne la tombola ?"},
-{"n":"Rina","e":"neutre","love":{"Rina":2},"set":["vu_h2_rina","indice_lots_suspects"],"t":"Au fait, quelqu'un que je ne connais pas rôdait près des lots."},
-{"n":"{pseudo}","e":"neutre","si":"ombre_coulisses_ch2","t":"Ça colle avec ce que je viens d'entendre au palier..."}
-]},
-{"perso":"Rina","lignes":[{"lieu":"stand_rina","n":"Rina","e":"content","t":"Les crêpes partent comme des petits pains !"}]}
-],
-"stand_akane":[
-{"si":"!vu_h2_akane","perso":"Akane","quete":"plan_festival","lignes":[
-{"lieu":"stand_akane","h":"15:13","n":"Akane","e":"neutre","t":"Tu fais le tour ? J'ai laissé le planning sur le pupitre."},
-{"n":"Akane","e":"colere","love":{"Akane":2},"set":["vu_h2_akane","alerte_tombola"],"t":"Si les tickets se mélangent aux fiches du quiz, tout saute."},
-{"n":"{pseudo}","e":"neutre","si":"ombre_coulisses_ch2|indice_lots_suspects","t":"Justement, il paraît qu'une inconnue s'intéresse aux lots."},
-{"n":"Akane","e":"surprise","si":"ombre_coulisses_ch2|indice_lots_suspects","t":"Merci de me prévenir. Je double la surveillance."}
-]},
-{"perso":"Akane","lignes":[{"lieu":"stand_akane","n":"Akane","e":"neutre","t":"Garde un œil sur la caisse et les feuilles de score."}]}
-],
-"stand_midori":[
-{"si":"!vu_h2_midori","perso":"Midori","quete":"camera_midori","lignes":[
-{"lieu":"stand_midori","h":"15:16","n":"Midori","e":"surprise","t":"{pseudo} ! Ma deuxième caméra a disparu du banc !"},
-{"n":"Midori","e":"triste","t":"Y'avait des rushs hyper importants dessus..."},
-{"n":"Midori","e":"triste","love":{"Midori":3},"set":["vu_h2_midori","quete_camera_lancee"],"t":"Et des vidéos gênantes des répètes ! Tu m'aides ?"}
-]},
-{"si":"camera_midori_trouvee&!rendu_camera_midori","perso":"Midori","lignes":[
-{"lieu":"stand_midori","t":"Tu tends la caméra retrouvée à Midori."},
-{"n":"Midori","e":"content","t":"Trop fort, {pseudo} ! Regarde la dernière image !"},
-{"n":"Midori","e":"content","love":{"Midori":4},"set":["rendu_camera_midori","piste_yurei_2"],"t":"Une ombre derrière les rideaux de l'aile Est !"}
-]},
-{"perso":"Midori","lignes":[{"lieu":"stand_midori","n":"Midori","e":"content","t":"Je surveille l'objectif comme un faucon maintenant !"}]}
-],
-"stand_shiori":[
-{"si":"!vu_h2_shiori","perso":"Shiori","lignes":[
-{"lieu":"stand_shiori","h":"15:19","n":"Shiori","e":"neutre","t":"...Même ici, on entend l'agitation monter."},
-{"n":"Shiori","e":"neutre","t":"Fais attention à ce qu'on te montre aujourd'hui, {pseudo}."},
-{"n":"Shiori","e":"neutre","love":{"Shiori":2},"set":["vu_h2_shiori","piste_yurei_2"],"t":"Quelqu'un cherche à tester les limites de notre groupe."}
-]},
-{"perso":"Shiori","lignes":[{"lieu":"stand_shiori","n":"Shiori","e":"neutre","t":"Le thé est encore chaud si tu veux souffler."}]}
-],
-"stand_boisson":[
-{"si":"!vu_h2_haru","perso":"Haru","lignes":[
-{"lieu":"stand_boisson","h":"15:22","n":"Haru","e":"content","t":"Tu passes à la buvette ? Prends une bouteille fraîche !"},
-{"n":"Haru","e":"neutre","t":"Les nerfs sont à vif entre certains stands."},
-{"n":"Haru","e":"neutre","love":{"Haru":2},"set":"vu_h2_haru","t":"Si ça chauffe, on compte sur toi pour garder le cap."}
-]},
-{"perso":"Haru","lignes":[{"lieu":"stand_boisson","n":"Haru","e":"content","t":"Pense à boire un coup avant le rush de fin d'après-midi !"}]}
-]
-}}},
+    {
+      "t": "Tu as encore le temps de passer voir les stands sur le plan.", "lieu": "cour_festival_1", "h": "15:08",
+      "libre": {
+        "titre": "Festival : tour des stands (15h00)",
+        "hint": "Visite au moins 2 stands pour prendre la température.",
+        "optionnel": true,
+        "minVisites": 2,
+        "scenes": {
+          "stand_rina": [
+            {
+              "si": "!vu_h2_rina",
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "stand_rina", "h": "15:10", "n": "Rina", "e": "content", "t": "Hé {pseudo} ! Tu viens voir comment tourne la tombola ?" },
+                { "n": "Rina", "e": "neutre", "love": { "Rina": 2 }, "set": ["vu_h2_rina", "indice_lots_suspects"], "t": "Au fait, quelqu'un que je ne connais pas rôdait près des lots." },
+                { "n": "{pseudo}", "e": "neutre", "si": "ombre_coulisses_ch2", "t": "Ça colle avec ce que je viens d'entendre au palier..." }
+              ]
+            },
+            {
+              "perso": "Rina",
+              "lignes": [
+                { "lieu": "stand_rina", "n": "Rina", "e": "content", "t": "Les crêpes partent comme des petits pains !" }
+              ]
+            }
+          ],
+          "stand_akane": [
+            {
+              "si": "!vu_h2_akane",
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "stand_akane", "h": "15:13", "n": "Akane", "e": "neutre", "quete": "plan_festival", "t": "Tu fais le tour ? J'ai laissé le planning sur le pupitre." },
+                { "n": "Akane", "e": "colere", "love": { "Akane": 2 }, "set": ["vu_h2_akane", "alerte_tombola"], "t": "Si les tickets se mélangent aux fiches du quiz, tout saute." },
+                { "n": "{pseudo}", "e": "neutre", "si": "ombre_coulisses_ch2|indice_lots_suspects", "t": "Justement, il paraît qu'une inconnue s'intéresse aux lots." },
+                { "n": "Akane", "e": "surprise", "si": "ombre_coulisses_ch2|indice_lots_suspects", "t": "Merci de me prévenir. Je double la surveillance." }
+              ]
+            },
+            {
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "stand_akane", "n": "Akane", "e": "neutre", "t": "Garde un œil sur la caisse et les feuilles de score." }
+              ]
+            }
+          ],
+          "stand_midori": [
+            {
+              "si": "!vu_h2_midori",
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "stand_midori", "h": "15:16", "n": "Midori", "e": "surprise", "quete": "camera_midori", "t": "{pseudo} ! Ma deuxième caméra a disparu du banc !" },
+                { "n": "Midori", "e": "triste", "t": "Y'avait des rushs hyper importants dessus..." },
+                { "n": "Midori", "e": "triste", "love": { "Midori": 3 }, "set": ["vu_h2_midori", "quete_camera_lancee"], "t": "Et des vidéos gênantes des répètes ! Tu m'aides ?" }
+              ]
+            },
+            {
+              "si": "camera_midori_trouvee&!rendu_camera_midori",
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "stand_midori", "t": "Tu tends la caméra retrouvée à Midori." },
+                { "n": "Midori", "e": "content", "t": "Trop fort, {pseudo} ! Regarde la dernière image !" },
+                { "n": "Midori", "e": "content", "love": { "Midori": 4 }, "set": ["rendu_camera_midori", "piste_yurei_2"], "t": "Une ombre derrière les rideaux de l'aile Est !" }
+              ]
+            },
+            {
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "stand_midori", "n": "Midori", "e": "content", "t": "Je surveille l'objectif comme un faucon maintenant !" }
+              ]
+            }
+          ],
+          "stand_shiori": [
+            {
+              "si": "!vu_h2_shiori",
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "stand_shiori", "h": "15:19", "n": "Shiori", "e": "neutre", "t": "...Même ici, on entend l'agitation monter." },
+                { "n": "Shiori", "e": "neutre", "t": "Fais attention à ce qu'on te montre aujourd'hui, {pseudo}." },
+                { "n": "Shiori", "e": "neutre", "love": { "Shiori": 2 }, "set": ["vu_h2_shiori", "piste_yurei_2"], "t": "Quelqu'un cherche à tester les limites de notre groupe." }
+              ]
+            },
+            {
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "stand_shiori", "n": "Shiori", "e": "neutre", "t": "Le thé est encore chaud si tu veux souffler." }
+              ]
+            }
+          ],
+          "stand_boisson": [
+            {
+              "si": "!vu_h2_haru",
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "stand_boisson", "h": "15:22", "n": "Haru", "e": "content", "t": "Tu passes à la buvette ? Prends une bouteille fraîche !" },
+                { "n": "Haru", "e": "neutre", "t": "Les nerfs sont à vif entre certains stands." },
+                { "n": "Haru", "e": "neutre", "love": { "Haru": 2 }, "set": "vu_h2_haru", "t": "Si ça chauffe, on compte sur toi pour garder le cap." }
+              ]
+            },
+            {
+              "perso": "Haru",
+              "lignes": [
+                { "lieu": "stand_boisson", "n": "Haru", "e": "content", "t": "Pense à boire un coup avant le rush de fin d'après-midi !" }
+              ]
+            }
+          ]
+        }
+      }
+    },
 
-{"t":"15h30. Un grand fracas ! Un attroupement se forme dans la cour.","lieu":"cour_festival_1","h":"15:30","m":"tension"},
-{"n":"Midori","e":"surprise","t":"Alerte ! La table des lots et des archives a été renversée !"},
-{"n":"Akane","e":"colere","si":"!alerte_tombola","t":"Les tickets sont mélangés aux fiches du quiz ! Un désastre !"},
-{"n":"Akane","e":"colere","si":"alerte_tombola","t":"Je le savais ! Exactement ce que je craignais !"},
-{"n":"Rina","e":"surprise","t":"Et mon costume de scène est coincé sous une caisse !"},
-{"t":"Au pied de la table, la cale en bois a été retirée exprès...","si":"indice_lots_suspects|ombre_coulisses_ch2|piste_yurei_2"},
-{"t":"La foule murmure et filme la scène. Comment réagis-tu ?","choix":[
-{"t":"Répartir les rôles et étouffer le début de panique","love":{"Akane":3,"Haru":3},"flag":["f27a","f_scandale_ok","f_sauvetage_festival","route_pilier"],"chemin":true},
-{"t":"Dégager d'abord le costume de Rina avec un sourire","love":{"Rina":4,"Midori":2},"flag":["f27b","f_sauvetage_festival"]},
-{"t":"Ramasser les tickets avec Shiori et examiner la table","love":{"Shiori":3,"Haru":2},"flag":["f27c","f_scandale_ok","f_sauvetage_festival","route_enqueteur"],"chemin":true},
-{"t":"Improviser un mini-spectacle pendant le rangement","love":{"Midori":3,"Rina":3,"Akane":-2},"flag":["f27d","f_sauvetage_festival"]},
-{"t":"Publier la vidéo de l'incident pour faire le buzz","si":"rendu_camera_midori|camera_midori_trouvee|route_double|route_chaos","secret":true,"love":{"Midori":3,"Akane":-3},"flag":["f27e","f_video_fuite","f_sabotage_festival","route_chaos"],"chemin":true}
-]},
-{"n":"Akane","e":"content","t":"Efficace. En trois minutes, tout est trié et la foule repart.","si":"f27a"},
-{"n":"Rina","e":"content","t":"Mon sauveur ! Le costume n'a même pas une froissure !","si":"f27b"},
-{"n":"Shiori","e":"content","t":"...Cette cale a été retirée à la main.","si":"f27c"},
-{"n":"Shiori","e":"content","t":"Quelqu'un voulait provoquer un incident aujourd'hui.","si":"f27c"},
-{"n":"Midori","e":"content","t":"Le public n'a vu que ton numéro ! Quelle impro !","si":"f27d"},
-{"n":"Midori","e":"surprise","t":"La vidéo tourne déjà ! Gros buzz, mais Akane va exploser !","si":"f27e"},
-{"n":"Haru","e":"content","t":"Table remise et costume récupéré. On reprend !"},
+    { "t": "15h30. Un grand fracas ! Un attroupement se forme dans la cour.", "lieu": "cour_festival_1", "h": "15:30", "m": "tension" },
+    { "n": "Midori", "e": "surprise", "t": "Alerte ! La table des lots et des archives a été renversée !" },
+    { "n": "Akane", "e": "colere", "si": "!alerte_tombola", "t": "Les tickets sont mélangés aux fiches du quiz ! Un désastre !" },
+    { "n": "Akane", "e": "colere", "si": "alerte_tombola", "t": "Je le savais ! Exactement ce que je craignais !" },
+    { "n": "Rina", "e": "surprise", "t": "Et mon costume de scène est coincé sous une caisse !" },
+    { "t": "Au pied de la table, la cale en bois a été retirée exprès...", "si": "indice_lots_suspects|ombre_coulisses_ch2|piste_yurei_2" },
+    {
+      "t": "La foule murmure et filme la scène. Comment réagis-tu ?",
+      "choix": [
+        { "t": "Répartir les rôles et étouffer le début de panique", "love": { "Akane": 3, "Haru": 3 }, "flag": ["f27a", "f_scandale_ok", "f_sauvetage_festival", "route_pilier"], "chemin": true },
+        { "t": "Dégager d'abord le costume de Rina avec un sourire", "love": { "Rina": 4, "Midori": 2 }, "flag": ["f27b", "f_sauvetage_festival"] },
+        { "t": "Ramasser les tickets avec Shiori et examiner la table", "love": { "Shiori": 3, "Haru": 2 }, "flag": ["f27c", "f_scandale_ok", "f_sauvetage_festival", "route_enqueteur"], "chemin": true },
+        { "t": "Improviser un mini-spectacle pendant le rangement", "love": { "Midori": 3, "Rina": 3, "Akane": -2 }, "flag": ["f27d", "f_sauvetage_festival"] },
+        { "t": "Publier la vidéo de l'incident pour faire le buzz", "si": "rendu_camera_midori|camera_midori_trouvee|route_double|route_chaos", "secret": true, "love": { "Midori": 3, "Akane": -3 }, "flag": ["f27e", "f_video_fuite", "f_sabotage_festival", "route_chaos"], "chemin": true }
+      ]
+    },
+    { "n": "Akane", "e": "content", "t": "Efficace. En trois minutes, tout est trié et la foule repart.", "si": "f27a" },
+    { "n": "Rina", "e": "content", "t": "Mon sauveur ! Le costume n'a même pas une froissure !", "si": "f27b" },
+    { "n": "Shiori", "e": "content", "t": "...Cette cale a été retirée à la main.", "si": "f27c" },
+    { "n": "Shiori", "e": "content", "t": "Quelqu'un voulait provoquer un incident aujourd'hui.", "si": "f27c" },
+    { "n": "Midori", "e": "content", "t": "Le public n'a vu que ton numéro ! Quelle impro !", "si": "f27d" },
+    { "n": "Midori", "e": "surprise", "t": "La vidéo tourne déjà ! Gros buzz, mais Akane va exploser !", "si": "f27e" },
+    { "n": "Haru", "e": "content", "t": "Table remise et costume récupéré. On reprend !" },
 
-{"t":"16h30. Une lumière dorée enveloppe la cour du festival.","lieu":"cour_festival_2","h":"16:30","m":"festival","n":"{pseudo}","e":"neutre","choix":[
-{"t":"Rester dans la cour pour faire le point avec les stands","love":{"Haru":1}},
-{"t":"Remonter jeter un dernier coup d'œil au palier","love":{"Shiori":2},"flag":["monter_palier_soir_ch2"]}
-]},
-{"si":"monter_palier_soir_ch2","lieu":"rumeurs","h":"16:33","n":"{pseudo}","e":"neutre","set":"vu_h2_soir_rumeurs","t":"Un nouveau ruban rouge est noué à la rambarde."},
-{"si":"monter_palier_soir_ch2","n":"{pseudo}","e":"neutre","t":"Un petit mot plié : « Mardi, les masques tombent. »"},
-{"si":"monter_palier_soir_ch2","lieu":"cour_festival_2","t":"Tu redescends dans la cour avant l'appel pour la scène."},
-{"t":"Profite de ce moment libre dans la cour avant le spectacle.","lieu":"cour_festival_2","h":"16:36",
-"libre":{"titre":"Fin d'après-midi : avant la scène","hint":"Débriefe l'incident auprès des stands de la cour.","optionnel":true,"minVisites":1,
-"scenes":{
-"stand_shiori":[
-{"si":"!vu_h2_soir_shiori","perso":"Shiori","lignes":[
-{"lieu":"stand_shiori","h":"16:38","n":"Shiori","e":"surprise","set":"vu_h2_soir_shiori","t":"...Tu l'as senti à 15h30 ? Ce n'était pas de la maladresse."},
-{"n":"Shiori","e":"neutre","t":"Si tu as des notes ou un talisman, garde-les précieusement."},
-{"n":"Shiori","e":"neutre","love":{"Shiori":2},"set":"piste_yurei_2","t":"La semaine prochaine sera mouvementée."}
-]},
-{"perso":"Shiori","lignes":[{"lieu":"stand_shiori","n":"Shiori","e":"neutre","t":"La lumière du soir apaise enfin un peu la cour."}]}
-],
-"stand_midori":[
-{"si":"f_video_fuite&!vu_h2_soir_midori","perso":"Midori","lignes":[
-{"lieu":"stand_midori","h":"16:42","n":"Midori","e":"surprise","set":"vu_h2_soir_midori","t":"La vidéo explose sur le forum... Akane est furieuse !"}
-]},
-{"perso":"Midori","lignes":[{"lieu":"stand_midori","n":"Midori","e":"content","t":"Prêt pour les plus belles photos avant la nuit ?"}]}
-],
-"stand_akane":[
-{"si":"f_video_fuite&!vu_h2_soir_akane","perso":"Akane","lignes":[
-{"lieu":"stand_akane","h":"16:45","n":"Akane","e":"colere","love":{"Akane":-2},"set":"vu_h2_soir_akane","t":"La vidéo circule partout. On en reparlera sérieusement."}
-]},
-{"perso":"Akane","lignes":[{"lieu":"stand_akane","n":"Akane","e":"content","t":"Tout est presque bouclé avant la scène de Rina."}]}
-]
-}}},
+    {
+      "t": "16h30. Une lumière dorée enveloppe la cour du festival.", "lieu": "cour_festival_2", "h": "16:30", "m": "festival", "n": "{pseudo}", "e": "neutre",
+      "choix": [
+        { "t": "Rester dans la cour pour faire le point avec les stands", "love": { "Haru": 1 } },
+        { "t": "Remonter jeter un dernier coup d'œil au palier", "love": { "Shiori": 2 }, "flag": ["monter_palier_soir_ch2"] }
+      ]
+    },
+    { "si": "monter_palier_soir_ch2", "lieu": "rumeurs", "h": "16:33", "n": "{pseudo}", "e": "neutre", "set": "vu_h2_soir_rumeurs", "t": "Un nouveau ruban rouge est noué à la rambarde." },
+    { "si": "monter_palier_soir_ch2", "n": "{pseudo}", "e": "neutre", "t": "Un petit mot plié : « Mardi, les masques tombent. »" },
+    { "si": "monter_palier_soir_ch2", "lieu": "cour_festival_2", "t": "Tu redescends dans la cour avant l'appel pour la scène." },
+    {
+      "t": "Profite de ce moment libre dans la cour avant le spectacle.", "lieu": "cour_festival_2", "h": "16:36",
+      "libre": {
+        "titre": "Fin d'après-midi : avant la scène",
+        "hint": "Débriefe l'incident auprès des stands de la cour.",
+        "optionnel": true,
+        "minVisites": 1,
+        "scenes": {
+          "stand_shiori": [
+            {
+              "si": "!vu_h2_soir_shiori",
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "stand_shiori", "h": "16:38", "n": "Shiori", "e": "surprise", "set": "vu_h2_soir_shiori", "t": "...Tu l'as senti à 15h30 ? Ce n'était pas de la maladresse." },
+                { "n": "Shiori", "e": "neutre", "t": "Si tu as des notes ou un talisman, garde-les précieusement." },
+                { "n": "Shiori", "e": "neutre", "love": { "Shiori": 2 }, "set": "piste_yurei_2", "t": "La semaine prochaine sera mouvementée." }
+              ]
+            },
+            {
+              "perso": "Shiori",
+              "lignes": [
+                { "lieu": "stand_shiori", "n": "Shiori", "e": "neutre", "t": "La lumière du soir apaise enfin un peu la cour." }
+              ]
+            }
+          ],
+          "stand_midori": [
+            {
+              "si": "f_video_fuite&!vu_h2_soir_midori",
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "stand_midori", "h": "16:42", "n": "Midori", "e": "surprise", "set": "vu_h2_soir_midori", "t": "La vidéo explose sur le forum... Akane est furieuse !" }
+              ]
+            },
+            {
+              "perso": "Midori",
+              "lignes": [
+                { "lieu": "stand_midori", "n": "Midori", "e": "content", "t": "Prêt pour les plus belles photos avant la nuit ?" }
+              ]
+            }
+          ],
+          "stand_akane": [
+            {
+              "si": "f_video_fuite&!vu_h2_soir_akane",
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "stand_akane", "h": "16:45", "n": "Akane", "e": "colere", "love": { "Akane": -2 }, "set": "vu_h2_soir_akane", "t": "La vidéo circule partout. On en reparlera sérieusement." }
+              ]
+            },
+            {
+              "perso": "Akane",
+              "lignes": [
+                { "lieu": "stand_akane", "n": "Akane", "e": "content", "t": "Tout est presque bouclé avant la scène de Rina." }
+              ]
+            }
+          ]
+        }
+      }
+    },
 
-{"n":"Haru","e":"content","t":"La relève arrive ! Quartier libre avant le spectacle !"},
-{"n":"Rina","e":"content","t":"Pause officielle ! On va profiter du festival, {pseudo} ?"},
-{"t":"Avec qui pars-tu explorer les stands avant la nuit ?","choix":[
-{"t":"Rina, attirée par la scène et la tombola","love":{"Rina":3},"flag":["f31a","f_tour_duo"]},
-{"t":"Shiori, qui repère un stand de livres anciens","love":{"Shiori":3},"flag":["f31b","f_tour_duo"]},
-{"t":"Midori, en quête de la meilleure photo souvenir","love":{"Midori":3},"flag":["f31c","f_tour_duo"]},
-{"t":"Akane, qui veut enfin tester le quiz","love":{"Akane":3},"flag":["f31d","f_tour_duo"]},
-{"t":"Haru, qui veut souffler autour d'une gaufre","love":{"Haru":3},"flag":["f31e","f_tour_duo"]}
-]},
+    { "n": "Haru", "e": "content", "t": "La relève arrive ! Quartier libre avant le spectacle !" },
+    { "n": "Rina", "e": "content", "t": "Pause officielle ! On va profiter du festival, {pseudo} ?" },
+    {
+      "t": "Avec qui pars-tu explorer les stands avant la nuit ?",
+      "choix": [
+        { "t": "Rina, attirée par la scène et la tombola", "love": { "Rina": 3 }, "flag": ["f31a", "f_tour_duo"] },
+        { "t": "Shiori, qui repère un stand de livres anciens", "love": { "Shiori": 3 }, "flag": ["f31b", "f_tour_duo"] },
+        { "t": "Midori, en quête de la meilleure photo souvenir", "love": { "Midori": 3 }, "flag": ["f31c", "f_tour_duo"] },
+        { "t": "Akane, qui veut enfin tester le quiz", "love": { "Akane": 3 }, "flag": ["f31d", "f_tour_duo"] },
+        { "t": "Haru, qui veut souffler autour d'une gaufre", "love": { "Haru": 3 }, "flag": ["f31e", "f_tour_duo"] }
+      ]
+    },
 
-{"n":"Rina","e":"content","t":"Regarde cet ours en peluche ! Gagne-le pour moi, {pseudo} !","lieu":"stand_rina","si":"f31a"},
-{"t":"Stand de tir aux anneaux. Il ne te reste qu'un lancer.","si":"f31a","choix":[
-{"t":"Viser calmement le goulot central","love":{"Rina":4,"Akane":2},"flag":["f32a","f_prix_gagne"]},
-{"t":"Lancer avec panache sans regarder","love":{"Rina":2,"Midori":2},"flag":"f32b"},
-{"t":"« Tu le mérites, après ton trac de lundi. »","si":"secret_banc","secret":true,"love":{"Rina":5},"flag":["f32c","f_prix_gagne"]}
-]},
-{"n":"Rina","e":"surprise","t":"En plein dedans ! Tu es incroyable, {pseudo} !","si":"f31a&f32a"},
-{"n":"Rina","e":"content","t":"Raté, mais le style y était ! On partage une pomme d'amour.","si":"f31a&f32b"},
-{"n":"Rina","e":"honteux","t":"...Chut. Garde ça pour toi, {pseudo}. Merci.","si":"f31a&f32c"},
-{"n":"Rina","e":"content","t":"Je passe sur scène à 18h. Un conseil, {pseudo} ?","si":"f31a","choix":[
-{"t":"« Regarde-moi au premier rang, ça te calmera. »","love":{"Rina":4},"flag":"f32d"},
-{"t":"« Fais comme si la cour était vide. »","love":{"Rina":2,"Shiori":2},"flag":"f32e"}
-]},
-{"n":"Rina","e":"honteux","t":"Ne me fais pas rougir avant d'entrer en scène !","si":"f31a&f32d"},
-{"n":"Rina","e":"content","t":"Simple et efficace. Je vais tout déchirer !","si":"f31a&f32e"},
+    { "n": "Rina", "e": "content", "t": "Regarde cet ours en peluche ! Gagne-le pour moi, {pseudo} !", "lieu": "stand_rina", "si": "f31a" },
+    {
+      "t": "Stand de tir aux anneaux. Il ne te reste qu'un lancer.", "si": "f31a",
+      "choix": [
+        { "t": "Viser calmement le goulot central", "love": { "Rina": 4, "Akane": 2 }, "flag": ["f32a", "f_prix_gagne"] },
+        { "t": "Lancer avec panache sans regarder", "love": { "Rina": 2, "Midori": 2 }, "flag": "f32b" },
+        { "t": "« Tu le mérites, après ton trac de lundi. »", "si": "secret_banc", "secret": true, "love": { "Rina": 5 }, "flag": ["f32c", "f_prix_gagne"] }
+      ]
+    },
+    { "n": "Rina", "e": "surprise", "t": "En plein dedans ! Tu es incroyable, {pseudo} !", "si": "f31a&f32a" },
+    { "n": "Rina", "e": "content", "t": "Raté, mais le style y était ! On partage une pomme d'amour.", "si": "f31a&f32b" },
+    { "n": "Rina", "e": "honteux", "t": "...Chut. Garde ça pour toi, {pseudo}. Merci.", "si": "f31a&f32c" },
+    {
+      "n": "Rina", "e": "content", "t": "Je passe sur scène à 18h. Un conseil, {pseudo} ?", "si": "f31a",
+      "choix": [
+        { "t": "« Regarde-moi au premier rang, ça te calmera. »", "love": { "Rina": 4 }, "flag": "f32d" },
+        { "t": "« Fais comme si la cour était vide. »", "love": { "Rina": 2, "Shiori": 2 }, "flag": "f32e" }
+      ]
+    },
+    { "n": "Rina", "e": "honteux", "t": "Ne me fais pas rougir avant d'entrer en scène !", "si": "f31a&f32d" },
+    { "n": "Rina", "e": "content", "t": "Simple et efficace. Je vais tout déchirer !", "si": "f31a&f32e" },
 
-{"n":"Shiori","e":"neutre","t":"Ils vendent un vieux livre sur l'histoire du lycée...","lieu":"stand_shiori","si":"f31b"},
-{"t":"Le vendeur n'en a plus qu'un seul exemplaire.","si":"f31b","choix":[
-{"t":"Lui laisser le livre sans hésiter","love":{"Shiori":4},"flag":["f33a","f_prix_gagne"]},
-{"t":"Proposer de l'acheter à deux et le lire ensemble","love":{"Shiori":4,"Haru":2},"flag":["f33b","f_prix_gagne"]},
-{"t":"Négocier le prix avec le vendeur","love":{"Shiori":2,"Akane":2},"flag":"f33c"}
-]},
-{"n":"Shiori","e":"content","t":"Je te le prêterai dès que je l'aurai fini, {pseudo}.","si":"f31b&f33a"},
-{"n":"Shiori","e":"surprise","t":"...À deux ? D'accord. Commence par le premier chapitre.","si":"f31b&f33b"},
-{"n":"Shiori","e":"content","t":"Tu as obtenu moitié prix. Impressionnant.","si":"f31b&f33c"},
-{"n":"Shiori","e":"neutre","t":"Pourquoi tu restes avec moi au lieu de courir partout ?","si":"f31b","choix":[
-{"t":"« Parce que je me sens bien ici, avec toi. »","love":{"Shiori":4},"flag":"f33d"},
-{"t":"« J'avais besoin d'une pause loin du bruit. »","love":{"Shiori":3},"flag":"f33e"}
-]},
-{"n":"Shiori","e":"honteux","t":"...Tu dis toujours des choses pareilles sans prévenir.","si":"f31b&f33d"},
-{"n":"Shiori","e":"content","t":"Alors on est deux.","si":"f31b&f33e"},
+    { "n": "Shiori", "e": "neutre", "t": "Ils vendent un vieux livre sur l'histoire du lycée...", "lieu": "stand_shiori", "si": "f31b" },
+    {
+      "t": "Le vendeur n'en a plus qu'un seul exemplaire.", "si": "f31b",
+      "choix": [
+        { "t": "Lui laisser le livre sans hésiter", "love": { "Shiori": 4 }, "flag": ["f33a", "f_prix_gagne"] },
+        { "t": "Proposer de l'acheter à deux et le lire ensemble", "love": { "Shiori": 4, "Haru": 2 }, "flag": ["f33b", "f_prix_gagne"] },
+        { "t": "Négocier le prix avec le vendeur", "love": { "Shiori": 2, "Akane": 2 }, "flag": "f33c" }
+      ]
+    },
+    { "n": "Shiori", "e": "content", "t": "Je te le prêterai dès que je l'aurai fini, {pseudo}.", "si": "f31b&f33a" },
+    { "n": "Shiori", "e": "surprise", "t": "...À deux ? D'accord. Commence par le premier chapitre.", "si": "f31b&f33b" },
+    { "n": "Shiori", "e": "content", "t": "Tu as obtenu moitié prix. Impressionnant.", "si": "f31b&f33c" },
+    {
+      "n": "Shiori", "e": "neutre", "t": "Pourquoi tu restes avec moi au lieu de courir partout ?", "si": "f31b",
+      "choix": [
+        { "t": "« Parce que je me sens bien ici, avec toi. »", "love": { "Shiori": 4 }, "flag": "f33d" },
+        { "t": "« J'avais besoin d'une pause loin du bruit. »", "love": { "Shiori": 3 }, "flag": "f33e" }
+      ]
+    },
+    { "n": "Shiori", "e": "honteux", "t": "...Tu dis toujours des choses pareilles sans prévenir.", "si": "f31b&f33d" },
+    { "n": "Shiori", "e": "content", "t": "Alors on est deux.", "si": "f31b&f33e" },
 
-{"n":"Midori","e":"content","t":"Photomaton du festival ! Pose avec moi, {pseudo} !","lieu":"stand_midori","si":"f31c"},
-{"t":"Le compte à rebours démarre : 3... 2... 1...","si":"f31c","choix":[
-{"t":"Faire une grimace coordonnée avec elle","love":{"Midori":4,"Rina":2},"flag":["f34a","f_prix_gagne"]},
-{"t":"Rester stoïque pendant qu'elle fait le show","love":{"Midori":3,"Shiori":2},"flag":"f34b"},
-{"t":"Faire le signe V avec un grand sourire","love":{"Midori":3,"Haru":2},"flag":["f34c","f_prix_gagne"]}
-]},
-{"n":"Midori","e":"content","t":"Elle est culte ! Je la garde dans mon téléphone !","si":"f31c&f34a"},
-{"n":"Midori","e":"content","t":"Le contraste est génial, on dirait une affiche de film !","si":"f31c&f34b"},
-{"n":"Midori","e":"content","t":"Tiens, je te donne le double, {pseudo} !","si":"f31c&f34c"},
-{"n":"Midori","e":"neutre","t":"Tu sais pourquoi je filme tout depuis la classe de seconde ?","si":"f31c","choix":[
-{"t":"« Pour ne jamais oublier ces moments. »","love":{"Midori":4},"flag":"f34d"},
-{"t":"« Parce que tu veux devenir réalisatrice. »","love":{"Midori":3,"Akane":2},"flag":"f34e"}
-]},
-{"n":"Midori","e":"surprise","t":"Exactement... Surtout depuis que tu es arrivé, {pseudo}.","si":"f31c&f34d"},
-{"n":"Midori","e":"content","t":"Les deux ! Et tu seras mon acteur principal !","si":"f31c&f34e"},
+    { "n": "Midori", "e": "content", "t": "Photomaton du festival ! Pose avec moi, {pseudo} !", "lieu": "stand_midori", "si": "f31c" },
+    {
+      "t": "Le compte à rebours démarre : 3... 2... 1...", "si": "f31c",
+      "choix": [
+        { "t": "Faire une grimace coordonnée avec elle", "love": { "Midori": 4, "Rina": 2 }, "flag": ["f34a", "f_prix_gagne"] },
+        { "t": "Rester stoïque pendant qu'elle fait le show", "love": { "Midori": 3, "Shiori": 2 }, "flag": "f34b" },
+        { "t": "Faire le signe V avec un grand sourire", "love": { "Midori": 3, "Haru": 2 }, "flag": ["f34c", "f_prix_gagne"] }
+      ]
+    },
+    { "n": "Midori", "e": "content", "t": "Elle est culte ! Je la garde dans mon téléphone !", "si": "f31c&f34a" },
+    { "n": "Midori", "e": "content", "t": "Le contraste est génial, on dirait une affiche de film !", "si": "f31c&f34b" },
+    { "n": "Midori", "e": "content", "t": "Tiens, je te donne le double, {pseudo} !", "si": "f31c&f34c" },
+    {
+      "n": "Midori", "e": "neutre", "t": "Tu sais pourquoi je filme tout depuis la classe de seconde ?", "si": "f31c",
+      "choix": [
+        { "t": "« Pour ne jamais oublier ces moments. »", "love": { "Midori": 4 }, "flag": "f34d" },
+        { "t": "« Parce que tu veux devenir réalisatrice. »", "love": { "Midori": 3, "Akane": 2 }, "flag": "f34e" }
+      ]
+    },
+    { "n": "Midori", "e": "surprise", "t": "Exactement... Surtout depuis que tu es arrivé, {pseudo}.", "si": "f31c&f34d" },
+    { "n": "Midori", "e": "content", "t": "Les deux ! Et tu seras mon acteur principal !", "si": "f31c&f34e" },
 
-{"n":"Akane","e":"neutre","t":"Trois questions, soixante secondes. On bat le record ?","lieu":"stand_akane","si":"f31d"},
-{"t":"Le chrono démarre : 01:00. Dernière question décisive !","si":"f31d","choix":[
-{"t":"Répondre du tac au tac sans hésiter","love":{"Akane":4},"flag":["f35a","f_prix_gagne"]},
-{"t":"Laisser Akane conclure à la dernière seconde","love":{"Akane":3,"Haru":2},"flag":["f35b","f_prix_gagne"]},
-{"t":"« Tu as assuré toute la journée, Akane. »","love":{"Akane":4,"Shiori":2},"flag":"f35c"}
-]},
-{"n":"Akane","e":"content","t":"Nouveau record du festival ! Excellent travail d'équipe.","si":"f31d&f35a"},
-{"n":"Akane","e":"surprise","t":"00:01 au compteur... Tu me fais vraiment confiance, {pseudo}.","si":"f31d&f35b"},
-{"n":"Akane","e":"honteux","t":"Ce n'était que mon devoir... Mais merci, {pseudo}.","si":"f31d&f35c"},
-{"n":"Akane","e":"neutre","t":"Lundi, je pensais que tu serais un élément perturbateur.","si":"f31d","choix":[
-{"t":"« Et maintenant ? »","love":{"Akane":4},"flag":"f35d"},
-{"t":"« Je peux encore te surprendre. »","love":{"Akane":3,"Rina":2},"flag":"f35e"}
-]},
-{"n":"Akane","e":"content","t":"Maintenant... je suis contente que tu sois dans notre classe.","si":"f31d&f35d"},
-{"n":"Akane","e":"content","t":"J'y compte bien, {pseudo}.","si":"f31d&f35e"},
+    { "n": "Akane", "e": "neutre", "t": "Trois questions, soixante secondes. On bat le record ?", "lieu": "stand_akane", "si": "f31d" },
+    {
+      "t": "Le chrono démarre : 01:00. Dernière question décisive !", "si": "f31d",
+      "choix": [
+        { "t": "Répondre du tac au tac sans hésiter", "love": { "Akane": 4 }, "flag": ["f35a", "f_prix_gagne"] },
+        { "t": "Laisser Akane conclure à la dernière seconde", "love": { "Akane": 3, "Haru": 2 }, "flag": ["f35b", "f_prix_gagne"] },
+        { "t": "« Tu as assuré toute la journée, Akane. »", "love": { "Akane": 4, "Shiori": 2 }, "flag": "f35c" }
+      ]
+    },
+    { "n": "Akane", "e": "content", "t": "Nouveau record du festival ! Excellent travail d'équipe.", "si": "f31d&f35a" },
+    { "n": "Akane", "e": "surprise", "t": "00:01 au compteur... Tu me fais vraiment confiance, {pseudo}.", "si": "f31d&f35b" },
+    { "n": "Akane", "e": "honteux", "t": "Ce n'était que mon devoir... Mais merci, {pseudo}.", "si": "f31d&f35c" },
+    {
+      "n": "Akane", "e": "neutre", "t": "Lundi, je pensais que tu serais un élément perturbateur.", "si": "f31d",
+      "choix": [
+        { "t": "« Et maintenant ? »", "love": { "Akane": 4 }, "flag": "f35d" },
+        { "t": "« Je peux encore te surprendre. »", "love": { "Akane": 3, "Rina": 2 }, "flag": "f35e" }
+      ]
+    },
+    { "n": "Akane", "e": "content", "t": "Maintenant... je suis contente que tu sois dans notre classe.", "si": "f31d&f35d" },
+    { "n": "Akane", "e": "content", "t": "J'y compte bien, {pseudo}.", "si": "f31d&f35e" },
 
-{"n":"Haru","e":"content","t":"Ouf... S'asseoir cinq minutes au calme, quel luxe.","lieu":"stand_haru","si":"f31e"},
-{"t":"Vous regardez la cour dorée depuis les tables en bois.","si":"f31e","choix":[
-{"t":"« Tu penses toujours aux autres avant toi. »","love":{"Haru":4},"flag":"f36a"},
-{"t":"Partager ta gaufre avec lui","love":{"Haru":3,"Rina":2},"flag":["f36b","f_prix_gagne"]},
-{"t":"« Cette semaine est passée à toute vitesse. »","love":{"Haru":3,"Shiori":2},"flag":"f36c"}
-]},
-{"n":"Haru","e":"surprise","t":"Merci de le remarquer, {pseudo}. Ça compte beaucoup.","si":"f31e&f36a"},
-{"n":"Haru","e":"content","t":"Tu lis dans mes pensées !","si":"f31e&f36b"},
-{"n":"Haru","e":"content","t":"Comme si tu avais toujours été dans la classe.","si":"f31e&f36c"},
-{"n":"Haru","e":"content","t":"Tu sais ce qui manque pour fêter ça ?","si":"f31e","choix":[
-{"t":"« Une photo de tout le groupe ce soir. »","love":{"Haru":4,"Midori":2},"flag":"f36d"},
-{"t":"« Le feu d'artifice de ce soir ! »","love":{"Haru":3,"Rina":2},"flag":"f36e"}
-]},
-{"n":"Haru","e":"content","t":"Vendu ! Midori va adorer l'idée.","si":"f31e&f36d"},
-{"n":"Haru","e":"content","t":"On a les meilleures places en plus !","si":"f31e&f36e"},
+    { "n": "Haru", "e": "content", "t": "Ouf... S'asseoir cinq minutes au calme, quel luxe.", "lieu": "stand_haru", "si": "f31e" },
+    {
+      "t": "Vous regardez la cour dorée depuis les tables en bois.", "si": "f31e",
+      "choix": [
+        { "t": "« Tu penses toujours aux autres avant toi. »", "love": { "Haru": 4 }, "flag": "f36a" },
+        { "t": "Partager ta gaufre avec lui", "love": { "Haru": 3, "Rina": 2 }, "flag": ["f36b", "f_prix_gagne"] },
+        { "t": "« Cette semaine est passée à toute vitesse. »", "love": { "Haru": 3, "Shiori": 2 }, "flag": "f36c" }
+      ]
+    },
+    { "n": "Haru", "e": "surprise", "t": "Merci de le remarquer, {pseudo}. Ça compte beaucoup.", "si": "f31e&f36a" },
+    { "n": "Haru", "e": "content", "t": "Tu lis dans mes pensées !", "si": "f31e&f36b" },
+    { "n": "Haru", "e": "content", "t": "Comme si tu avais toujours été dans la classe.", "si": "f31e&f36c" },
+    {
+      "n": "Haru", "e": "content", "t": "Tu sais ce qui manque pour fêter ça ?", "si": "f31e",
+      "choix": [
+        { "t": "« Une photo de tout le groupe ce soir. »", "love": { "Haru": 4, "Midori": 2 }, "flag": "f36d" },
+        { "t": "« Le feu d'artifice de ce soir ! »", "love": { "Haru": 3, "Rina": 2 }, "flag": "f36e" }
+      ]
+    },
+    { "n": "Haru", "e": "content", "t": "Vendu ! Midori va adorer l'idée.", "si": "f31e&f36d" },
+    { "n": "Haru", "e": "content", "t": "On a les meilleures places en plus !", "si": "f31e&f36e" },
 
-{"t":"18h00. Le crépuscule teinte le ciel de rose et de violet.","lieu":"cour_festival_2","h":"18:00","m":"soir"},
-{"t":"Rina monte sur la petite scène en bois sous les projecteurs."},
-{"n":"Rina","e":"content","t":"Bonsoir à tous ! Merci d'être venus si nombreux !"},
-{"t":"Elle cherche ton regard dans la foule avant de commencer."},
-{"t":"Comment l'encourages-tu ?","choix":[
-{"t":"Lui faire un pouce levé bien visible","love":{"Rina":3,"Haru":2},"flag":"f38a"},
-{"t":"Applaudir le premier pour lancer le public","love":{"Rina":3,"Midori":2},"flag":"f38b"},
-{"t":"Sourire calmement depuis le bord de la foule","love":{"Shiori":2,"Akane":2,"Rina":2},"flag":"f38c"}
-]},
-{"t":"Rina sourit, respire un grand coup et se lance sans hésiter.","si":"f38a"},
-{"t":"La cour reprend tes applaudissements. C'est un triomphe.","si":"f38b"},
-{"t":"Akane, près de toi, hoche la tête d'un air approbateur.","si":"f38c"},
+    { "t": "18h00. Le crépuscule teinte le ciel de rose et de violet.", "lieu": "cour_festival_2", "h": "18:00", "m": "soir" },
+    { "t": "Rina monte sur la petite scène en bois sous les projecteurs." },
+    { "n": "Rina", "e": "content", "t": "Bonsoir à tous ! Merci d'être venus si nombreux !" },
+    { "t": "Elle cherche ton regard dans la foule avant de commencer." },
+    {
+      "t": "Comment l'encourages-tu ?",
+      "choix": [
+        { "t": "Lui faire un pouce levé bien visible", "love": { "Rina": 3, "Haru": 2 }, "flag": "f38a" },
+        { "t": "Applaudir le premier pour lancer le public", "love": { "Rina": 3, "Midori": 2 }, "flag": "f38b" },
+        { "t": "Sourire calmement depuis le bord de la foule", "love": { "Shiori": 2, "Akane": 2, "Rina": 2 }, "flag": "f38c" }
+      ]
+    },
+    { "t": "Rina sourit, respire un grand coup et se lance sans hésiter.", "si": "f38a" },
+    { "t": "La cour reprend tes applaudissements. C'est un triomphe.", "si": "f38b" },
+    { "t": "Akane, près de toi, hoche la tête d'un air approbateur.", "si": "f38c" },
 
-{"t":"19h00. La nuit tombe. Un croissant de lune brille sur les cerisiers.","lieu":"cour_festival_3","h":"19:00","m":"nuit"},
-{"t":"Les lanternes s'illuminent. Le feu d'artifice va commencer."},
-{"n":"Midori","e":"content","t":"Tout le monde se regroupe pour le bouquet final !"},
-{"t":"La foule se presse vers le centre. Où te places-tu ?","choix":[
-{"t":"Juste à côté de Rina, encore euphorique après la scène","love":{"Rina":3},"flag":"f41a"},
-{"t":"Un peu en retrait sous le cerisier, près de Shiori","love":{"Shiori":3},"flag":"f41b"},
-{"t":"À côté de Midori pour admirer les reflets dans le ciel","love":{"Midori":3},"flag":"f41c"},
-{"t":"Près d'Akane, sur le côté calme des stands","love":{"Akane":3},"flag":"f41d"},
-{"t":"À côté de Haru, près des lanternes dorées","love":{"Haru":3},"flag":"f41e"}
-]},
-{"t":"La première fusée déchire le ciel dans une pluie d'étincelles."},
+    { "t": "19h00. La nuit tombe. Un croissant de lune brille sur les cerisiers.", "lieu": "cour_festival_3", "h": "19:00", "m": "nuit" },
+    { "t": "Les lanternes s'illuminent. Le feu d'artifice va commencer." },
+    { "n": "Midori", "e": "content", "t": "Tout le monde se regroupe pour le bouquet final !" },
+    {
+      "t": "La foule se presse vers le centre. Où te places-tu ?",
+      "choix": [
+        { "t": "Juste à côté de Rina, encore euphorique après la scène", "love": { "Rina": 3 }, "flag": "f41a" },
+        { "t": "Un peu en retrait sous le cerisier, près de Shiori", "love": { "Shiori": 3 }, "flag": "f41b" },
+        { "t": "À côté de Midori pour admirer les reflets dans le ciel", "love": { "Midori": 3 }, "flag": "f41c" },
+        { "t": "Près d'Akane, sur le côté calme des stands", "love": { "Akane": 3 }, "flag": "f41d" },
+        { "t": "À côté de Haru, près des lanternes dorées", "love": { "Haru": 3 }, "flag": "f41e" }
+      ]
+    },
+    { "t": "La première fusée déchire le ciel dans une pluie d'étincelles." },
 
-{"t":"Des lumières roses illuminent le visage émerveillé de Rina.","set":["cg2"],"si":"top:Rina&Rina>=60"},
-{"n":"Rina","e":"content","t":"Regarde ça, {pseudo} ! C'est encore mieux que dans mes rêves !","si":"top:Rina&Rina>=60"},
-{"n":"{pseudo}","e":"neutre","t":"Tu as été géniale sur scène ce soir.","si":"top:Rina&Rina>=60"},
-{"n":"Rina","e":"honteux","t":"Hé ! C'était grâce à toi, {pseudo}...","si":"top:Rina&Rina>=60"},
+    { "t": "Des lumières roses illuminent le visage émerveillé de Rina.", "set": ["cg2"], "si": "top:Rina&Rina>=60" },
+    { "n": "Rina", "e": "content", "t": "Regarde ça, {pseudo} ! C'est encore mieux que dans mes rêves !", "si": "top:Rina&Rina>=60" },
+    { "n": "{pseudo}", "e": "neutre", "t": "Tu as été géniale sur scène ce soir.", "si": "top:Rina&Rina>=60" },
+    { "n": "Rina", "e": "honteux", "t": "Hé ! C'était grâce à toi, {pseudo}...", "si": "top:Rina&Rina>=60" },
 
-{"t":"Shiori lève les yeux vers le ciel, un doux sourire aux lèvres.","set":["cg2"],"si":"top:Shiori&Shiori>=60"},
-{"n":"Shiori","e":"content","t":"C'est bruyant... mais avec toi, ça ne me dérange pas.","si":"top:Shiori&Shiori>=60"},
-{"n":"{pseudo}","e":"neutre","t":"On dirait des pages qui s'illuminent dans la nuit.","si":"top:Shiori&Shiori>=60"},
-{"n":"Shiori","e":"content","t":"Jolie image. Je la garde pour mon prochain chapitre.","si":"top:Shiori&Shiori>=60"},
+    { "t": "Shiori lève les yeux vers le ciel, un doux sourire aux lèvres.", "set": ["cg2"], "si": "top:Shiori&Shiori>=60" },
+    { "n": "Shiori", "e": "content", "t": "C'est bruyant... mais avec toi, ça ne me dérange pas.", "si": "top:Shiori&Shiori>=60" },
+    { "n": "{pseudo}", "e": "neutre", "t": "On dirait des pages qui s'illuminent dans la nuit.", "si": "top:Shiori&Shiori>=60" },
+    { "n": "Shiori", "e": "content", "t": "Jolie image. Je la garde pour mon prochain chapitre.", "si": "top:Shiori&Shiori>=60" },
 
-{"t":"Midori baisse enfin sa caméra pour profiter à tes côtés.","set":["cg2"],"si":"top:Midori&Midori>=60"},
-{"n":"Midori","e":"content","t":"Celui-là, je ne le filme pas. Je le garde pour nous.","si":"top:Midori&Midori>=60"},
-{"n":"{pseudo}","e":"neutre","t":"Pas de montage ce soir ?","si":"top:Midori&Midori>=60"},
-{"n":"Midori","e":"content","t":"Non. Juste le direct avec toi, {pseudo}.","si":"top:Midori&Midori>=60"},
+    { "t": "Midori baisse enfin sa caméra pour profiter à tes côtés.", "set": ["cg2"], "si": "top:Midori&Midori>=60" },
+    { "n": "Midori", "e": "content", "t": "Celui-là, je ne le filme pas. Je le garde pour nous.", "si": "top:Midori&Midori>=60" },
+    { "n": "{pseudo}", "e": "neutre", "t": "Pas de montage ce soir ?", "si": "top:Midori&Midori>=60" },
+    { "n": "Midori", "e": "content", "t": "Non. Juste le direct avec toi, {pseudo}.", "si": "top:Midori&Midori>=60" },
 
-{"t":"Akane s'appuie contre la rambarde, enfin apaisée.","set":["cg2"],"si":"top:Akane&Akane>=60"},
-{"n":"Akane","e":"content","t":"Le festival a tenu. Merci d'être resté, {pseudo}.","si":"top:Akane&Akane>=60"},
-{"n":"{pseudo}","e":"neutre","t":"Tu peux enfin souffler maintenant.","si":"top:Akane&Akane>=60"},
-{"n":"Akane","e":"content","t":"Oui. Et avec toi, c'est plus facile.","si":"top:Akane&Akane>=60"},
+    { "t": "Akane s'appuie contre la rambarde, enfin apaisée.", "set": ["cg2"], "si": "top:Akane&Akane>=60" },
+    { "n": "Akane", "e": "content", "t": "Le festival a tenu. Merci d'être resté, {pseudo}.", "si": "top:Akane&Akane>=60" },
+    { "n": "{pseudo}", "e": "neutre", "t": "Tu peux enfin souffler maintenant.", "si": "top:Akane&Akane>=60" },
+    { "n": "Akane", "e": "content", "t": "Oui. Et avec toi, c'est plus facile.", "si": "top:Akane&Akane>=60" },
 
-{"t":"Haru te tend une boisson chaude sous les lanternes.","set":["cg2"],"si":"top:Haru&Haru>=60"},
-{"n":"Haru","e":"content","t":"Tu fais officiellement partie de la bande maintenant.","si":"top:Haru&Haru>=60"},
-{"n":"{pseudo}","e":"neutre","t":"On dirait que je suis là depuis toujours.","si":"top:Haru&Haru>=60"},
-{"n":"Haru","e":"content","t":"C'est exactement l'effet que ça fait.","si":"top:Haru&Haru>=60"},
+    { "t": "Haru te tend une boisson chaude sous les lanternes.", "set": ["cg2"], "si": "top:Haru&Haru>=60" },
+    { "n": "Haru", "e": "content", "t": "Tu fais officiellement partie de la bande maintenant.", "si": "top:Haru&Haru>=60" },
+    { "n": "{pseudo}", "e": "neutre", "t": "On dirait que je suis là depuis toujours.", "si": "top:Haru&Haru>=60" },
+    { "n": "Haru", "e": "content", "t": "C'est exactement l'effet que ça fait.", "si": "top:Haru&Haru>=60" },
 
-{"t":"Le bouquet final embrase la cour sous les applaudissements.","si":"!cg2"},
-{"n":"Haru","e":"content","t":"Quelle soirée ! Dimanche prochain, tous au parc d'attraction !"},
-{"si":"ombre_coulisses_ch2|f_video_fuite","n":"{pseudo}","e":"neutre","t":"Les dernières étincelles s'éteignent."},
-{"si":"ombre_coulisses_ch2|f_video_fuite","n":"{pseudo}","e":"neutre","t":"Ce festival a laissé des traces qui ressurgiront très vite..."},
-{"t":"Fin du chapitre 2. À suivre...","clear":["cg2"]}
-]
+    { "t": "Le bouquet final embrase la cour sous les applaudissements.", "si": "!cg2" },
+    { "n": "Haru", "e": "content", "t": "Quelle soirée ! Dimanche prochain, tous au parc d'attraction !" },
+    { "si": "ombre_coulisses_ch2|f_video_fuite", "n": "{pseudo}", "e": "neutre", "t": "Les dernières étincelles s'éteignent." },
+    { "si": "ombre_coulisses_ch2|f_video_fuite", "n": "{pseudo}", "e": "neutre", "t": "Ce festival a laissé des traces qui ressurgiront très vite..." },
+    { "t": "Fin du chapitre 2. À suivre...", "clear": ["cg2"] }
+  ]
 }
