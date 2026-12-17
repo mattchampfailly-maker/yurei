@@ -235,14 +235,20 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   opacity: var(--transp); pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
 #subbox {
+  position: relative;
   width: min(92vw, 440px);
+  max-height: 92dvh;
   aspect-ratio: auto;
-  display: flex; justify-content: center; align-items: center;
+  display: block;
 }
 #subbox > img {
-  position: relative; inset: auto;
-  width: 100%; height: auto;
-  object-fit: initial;
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 92dvh;
+  object-fit: contain;
 }
 .zone:disabled { opacity: .5; cursor: default; color: var(--texte); }
 .subbox .back { background: transparent; border: 0; }
@@ -562,13 +568,13 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
     <div id="sub" class="sub">
       <div id="subbox" class="subbox">
         <img src="place/overlay/saves.webp" alt="" draggable="false">
-        <div class="titre" id="subtitre" style="--x:25%; --w:50%; --y:7.8%; --h:8.5%; --fs:5.6cqw"></div>
-        <button class="zone sl" style="--x:10%; --w:80%; --y:18.8%; --h:10.5%; --fs:5.2cqw"></button>
-        <button class="zone sl" style="--x:10%; --w:80%; --y:31.2%; --h:10.5%; --fs:5.2cqw"></button>
-        <button class="zone sl" style="--x:10%; --w:80%; --y:43.6%; --h:10.5%; --fs:5.2cqw"></button>
-        <button class="zone sl" style="--x:10%; --w:80%; --y:56.0%; --h:10.5%; --fs:5.2cqw"></button>
-        <button class="zone sl" style="--x:10%; --w:80%; --y:68.4%; --h:10.5%; --fs:5.2cqw"></button>
-        <button class="zone back" id="sub-back" aria-label="Retour" style="--x:28%; --w:44%; --y:83.2%; --h:8.2%; --fs:5.2cqw"></button>
+        <div class="titre" id="subtitre" style="--x:25%; --w:50%; --y:8.2%; --h:8.5%; --fs:5.6cqw"></div>
+        <button class="zone sl" style="--x:12%; --w:76%; --y:24.2%; --h:9.2%; --fs:4.8cqw"></button>
+        <button class="zone sl" style="--x:12%; --w:76%; --y:36.2%; --h:9.2%; --fs:4.8cqw"></button>
+        <button class="zone sl" style="--x:12%; --w:76%; --y:48.2%; --h:9.2%; --fs:4.8cqw"></button>
+        <button class="zone sl" style="--x:12%; --w:76%; --y:60.2%; --h:9.2%; --fs:4.8cqw"></button>
+        <button class="zone sl" style="--x:12%; --w:76%; --y:72.2%; --h:9.2%; --fs:4.8cqw"></button>
+        <button class="zone back" id="sub-back" aria-label="Retour" style="--x:28%; --w:44%; --y:84.2%; --h:7.8%; --fs:5cqw"></button>
       </div>
     </div>
 
@@ -1028,7 +1034,7 @@ function appliquerLove(loveObj) {
   }
 }
 
-// ---------- Images (100 % .webp direct) ----------
+// ---------- Images (100 % .webp direct, sauf objet_01..16 en .png) ----------
 const cache = {};
 function img(url) {
   if (!cache[url]) {
@@ -1048,7 +1054,11 @@ const normLieu = l => String(l || "lycee_salle_classe").trim().toLowerCase()
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "_");
 const urlLieu = l => BASE + normLieu(l) + ".webp";
 const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
-const urlOv = f => BASE + "overlay/" + f.replace(/\.\w+$/, "") + ".webp";
+const urlOv = f => {
+  const base = String(f || "").replace(/\.\w+$/, "");
+  const ext = /^objet_(0[1-9]|1[0-6])$/i.test(base) ? ".png" : ".webp";
+  return BASE + "overlay/" + base + ext;
+};
 const urlMap = u => (u.startsWith(BASE) ? u : BASE + u).replace(/\.\w+$/, ".webp");
 const aSelfie = nom => Boolean(nom && PERSOS[nom] && PERSOS[nom].selfie);
 const urlSelfie = n => urlOv("selfie_" + n.toLowerCase());
@@ -2088,6 +2098,3 @@ if (chapTest) { reset(); PA.importer({ pa: PA_MAX, dernierTick: Date.now() }); d
   </script>
 </body>
 </html>
-
-
-
