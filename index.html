@@ -330,8 +330,21 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
 /* ---------- Settings ---------- */
 #params { position: fixed; inset: 0; display: none; justify-content: center; align-items: center; z-index: 20; }
 #params.ouvert { display: flex; }
-#setbox { position: relative; width: min(94vw, 640px); aspect-ratio: 2048 / 768; }
-#setbox img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#setbox {
+  position: relative;
+  width: min(92vw, 440px);
+  max-height: 92dvh;
+}
+#setbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 92dvh;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 .sz { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); background: transparent; border: 0; border-radius: 99px; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .sz.choisi { outline: 3px solid #fff; background: rgba(255,255,255,.22); }
 
@@ -660,9 +673,9 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
   <div id="params">
     <div id="setbox">
       <img src="place/overlay/settings.webp" alt="" draggable="false">
-      <button class="sz" data-act="recommencer" style="--x:19.6%; --y:14.5%; --w:60.7%; --h:19.7%"></button>
-      <button class="sz" data-act="menu"        style="--x:19.6%; --y:37.9%; --w:60.7%; --h:19.8%"></button>
-      <button class="sz" data-act="ok"          style="--x:16.9%; --y:62.8%; --w:66.2%; --h:21.5%"></button>
+      <button class="sz" data-act="recommencer" style="--x:16%; --y:31.5%; --w:68%; --h:10.5%"></button>
+      <button class="sz" data-act="menu"        style="--x:16%; --y:46.8%; --w:68%; --h:10.5%"></button>
+      <button class="sz" data-act="ok"          style="--x:33%; --y:69%;   --w:34%; --h:8.5%"></button>
     </div>
   </div>
 
@@ -676,7 +689,7 @@ body.debug .zone, body.debug .titre, body.debug .sz, body.debug #nom, body.debug
       </div>
     </form>
   </div>
-    <script src="config.js"></script>
+  <script src="config.js"></script>
   <script src="pa.js"></script>
   <script>
 if (location.search.includes("debug")) document.body.classList.add("debug");
