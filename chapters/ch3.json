@@ -4,7 +4,7 @@
   "lignes": [
     {
       "t": "Dimanche, 10h00. Grand soleil devant les grilles monumentales du parc d'attractions.",
-      "lieu": "parc_entree",
+      "lieu": "entree_parc",
       "h": "10:00",
       "m": "parc",
       "clear": [
@@ -100,7 +100,7 @@
     },
 
     {
-      "lieu": "parc_allee",
+      "lieu": "stands_snacks",
       "h": "10:40",
       "t": "10h40. Vous débouchez sur la grande allée centrale"
     },
@@ -145,7 +145,7 @@
     },
 
     {
-      "lieu": "parc_allee",
+      "lieu": "stands_snacks",
       "h": "11:15",
       "t": "11h15. Le parc bat son plein.",
       "libre": {
@@ -154,12 +154,12 @@
         "minVisites": 3,
         "optionnel": false,
         "scenes": {
-          "parc_grand_huit": [
+          "grand_huit": [
             {
               "si": "!vu_p3_huit",
               "perso": "Rina",
               "lignes": [
-                { "lieu": "parc_grand_huit", "h": "11:25", "set": "vu_p3_huit", "n": "Rina", "e": "content", "t": "Regardez la hauteur de cette première descente ! C'est dément !" },
+                { "lieu": "grand_huit", "h": "11:25", "set": "vu_p3_huit", "n": "Rina", "e": "content", "t": "Regardez la hauteur de cette première descente ! C'est dément !" },
                 { "n": "Shiori", "e": "peur", "t": "Je... je crois que je vais attendre près de la barrière avec les sacs..." },
                 { "n": "Akane", "e": "neutre", "t": "Statistiquement, c'est le manège le plus sûr du parc." },
                 { "n": "Akane", "e": "neutre", "t": "Mais personne n'est obligé de monter." },
@@ -194,16 +194,16 @@
             {
               "perso": "Rina",
               "lignes": [
-                { "lieu": "parc_grand_huit", "n": "Rina", "e": "content", "t": "Les wagons filent à toute allure au-dessus de nos têtes !" }
+                { "lieu": "grand_huit", "n": "Rina", "e": "content", "t": "Les wagons filent à toute allure au-dessus de nos têtes !" }
               ]
             }
           ],
-          "parc_maison_hantee": [
+          "maison_hantee": [
             {
               "si": "!vu_p3_hantee",
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "parc_maison_hantee", "h": "12:05", "set": "vu_p3_hantee", "n": "Midori", "e": "content", "t": "Le Manoir des Esprits !" },
+                { "lieu": "maison_hantee", "h": "12:05", "set": "vu_p3_hantee", "n": "Midori", "e": "content", "t": "Le Manoir des Esprits !" },
                 { "n": "Midori", "e": "content", "t": "Parfait pour tester notre courage après les rumeurs de Yurei au lycée !" },
                 { "n": "Rina", "e": "peur", "t": "Attendez... pourquoi il fait aussi sombre dès le couloir d'entrée ?!" },
                 { "t": "À l'intérieur, au milieu des lanternes bleutées et des miroirs déformants," },
@@ -240,16 +240,16 @@
             {
               "perso": "Shiori",
               "lignes": [
-                { "lieu": "parc_maison_hantee", "n": "Shiori", "e": "neutre", "t": "Le Manoir paraît presque banal comparé aux couloirs de l'aile Est..." }
+                { "lieu": "maison_hantee", "n": "Shiori", "e": "neutre", "t": "Le Manoir paraît presque banal comparé aux couloirs de l'aile Est..." }
               ]
             }
           ],
-          "parc_allee": [
+          "stands_snacks": [
             {
               "si": "!vu_p3_allee",
               "perso": "Haru",
               "lignes": [
-                { "lieu": "parc_allee", "h": "13:15", "set": "vu_p3_allee", "n": "Haru", "e": "content", "t": "Pause déjeuner et stand de tir aux peluches ! Qui veut tenter sa chance ?" },
+                { "lieu": "stands_snacks", "h": "13:15", "set": "vu_p3_allee", "n": "Haru", "e": "content", "t": "Pause déjeuner et stand de tir aux peluches ! Qui veut tenter sa chance ?" },
                 { "n": "Haru", "e": "neutre", "t": "Au fait {pseudo}, demain matin deux nouveaux élèves transférés de Tokyo" },
                 { "n": "Haru", "e": "neutre", "t": "arrivent officiellement dans notre classe." },
                 { "n": "Akane", "e": "neutre", "t": "Oui, un frère et une sœur : Ren et Yuna." },
@@ -292,7 +292,7 @@
             {
               "perso": "Haru",
               "lignes": [
-                { "lieu": "parc_allee", "n": "Haru", "e": "content", "t": "Les glaces à la fraise de cette allée sont imbattables !" }
+                { "lieu": "stands_snacks", "n": "Haru", "e": "content", "t": "Les glaces à la fraise de cette allée sont imbattables !" }
               ]
             }
           ]
@@ -301,7 +301,7 @@
     },
 
     {
-      "lieu": "parc_grande_roue",
+      "lieu": "grande_roue",
       "h": "16:30",
       "m": "soir",
       "t": "16h30. Le soleil commence à décliner sur l'horizon,"
@@ -465,7 +465,7 @@
     { "si": "f3_duo_haru&f3_roue_aveu", "t": "Il te frappe amicalement l'épaule avec un sourire complice." },
 
     {
-      "lieu": "parc_entree",
+      "lieu": "entree_parc",
       "h": "18:15",
       "m": "nuit",
       "t": "18h15. Les guirlandes du parc s'allument tandis que vous regagnez la sortie."
