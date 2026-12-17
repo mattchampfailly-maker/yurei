@@ -41,7 +41,8 @@
       "si": "fracture_clans_ch5",
       "n": "Akane",
       "e": "colere",
-      "t": "Personne ne parle dans le dos de qui que ce soit, Rina." },
+      "t": "Personne ne parle dans le dos de qui que ce soit, Rina."
+    },
     {
       "si": "fracture_clans_ch5",
       "n": "Akane",
@@ -224,7 +225,7 @@
               "si": "!vu_c6_arcade",
               "perso": "Midori",
               "lignes": [
-                { "lieu": "arcade_lumieres_soir", "h": "18:28", "set": "vu_c6_arcade", "n": "Midori", "e": "content", "t": "J'ai regroupé toutes nos preuves vidéo, les métadonnées du forum" },
+                { "lieu": "lycee_cour_matin", "h": "18:28", "set": "vu_c6_arcade", "n": "Midori", "e": "content", "t": "J'ai regroupé toutes nos preuves vidéo, les métadonnées du forum" },
                 { "n": "Midori", "e": "content", "t": "et les archives du conseil sur un seul dossier sécurisé, {pseudo} !" },
                 { "n": "Haru", "e": "content", "love": { "Midori": 3, "Haru": 3 }, "t": "Avec ça en main, Yuna ne pourra plus nous faire chanter" },
                 { "n": "Haru", "e": "content", "t": "avec sa photo de dimanche !" }
@@ -233,7 +234,7 @@
             {
               "perso": "Midori",
               "lignes": [
-                { "lieu": "arcade_lumieres_soir", "n": "Midori", "e": "content", "t": "Les néons de la galerie s'allument, c'est superbe !" }
+                { "lieu": "lycee_cour_matin", "n": "Midori", "e": "content", "t": "Les néons de la galerie s'allument, c'est superbe !" }
               ]
             }
           ],
